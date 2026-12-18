@@ -1,25 +1,25 @@
 /* ============================================================
-   THIỆP MỜI CƯỚI ONLINE 3D — "ÁNH TUYẾT" LUXURY EDITORIAL ENGINE
-   Chủ đề: Frosted Snow Ivory • Crystal Mist • Champagne Gold
+   THIỆP MỜI CƯỚI ONLINE 3D — ROYAL BURGUNDY VELVET & SILK CREAM
+   Hào & Tuyết | 20 – 21.02.2027
 
    Cấu trúc:
-   1. WEDDING_CONFIG       — Cấu hình dữ liệu tập trung (100% động)
-   2. Utilities & Icons    — Escape, sanitize, Snowflake SVG icons, iOS scroll-lock
-   3. DOM Renderers        — Sinh toàn bộ HTML từ WEDDING_CONFIG + Mobile Dock
-   4. Three.js Snow 3D     — Snow bokeh, 3D 6-pointed crystalline snowflakes (InstancedMesh),
-                             wax-seal snow sparkle burst, deltaTime, infinite parallax
+   1. WEDDING_CONFIG       — Dữ liệu tập trung 100% động
+   2. Utilities & SVG      — Escape, sanitize, cành lá vàng, trái tim lồng, icons
+   3. DOM Renderers        — Hero lụa-hoa hồng, Thư mời 2 họ, Tiệc cưới 2 tư gia,
+                             Timeline 4 mốc, Album 7 ảnh, RSVP + Hộp mừng cưới trực tiếp,
+                             Footer dải lụa đỏ nhung, Mobile Bottom Dock
+   4. Three.js 3D Engine   — Cánh hoa hồng nhung 3D uốn cong (InstancedMesh) +
+                             bụi ánh tuyết vàng champagne lấp lánh, deltaTime, parallax
    5. Audio Manager        — MP3 + Web Audio romantic piano ambient fallback
-   6. Interactions         — 3D Envelope, Countdown, Dual-Home Maps, Tilt, Lightbox,
-                             RSVP + Guestbook, RFC-5545 .ics, Gift Modal, Mobile Dock
-   7. Bootstrap            — Entry point & Theme synchronization
+   6. Interactions         — Mở thiệp, Countdown, Chuyển bản đồ 2 nhà, Lightbox,
+                             RSVP + Sổ lưu bút, RFC-5545 .ics, QR zoom + Copy, Mobile Dock
+   7. Bootstrap            — Entry point & Theme sync
    ============================================================ */
 
 /* ============================================================
    1. WEDDING_CONFIG — CẤU HÌNH DỮ LIỆU TẬP TRUNG
-   Chỉnh sửa thông tin tại đây, toàn bộ trang sẽ tự động cập nhật.
    ============================================================ */
 const WEDDING_CONFIG = {
-  // --- Thông tin cô dâu & chú rể ---
   couple: {
     groom: {
       fullName: 'Trần Văn Hào',
@@ -33,6 +33,7 @@ const WEDDING_CONFIG = {
       initial: 'T',
       role: 'Út nữ',
     },
+    heroBanner: 'images/hero-velvet-envelope.jpg',
     heroPhoto: 'images/wedding-02.jpg',
     heroPhotoAlt: 'Chân dung cưới Trần Văn Hào & Đàm Thị Ánh Tuyết',
     heroQuote: 'Giữa những ngày đầu đông 02/12, anh gặp được Ánh Tuyết của đời mình.',
@@ -48,17 +49,15 @@ const WEDDING_CONFIG = {
     },
   },
 
-  // --- Thông tin sự kiện (tổ chức tại Tư gia 2 nhà, hỗ trợ chuyển tab & bản đồ riêng) ---
   event: {
-    date: '2027-02-20',                 // ISO format (YYYY-MM-DD) — ngày mở tiệc
-    endDate: '2027-02-21',              // Ngày chính lễ thành hôn
-    dateDisplay: '20 – 21 . 02 . 2027', // Định dạng hiển thị
+    date: '2027-02-20',
+    endDate: '2027-02-21',
+    dateDisplay: '20 – 21.02.2027',
     weekdayDisplay: 'Thứ Bảy – Chủ Nhật',
     dateLunar: 'Ngày 15 – 16 tháng Giêng năm Đinh Mùi',
     welcomeTime: '14:00',
     ceremonyTime: '15:00',
     endTime: '19:30',
-    heroVenueShort: 'Tư gia Nhà Trai & Tư gia Nhà Gái • Vĩnh Phú, Phú Thọ',
     venues: {
       groom: {
         sideLabel: 'Nhà Trai',
@@ -89,7 +88,6 @@ const WEDDING_CONFIG = {
     },
   },
 
-  // --- Câu chuyện tình yêu (timeline) ---
   story: [
     {
       date: '02 / 12 / 2022',
@@ -117,53 +115,50 @@ const WEDDING_CONFIG = {
     },
   ],
 
-  // --- Album ảnh cưới (7 ảnh khớp lưới Bento 0 ô trống trên cả Mobile & Desktop) ---
   gallery: [
     {
       src: 'images/wedding-01.jpg',
       alt: 'Ánh tuyết chiều đông',
-      placeholderGradient: 'linear-gradient(135deg, #e9eff6 0%, #d6e1ec 50%, #c9b180 100%)',
+      placeholderGradient: 'linear-gradient(135deg, #efe0d1 0%, #d4b483 100%)',
     },
     {
       src: 'images/wedding-02.jpg',
       alt: 'Khoảnh khắc bình yên',
-      placeholderGradient: 'linear-gradient(135deg, #edf2f7 0%, #d4bc8b 100%)',
+      placeholderGradient: 'linear-gradient(135deg, #f5e8da 0%, #c9a26d 100%)',
     },
     {
       src: 'images/wedding-03.jpg',
       alt: 'Tín vật trăm năm',
-      placeholderGradient: 'linear-gradient(135deg, #e5ebf2 0%, #f5f7fa 100%)',
+      placeholderGradient: 'linear-gradient(135deg, #ead7c5 0%, #f8efe6 100%)',
     },
     {
       src: 'images/wedding-04.jpg',
       alt: 'Nét dịu dàng ngày cưới',
-      placeholderGradient: 'linear-gradient(135deg, #d8e2ec 0%, #f4f7fa 100%)',
+      placeholderGradient: 'linear-gradient(135deg, #dfc6ad 0%, #f8efe6 100%)',
     },
     {
       src: 'images/wedding-05.jpg',
       alt: 'Nụ cười giữa sương mai',
-      placeholderGradient: 'linear-gradient(45deg, #e4ecf4 0%, #cfdbe7 50%, #d4bc8b 100%)',
+      placeholderGradient: 'linear-gradient(45deg, #ebd8c6 0%, #c8a16b 100%)',
     },
     {
       src: 'images/wedding-06.jpg',
       alt: 'Điệu nhảy dưới ánh đèn',
-      placeholderGradient: 'linear-gradient(135deg, #e6edf5 0%, #c9b180 100%)',
+      placeholderGradient: 'linear-gradient(135deg, #e7d1bc 0%, #a87b43 100%)',
     },
     {
       src: 'images/wedding-07.jpg',
       alt: 'Dưới ánh nến và tuyết rơi',
-      placeholderGradient: 'linear-gradient(135deg, #cfdbe7 0%, #a6854c 50%, #f4f7fa 100%)',
+      placeholderGradient: 'linear-gradient(135deg, #d7b799 0%, #7a1822 100%)',
     },
   ],
 
-  // --- Nhạc nền (tự động fallback sang giai điệu Piano Web Audio nếu chưa có file mp3) ---
   music: {
     src: 'music/wedding-song.mp3',
     title: "Can't Help Falling In Love",
     enableAmbientFallback: true,
   },
 
-  // --- Thông tin mừng cưới ---
   bank: {
     groom: {
       bankName: 'Vietcombank',
@@ -179,10 +174,8 @@ const WEDDING_CONFIG = {
     },
   },
 
-  // --- URL webhook / Google Apps Script RSVP (null = chế độ lưu cục bộ + giả lập gửi) ---
   rsvp: null,
 
-  // --- Lời chúc mẫu ban đầu cho Sổ Lưu Bút ---
   initialWishes: [
     {
       name: 'Minh Quân & Thu Hà',
@@ -196,43 +189,44 @@ const WEDDING_CONFIG = {
     },
   ],
 
-  // --- Bảng màu chủ đạo "Ánh Tuyết" (Frosted Snow & Champagne Gold) ---
   theme: {
-    ivory: '#F4F7FA',
-    frost: '#7E93A8',
-    gold: '#A6854C',
-    dark: '#1A222D',
-    goldLight: '#D4BC8B',
-    goldDark: '#7F6230',
+    silk: '#F8EFE6',
+    burgundy: '#7A1822',
+    burgundyDark: '#520D15',
+    gold: '#B38B4D',
+    goldLight: '#DCBF8E',
+    ink: '#381F21',
   },
 };
 
 
 /* ============================================================
-   2. UTILITIES, SVG ICONS & iOS-SAFE SCROLL LOCK
+   2. UTILITIES, SVG ORNAMENTS & iOS-SAFE SCROLL LOCK
    ============================================================ */
 
 const ICONS = {
-  ornament: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/><path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5M4.5 9.5L7 12l-2.5 2.5M19.5 9.5L17 12l2.5 2.5"/></svg>`,
+  heart: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 20.4s-7.5-4.9-9.4-9.2C1.2 8 3.2 4.5 6.8 4.5c2.1 0 3.7 1.1 5.2 2.8 1.5-1.7 3.1-2.8 5.2-2.8 3.6 0 5.6 3.5 4.2 6.7-1.9 4.3-9.4 9.2-9.4 9.2z"/></svg>`,
+  doubleHeart: `<svg viewBox="0 0 42 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M16 25s-8-5.2-9.5-9.5C5.2 12 7.4 9 10.6 9c2.1 0 3.7 1.1 4.9 2.7 1.2-1.6 2.8-2.7 4.9-2.7 3.2 0 5.4 3 4.1 6.5C23 19.8 16 25 16 25z"/><path d="M26 28s-8-5.2-9.5-9.5c-1.3-3.5.9-6.5 4.1-6.5 2.1 0 3.7 1.1 4.9 2.7 1.2-1.6 2.8-2.7 4.9-2.7 3.2 0 5.4 3 4.1 6.5C33 22.8 26 28 26 28z"/><path d="M21 31v18"/></svg>`,
+  botanical: `<svg viewBox="0 0 110 90" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"><path d="M8 74C28 54 54 34 94 18"/><path d="M24 60c-3-10 2-19 10-22-1 10-4 17-10 22z"/><path d="M40 48c9 3 18 1 23-6-9-2-17 0-23 6z"/><path d="M52 38c-2-10 3-18 11-21-1 9-4 16-11 21z"/><path d="M68 29c8 4 17 2 22-4-8-2-16-1-22 4z"/><path d="M78 23c0-8 5-14 12-16-2 7-5 12-12 16z"/></svg>`,
   mapPin: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 1 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></svg>`,
   calendar: `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>`,
+  clock: `<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>`,
+  home: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`,
   gallery: `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-4.5-4.5L7 20"/></svg>`,
-  mail: `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>`,
+  checkCircle: `<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.8-5.2"/></svg>`,
   gift: `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M12 8H8.5a2.2 2.2 0 1 1 0-4.4C11 3.6 12 8 12 8zM12 8h3.5a2.2 2.2 0 1 0 0-4.4C13 3.6 12 8 12 8z"/></svg>`,
+  user: `<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.8 4.4-5.5 7.5-5.5s6.1 1.7 7.5 5.5"/></svg>`,
+  users: `<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c1.1-3.2 3.4-4.5 6-4.5s4.9 1.3 6 4.5"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M16.5 15c2 0 3.7 1 4.5 3.5"/></svg>`,
+  message: `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>`,
+  send: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7z"/></svg>`,
   copy: `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
   check: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>`,
   close: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
   chevronDown: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>`,
   spark: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3z"/></svg>`,
-  heart: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 20.4s-7.5-4.9-9.4-9.2C1.2 8 3.2 4.5 6.8 4.5c2.1 0 3.7 1.1 5.2 2.8 1.5-1.7 3.1-2.8 5.2-2.8 3.6 0 5.6 3.5 4.2 6.7-1.9 4.3-9.4 9.2-9.4 9.2z"/></svg>`,
-  compass: `<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.8 13.8 8.5 15.5 10.2 10.2 15.5 8.5"/></svg>`,
-  home: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`,
   ring: `<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 5l3 3 3-3-1.5-2h-3L9 5z"/></svg>`,
 };
 
-/**
- * Escape HTML để chống XSS
- */
 function escapeHtml(str) {
   if (str === null || str === undefined) return '';
   return String(str)
@@ -243,9 +237,6 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-/**
- * Kiểm tra & làm sạch URL (chặn javascript: / vbscript:)
- */
 function sanitizeUrl(url) {
   if (!url || typeof url !== 'string') return '#';
   const trimmed = url.trim();
@@ -255,52 +246,30 @@ function sanitizeUrl(url) {
   return '#';
 }
 
-/**
- * Làm sạch chuỗi gradient an toàn cho thuộc tính CSS background
- */
 function sanitizeGradient(grad) {
   if (!grad || typeof grad !== 'string') {
-    return 'linear-gradient(135deg, #f5e6d3, #c9a96e)';
+    return 'linear-gradient(135deg, #efe0d1, #c9a26d)';
   }
   const cleaned = grad.replace(/[;{}<>"]/g, '').trim();
   return /^(linear|radial)-gradient\([^)]+\)$/i.test(cleaned)
     ? cleaned
-    : 'linear-gradient(135deg, #f5e6d3, #c9a96e)';
+    : 'linear-gradient(135deg, #efe0d1, #c9a26d)';
 }
 
-/**
- * Chuyển đổi mã màu HEX (#A67C37) sang bộ 3 RGB ('166, 124, 55')
- */
 function hexToRgbTriplet(hex) {
   if (!hex || typeof hex !== 'string') return null;
   let c = hex.replace('#', '').trim();
-  if (c.length === 3) {
-    c = c.split('').map((ch) => ch + ch).join('');
-  }
+  if (c.length === 3) c = c.split('').map((ch) => ch + ch).join('');
   if (!/^[0-9a-f]{6}$/i.test(c)) return null;
   const num = parseInt(c, 16);
   return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
 }
 
-/**
- * Tính thứ trong tuần bằng tiếng Việt từ chuỗi YYYY-MM-DD
- */
-function getVietnameseWeekday(dateStr) {
-  const parts = String(dateStr).split('-').map(Number);
-  if (parts.length !== 3 || parts.some(Number.isNaN)) return '';
-  const date = new Date(parts[0], parts[1] - 1, parts[2]);
-  const names = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-  return names[date.getDay()] || '';
-}
-
-/**
- * Kiểm tra người dùng có bật giảm chuyển động hay không
- */
 function prefersReducedMotion() {
   return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/* --- iOS Safari / Zalo WebView Safe Scroll Lock --- */
+/* --- iOS-Safe Scroll Lock --- */
 let scrollLockCount = 0;
 let lockedScrollY = 0;
 
@@ -325,16 +294,14 @@ function unlockScroll() {
 
 
 /* ============================================================
-   3. DOM RENDERERS — SINH 100% HTML TỪ WEDDING_CONFIG
+   3. DOM RENDERERS — SINH TOÀN BỘ GIAO DIỆN TỪ WEDDING_CONFIG
    ============================================================ */
 
-function renderSectionHeader(eyebrow, subtitle) {
+function renderSectionHeading(title) {
   return `
-    <header class="section-header">
-      <p class="section-title">${escapeHtml(eyebrow)}</p>
-      <h2 class="section-subtitle">${escapeHtml(subtitle)}</h2>
-      <div class="ornament-divider" aria-hidden="true">${ICONS.ornament}</div>
-    </header>
+    <div class="section-heading">
+      <h2 class="section-heading__text">${escapeHtml(title)}</h2>
+    </div>
   `;
 }
 
@@ -343,98 +310,36 @@ function renderAllSections(config) {
   if (!app) return;
 
   app.innerHTML = [
-    renderEnvelopeOverlay(config),
-    renderMusicToggle(config),
-    renderMobileDock(),
     '<main class="main-content" id="main-content">',
+    renderTopBar(config),
+    renderMusicToggle(config),
     renderHeroSection(config),
     renderFamilySection(config),
     renderEventSection(config),
     renderStoryTimeline(config),
     renderGallerySection(config),
-    renderRSVPSection(config),
-    renderGiftSection(config),
+    renderRSVPAndGiftSection(config),
     renderFooter(config),
     '</main>',
+    renderMobileDock(),
     renderGiftModal(config),
     renderLightbox(),
     '<div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>',
   ].join('\n');
 }
 
-/**
- * Thanh điều hướng nhanh pha lê nổi phía dưới — tối ưu ngón cái trên điện thoại
- */
-function renderMobileDock() {
+function renderTopBar(config) {
+  const coupleNames = `${escapeHtml(config.couple.groom.shortName)} &amp; ${escapeHtml(config.couple.bride.shortName)}`;
   return `
-    <nav class="mobile-dock" id="mobile-dock" aria-label="Điều hướng nhanh">
-      <a href="#event" class="mobile-dock__item" data-dock-target="event">
-        ${ICONS.mapPin}
-        <span>Địa điểm</span>
+    <header class="top-bar">
+      <a href="#hero" class="top-bar__brand" aria-label="Về đầu trang">
+        <span class="top-bar__names">${coupleNames}</span>
+        <span class="top-bar__heart" aria-hidden="true">${ICONS.heart}</span>
       </a>
-      <a href="#gallery" class="mobile-dock__item" data-dock-target="gallery">
-        ${ICONS.gallery}
-        <span>Album</span>
-      </a>
-      <a href="#rsvp" class="mobile-dock__item" data-dock-target="rsvp">
-        ${ICONS.mail}
-        <span>Xác nhận</span>
-      </a>
-      <button type="button" class="mobile-dock__item mobile-dock__item--accent" id="dock-open-gift">
-        ${ICONS.gift}
-        <span>Mừng cưới</span>
-      </button>
-    </nav>
+    </header>
   `;
 }
 
-/**
- * Màn hình mở đầu với phong bì 3D mở nắp + con dấu sáp ánh kim
- */
-function renderEnvelopeOverlay(config) {
-  const { groom, bride } = config.couple;
-  const monogram = `${escapeHtml(groom.initial)} &amp; ${escapeHtml(bride.initial)}`;
-  const coupleNames = `${escapeHtml(groom.shortName)} &amp; ${escapeHtml(bride.shortName)}`;
-  const dateDisplay = escapeHtml(config.event.dateDisplay);
-
-  return `
-    <div class="envelope-overlay" id="envelope-overlay" role="dialog" aria-modal="true" aria-label="Mở thiệp mời cưới">
-      <p class="envelope-overlay__eyebrow">Thiệp Mời Cưới</p>
-      <p class="envelope-overlay__couple-names">${coupleNames}</p>
-      <p class="envelope-overlay__date">${dateDisplay}</p>
-
-      <div class="envelope-stage">
-        <div class="envelope" aria-hidden="false">
-          <div class="envelope__back"></div>
-
-          <div class="envelope__card" aria-hidden="true">
-            <span class="envelope__card-label">Trân trọng kính mời</span>
-            <span class="envelope__card-monogram">${coupleNames}</span>
-            <span class="envelope__card-date">${dateDisplay}</span>
-          </div>
-
-          <div class="envelope__front" aria-hidden="true"></div>
-
-          <div class="envelope__flap" aria-hidden="true">
-            <div class="envelope__flap-face"></div>
-            <div class="envelope__flap-back"></div>
-          </div>
-
-          <button type="button" class="wax-seal" id="open-envelope" aria-label="Mở thiệp cưới của ${coupleNames}">
-            <span class="wax-seal__monogram">${monogram}</span>
-            <span class="wax-seal__text">Mở Thiệp</span>
-          </button>
-        </div>
-      </div>
-
-      <p class="envelope-overlay__hint">Chạm vào dấu sáp để mở thiệp</p>
-    </div>
-  `;
-}
-
-/**
- * Nút bật/tắt nhạc nền
- */
 function renderMusicToggle(config) {
   return `
     <button type="button" class="music-toggle" id="music-toggle" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="false" title="${escapeHtml(config.music.title)}">
@@ -444,196 +349,207 @@ function renderMusicToggle(config) {
         <span class="bar"></span>
         <span class="bar"></span>
       </span>
-      <span class="music-toggle__label" id="music-toggle-label">Nhạc nền</span>
+      <span id="music-toggle-label">Bật nhạc</span>
     </button>
   `;
 }
 
 /**
- * Hero Section — Khung ảnh vòm Luxury Editorial, 1 thẻ <h1> duy nhất, Countdown
+ * Hero Banner Lụa Kem + Hoa Hồng Nhung + Phong Bì Dấu Sáp + Tên + 4 Ô Đếm Ngược
  */
 function renderHeroSection(config) {
-  const { groom, bride, heroPhoto, heroPhotoAlt, heroQuote } = config.couple;
+  const { groom, bride, heroBanner, heroQuote } = config.couple;
+  const coupleNames = `${escapeHtml(groom.shortName)} &amp; ${escapeHtml(bride.shortName)}`;
 
-  const portraitHtml = heroPhoto
-    ? `
-      <div class="hero__portrait-frame reveal reveal--delay-1">
+  return `
+    <section class="hero" id="hero">
+      <div class="hero__banner">
         <img
-          class="hero__portrait-img"
-          src="${sanitizeUrl(heroPhoto)}"
-          alt="${escapeHtml(heroPhotoAlt || `${groom.shortName} & ${bride.shortName}`)}"
+          class="hero__banner-img"
+          src="${sanitizeUrl(heroBanner)}"
+          alt="Phong bì thiệp cưới dấu sáp đỏ và hoa hồng nhung ${coupleNames}"
           fetchpriority="high"
         >
       </div>
-    `
-    : '';
 
-  const quoteHtml = heroQuote
-    ? `<p class="hero__quote reveal reveal--delay-2">“${escapeHtml(heroQuote)}”</p>`
-    : '';
+      <div class="hero__cta-wrap">
+        <button type="button" class="hero__open-btn" id="btn-open-invitation">
+          <span>Mở Thiệp</span>
+          ${ICONS.chevronDown}
+        </button>
+      </div>
 
-  return `
-    <section class="hero section" id="hero">
-      <div class="hero__inner">
-        <p class="hero__label reveal">Trân trọng kính mời</p>
-        ${portraitHtml}
-        <h1 class="hero__names reveal reveal--delay-2">
-          <span class="hero__groom">${escapeHtml(groom.shortName)}</span>
-          <span class="hero__ampersand">&amp;</span>
-          <span class="hero__bride">${escapeHtml(bride.shortName)}</span>
-        </h1>
-        <div class="ornament-divider reveal reveal--delay-2" aria-hidden="true">${ICONS.ornament}</div>
-        ${quoteHtml}
-        <p class="hero__date reveal reveal--delay-3">${escapeHtml(config.event.dateDisplay)}</p>
-        <p class="hero__venue-short reveal reveal--delay-3">${escapeHtml(config.event.heroVenueShort || config.event.venues.groom.address)}</p>
+      <div class="hero__body">
+        <h1 class="hero__names reveal">${coupleNames}</h1>
 
-        <div class="countdown reveal reveal--delay-3" id="countdown" aria-label="Đếm ngược đến ngày cưới">
+        <div class="hero__date-line reveal">
+          <p class="hero__date">${escapeHtml(config.event.dateDisplay)}</p>
+        </div>
+
+        <div class="hero__sub-heart reveal" aria-hidden="true">${ICONS.heart}</div>
+
+        ${heroQuote ? `<p class="hero__quote reveal">“${escapeHtml(heroQuote)}”</p>` : ''}
+
+        <div class="countdown reveal" id="countdown" aria-label="Đếm ngược tới ngày cưới">
           <div class="countdown__item">
             <span class="countdown__number" id="cd-days">--</span>
             <span class="countdown__label">Ngày</span>
           </div>
-          <span class="countdown__separator" aria-hidden="true">:</span>
           <div class="countdown__item">
             <span class="countdown__number" id="cd-hours">--</span>
             <span class="countdown__label">Giờ</span>
           </div>
-          <span class="countdown__separator" aria-hidden="true">:</span>
           <div class="countdown__item">
             <span class="countdown__number" id="cd-minutes">--</span>
             <span class="countdown__label">Phút</span>
           </div>
-          <span class="countdown__separator" aria-hidden="true">:</span>
           <div class="countdown__item">
             <span class="countdown__number" id="cd-seconds">--</span>
             <span class="countdown__label">Giây</span>
           </div>
         </div>
       </div>
-
-      <a href="#family" class="hero__scroll-hint" aria-label="Cuộn xuống xem thông tin gia đình">
-        <span>Khám phá thiệp</span>
-        ${ICONS.chevronDown}
-      </a>
     </section>
   `;
 }
 
 /**
- * Thông tin 2 họ (2 cột cân xứng chuẩn văn hóa Việt)
+ * Thư Mời — 2 Gia đình cân xứng với cành lá vàng & đôi tim lồng
  */
 function renderFamilySection(config) {
   const { groomFamily, brideFamily, groom, bride } = config.couple;
 
   return `
-    <section class="family section section--surface reveal" id="family">
-      <div class="content-wrapper">
-        ${renderSectionHeader('Thư Mời', 'Gia Đình Hai Bên')}
-        <p class="family__intro">
-          Trân trọng báo tin lễ thành hôn của hai con chúng tôi và kính mời quý khách đến chung vui cùng gia đình.
-        </p>
+    <section class="family section reveal" id="family">
+      <span class="family__botanical family__botanical--left" aria-hidden="true">${ICONS.botanical}</span>
+      <span class="family__botanical family__botanical--right" aria-hidden="true">${ICONS.botanical}</span>
 
-        <div class="family__grid">
-          <article class="family__side tilt-card">
-            <p class="family__side-title">Nhà Trai</p>
-            <p class="family__parent">${escapeHtml(groomFamily.fatherName)}</p>
-            <p class="family__parent">${escapeHtml(groomFamily.motherName)}</p>
-            <p class="family__role">${escapeHtml(groom.role || 'Chú rể')}</p>
-            <p class="family__child-name">${escapeHtml(groom.fullName)}</p>
-            <p class="family__address">${escapeHtml(groomFamily.address)}</p>
-            <button type="button" class="family__map-btn" data-jump-side="groom">
-              ${ICONS.mapPin}
-              <span>Bản đồ Nhà Trai</span>
-            </button>
-          </article>
+      ${renderSectionHeading('Thư Mời')}
+      <p class="section-lead">
+        Trân trọng kính mời Quý khách đến tham dự lễ thành hôn và chung vui cùng gia đình chúng tôi!
+      </p>
 
-          <article class="family__side tilt-card">
-            <p class="family__side-title">Nhà Gái</p>
-            <p class="family__parent">${escapeHtml(brideFamily.fatherName)}</p>
-            <p class="family__parent">${escapeHtml(brideFamily.motherName)}</p>
-            <p class="family__role">${escapeHtml(bride.role || 'Cô dâu')}</p>
-            <p class="family__child-name">${escapeHtml(bride.fullName)}</p>
-            <p class="family__address">${escapeHtml(brideFamily.address)}</p>
-            <button type="button" class="family__map-btn" data-jump-side="bride">
-              ${ICONS.mapPin}
-              <span>Bản đồ Nhà Gái</span>
-            </button>
-          </article>
-        </div>
+      <div class="family__grid">
+        <article class="family__side tilt-card">
+          <p class="family__side-title">Nhà Trai</p>
+          <p class="family__parent">${escapeHtml(groomFamily.fatherName)}</p>
+          <p class="family__parent">${escapeHtml(groomFamily.motherName)}</p>
+          <p class="family__role">${escapeHtml(groom.role || 'Chú rể')}</p>
+          <p class="family__child-name">${escapeHtml(groom.fullName)}</p>
+          <p class="family__address">${escapeHtml(groomFamily.address)}</p>
+          <p class="family__kinhmoi">Kính mời!</p>
+          <button type="button" class="family__map-btn" data-jump-side="groom">
+            ${ICONS.mapPin}
+            <span>Bản đồ</span>
+          </button>
+        </article>
+
+        <div class="family__emblem" aria-hidden="true">${ICONS.doubleHeart}</div>
+
+        <article class="family__side tilt-card">
+          <p class="family__side-title">Nhà Gái</p>
+          <p class="family__parent">${escapeHtml(brideFamily.fatherName)}</p>
+          <p class="family__parent">${escapeHtml(brideFamily.motherName)}</p>
+          <p class="family__role">${escapeHtml(bride.role || 'Cô dâu')}</p>
+          <p class="family__child-name">${escapeHtml(bride.fullName)}</p>
+          <p class="family__address">${escapeHtml(brideFamily.address)}</p>
+          <p class="family__kinhmoi">Kính mời!</p>
+          <button type="button" class="family__map-btn" data-jump-side="bride">
+            ${ICONS.mapPin}
+            <span>Bản đồ</span>
+          </button>
+        </article>
       </div>
     </section>
   `;
 }
 
 /**
- * Thông tin tiệc cưới tại Tư gia 2 nhà (chuyển tab Nhà Trai / Nhà Gái + ghim bản đồ riêng)
+ * Thông Tin Tiệc Cưới — Tư Gia 2 Nhà (chuyển tab) + Ảnh cưới + Bản đồ ghim riêng
  */
 function renderEventSection(config) {
-  const { event } = config;
-  const weekday = event.weekdayDisplay || getVietnameseWeekday(event.date);
-  const initialVenue = event.venues.groom;
+  const { event, couple } = config;
+  const v = event.venues.groom;
 
   return `
     <section class="event section reveal" id="event">
-      <div class="content-wrapper">
-        ${renderSectionHeader('Tiệc Cưới', 'Thời Gian & Địa Điểm')}
+      ${renderSectionHeading('Thông Tin Tiệc Cưới')}
 
-        <div class="event__card">
-          <div class="event__tabs" role="tablist" aria-label="Chọn địa điểm tổ chức theo nhà">
-            <button type="button" class="event__tab active" role="tab" aria-selected="true" data-event-side="groom">
-              Nhà Trai
-            </button>
-            <button type="button" class="event__tab" role="tab" aria-selected="false" data-event-side="bride">
-              Nhà Gái
-            </button>
-          </div>
+      <div class="event__card">
+        <div class="event__tabs" role="tablist" aria-label="Chọn địa điểm tổ chức theo nhà">
+          <button type="button" class="event__tab active" role="tab" aria-selected="true" data-event-side="groom">
+            Nhà Trai
+          </button>
+          <button type="button" class="event__tab" role="tab" aria-selected="false" data-event-side="bride">
+            Nhà Gái
+          </button>
+        </div>
 
-          <p class="event__ceremony-tag" id="event-ceremony-tag">${escapeHtml(initialVenue.ceremonyTitle)}</p>
-          ${weekday ? `<p class="event__weekday">${escapeHtml(weekday)}</p>` : ''}
-          <p class="event__date-big">${escapeHtml(event.dateDisplay)}</p>
-          <p class="event__lunar">Tức ${escapeHtml(event.dateLunar)}</p>
+        <div class="event__split">
+          <div class="event__info">
+            <p class="event__ceremony-tag" id="event-ceremony-tag">${escapeHtml(v.ceremonyTitle)}</p>
 
-          <div class="event__times">
-            <div class="event__time-item">
-              <p class="event__time-value" id="event-party-time">${escapeHtml(initialVenue.partyTime)}</p>
-              <p class="event__time-label" id="event-party-label">${escapeHtml(initialVenue.partyLabel)}</p>
-            </div>
-            <div class="event__time-item">
-              <p class="event__time-value" id="event-ceremony-time">${escapeHtml(initialVenue.ceremonyTime)}</p>
-              <p class="event__time-label" id="event-ceremony-label">${escapeHtml(initialVenue.ceremonyLabel)}</p>
-            </div>
-          </div>
+            <div class="event__meta-list">
+              <div class="event__meta-row">
+                <span class="event__meta-icon" aria-hidden="true">${ICONS.calendar}</span>
+                <div>
+                  <p class="event__meta-main">${escapeHtml(event.weekdayDisplay)} • ${escapeHtml(event.dateDisplay)}</p>
+                  <p class="event__meta-sub">Tức ${escapeHtml(event.dateLunar)}</p>
+                </div>
+              </div>
 
-          <div class="event__venue">
-            <div class="event__venue-badge" aria-hidden="true">${ICONS.mapPin}</div>
-            <h3 class="event__venue-name" id="event-venue-name">${escapeHtml(initialVenue.name)}</h3>
-            <p class="event__venue-address" id="event-venue-address">${escapeHtml(initialVenue.address)}</p>
+              <div class="event__meta-row">
+                <span class="event__meta-icon" aria-hidden="true">${ICONS.clock}</span>
+                <div>
+                  <p class="event__meta-main" id="event-schedule-line">${escapeHtml(v.partyTime)} (${escapeHtml(v.partyLabel)})</p>
+                  <p class="event__meta-sub" id="event-ceremony-line">${escapeHtml(v.ceremonyTime)} — ${escapeHtml(v.ceremonyLabel)}</p>
+                </div>
+              </div>
 
-            <div class="event__map-wrap">
-              <iframe
-                id="event-map-frame"
-                class="event__map-frame"
-                src="${sanitizeUrl(initialVenue.mapEmbedUrl)}"
-                title="Bản đồ chỉ đường ${escapeHtml(initialVenue.name)}"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
-              <div class="event__map-pin-label" id="event-map-pin-label">
-                ${ICONS.mapPin}
-                <span>Ghim tọa độ: ${escapeHtml(initialVenue.address)}</span>
+              <div class="event__meta-row">
+                <span class="event__meta-icon" aria-hidden="true">${ICONS.mapPin}</span>
+                <div>
+                  <p class="event__meta-main" id="event-venue-name">${escapeHtml(v.name)}</p>
+                  <p class="event__meta-sub" id="event-venue-address">${escapeHtml(v.address)}</p>
+                </div>
               </div>
             </div>
 
             <div class="event__buttons">
-              <a href="${sanitizeUrl(initialVenue.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--gold" id="event-maps-link">
+              <a href="${sanitizeUrl(v.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--burgundy" id="event-maps-link">
                 ${ICONS.mapPin}
-                <span id="event-maps-btn-text">Chỉ đường Nhà Trai</span>
+                <span id="event-maps-btn-text">Xem chỉ đường</span>
               </a>
-              <button type="button" class="btn btn--outline" id="btn-add-calendar">
+              <button type="button" class="btn btn--cream" id="btn-add-calendar">
                 ${ICONS.calendar}
                 <span>Thêm vào Lịch</span>
               </button>
             </div>
           </div>
+
+          <div class="event__photo-frame tilt-card">
+            <img
+              class="event__photo-img"
+              src="${sanitizeUrl(couple.heroPhoto)}"
+              alt="${escapeHtml(couple.heroPhotoAlt)}"
+              loading="lazy"
+            >
+          </div>
+        </div>
+
+        <div class="event__map-wrap">
+          <iframe
+            id="event-map-frame"
+            class="event__map-frame"
+            src="${sanitizeUrl(v.mapEmbedUrl)}"
+            title="Bản đồ chỉ đường ${escapeHtml(v.name)}"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <div class="event__map-pin-label" id="event-map-pin-label">
+            ${ICONS.mapPin}
+            <span>Ghim tọa độ ${escapeHtml(v.sideLabel)}: ${escapeHtml(v.address)}</span>
+          </div>
         </div>
       </div>
     </section>
@@ -641,10 +557,10 @@ function renderEventSection(config) {
 }
 
 /**
- * Timeline câu chuyện tình yêu
+ * Chuyện Tình Yêu — 4 mốc kỷ niệm
  */
 function renderStoryTimeline(config) {
-  const timelineItems = config.story.map((item) => {
+  const items = config.story.map((item) => {
     const iconSvg = ICONS[item.icon] || ICONS.heart;
     return `
       <article class="timeline__item reveal">
@@ -660,51 +576,33 @@ function renderStoryTimeline(config) {
   }).join('');
 
   return `
-    <section class="story section section--surface reveal" id="story">
-      <div class="content-wrapper">
-        ${renderSectionHeader('Chuyện Tình Yêu', 'Hành Trình Bên Nhau')}
-        <div class="timeline">
-          ${timelineItems}
-        </div>
+    <section class="story section reveal" id="story">
+      ${renderSectionHeading('Chuyện Tình Yêu')}
+      <div class="timeline">
+        ${items}
       </div>
     </section>
   `;
 }
 
 /**
- * Album ảnh cưới (Editorial Bento Grid: 7 ảnh khít 100% cả Mobile 2 cột lẫn Desktop 3 cột)
+ * Album Ảnh Cưới (7 ảnh khít 0 ô trống trên Mobile & Desktop)
  */
 function renderGallerySection(config) {
   const total = config.gallery.length;
-
   const items = config.gallery.map((item, index) => {
     const classes = ['gallery__item', 'tilt-card'];
     if (index === 0) classes.push('gallery__item--lead');
-    if (total === 7 && index === 1) classes.push('gallery__item--tall-match');
-    if (total === 7 && index === 5) classes.push('gallery__item--tall-match');
+    if (total === 7 && (index === 1 || index === 5)) classes.push('gallery__item--tall-match');
     if (total === 7 && index === 6) classes.push('gallery__item--tail');
 
     const safeGrad = sanitizeGradient(item.placeholderGradient);
     const mediaHtml = item.src
-      ? `
-        <img
-          class="gallery__img"
-          src="${sanitizeUrl(item.src)}"
-          alt="${escapeHtml(item.alt)}"
-          loading="lazy"
-          decoding="async"
-          data-fallback-grad="${escapeHtml(safeGrad)}"
-        >
-      `
+      ? `<img class="gallery__img" src="${sanitizeUrl(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy" decoding="async" data-fallback-grad="${escapeHtml(safeGrad)}">`
       : `<div class="gallery__placeholder" style="background: ${safeGrad}">${escapeHtml(item.alt)}</div>`;
 
     return `
-      <button
-        type="button"
-        class="${classes.join(' ')}"
-        data-index="${index}"
-        aria-label="Phóng to ảnh: ${escapeHtml(item.alt)}"
-      >
+      <button type="button" class="${classes.join(' ')}" data-index="${index}" aria-label="Phóng to ảnh: ${escapeHtml(item.alt)}">
         ${mediaHtml}
         <span class="gallery__caption">${escapeHtml(item.alt)}</span>
       </button>
@@ -713,59 +611,82 @@ function renderGallerySection(config) {
 
   return `
     <section class="gallery section reveal" id="gallery">
-      <div class="content-wrapper content-wrapper--wide">
-        ${renderSectionHeader('Album Ảnh Cưới', 'Khoảnh Khắc Hạnh Phúc')}
-        <div class="gallery__grid">
-          ${items}
-        </div>
+      ${renderSectionHeading('Album Ảnh Cưới')}
+      <div class="gallery__grid">
+        ${items}
       </div>
     </section>
   `;
 }
 
 /**
- * Form RSVP thông minh + Sổ lưu bút lời chúc trực tiếp
+ * Xác Nhận Tham Dự (RSVP + Sổ Lưu Bút) & Hộp Mừng Cưới trực tiếp (2 cột trên Desktop)
  */
-function renderRSVPSection() {
-  return `
-    <section class="rsvp section section--surface reveal" id="rsvp">
-      <div class="content-wrapper">
-        ${renderSectionHeader('Xác Nhận', 'Tham Dự & Lời Chúc')}
+function renderRSVPAndGiftSection(config) {
+  const { groom, bride } = config.bank;
+  const { couple } = config;
 
-        <div class="rsvp__card">
-          <form class="rsvp__form" id="rsvp-form" novalidate>
+  const renderBankPanel = (info, side) => `
+    <div id="inline-gift-${side}" ${side === 'bride' ? 'hidden' : ''}>
+      <button type="button" class="gift-qr-btn" data-zoom-qr="${side}" aria-label="Phóng to mã QR ${escapeHtml(info.bankName)}">
+        <img src="${sanitizeUrl(info.qrImage)}" alt="Mã QR chuyển khoản ${escapeHtml(info.bankName)}">
+      </button>
+      <p class="gift-bank-name">${escapeHtml(info.bankName)}</p>
+      <p class="gift-account-number">${escapeHtml(info.accountNumber)}</p>
+      <p class="gift-account-holder">${escapeHtml(info.accountHolder)}</p>
+      <button type="button" class="btn btn--burgundy gift-copy-btn" data-account="${escapeHtml(info.accountNumber)}">
+        ${ICONS.copy}
+        <span>Sao chép STK</span>
+      </button>
+    </div>
+  `;
+
+  return `
+    <section class="section reveal" id="rsvp">
+      <div class="rsvp-gift-grid">
+        <!-- Cột trái: Form RSVP & Sổ lưu bút -->
+        <div class="panel-card">
+          <h2 class="panel-card__title">Xác Nhận Tham Dự</h2>
+
+          <form id="rsvp-form" novalidate>
             <div class="form-group" id="fg-name">
-              <label for="rsvp-name">Họ và tên khách mời</label>
-              <input type="text" id="rsvp-name" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Tuấn" required>
+              <div class="input-wrap">
+                <span class="input-wrap__icon" aria-hidden="true">${ICONS.user}</span>
+                <input type="text" id="rsvp-name" autocomplete="name" placeholder="Họ và tên của bạn" required aria-label="Họ và tên">
+              </div>
               <p class="error-msg">Vui lòng nhập họ và tên của bạn.</p>
             </div>
 
             <div class="form-group">
-              <label>Trạng thái tham dự</label>
-              <div class="radio-group">
+              <div class="radio-group" role="radiogroup" aria-label="Trạng thái tham dự">
                 <div class="radio-option">
                   <input type="radio" id="rsvp-attend" name="rsvp-status" value="attending" checked>
-                  <label for="rsvp-attend">Sẽ đến chung vui</label>
+                  <label for="rsvp-attend">Có tham dự</label>
                 </div>
                 <div class="radio-option">
                   <input type="radio" id="rsvp-decline" name="rsvp-status" value="declined">
-                  <label for="rsvp-decline">Xin phép vắng mặt</label>
+                  <label for="rsvp-decline">Xin phép vắng</label>
                 </div>
               </div>
             </div>
 
             <div class="form-group" id="fg-guests">
-              <label for="rsvp-guests">Số người tham dự (1 – 10)</label>
-              <input type="number" id="rsvp-guests" min="1" max="10" value="1" inputmode="numeric">
-              <p class="error-msg">Vui lòng nhập số người từ 1 đến 10.</p>
+              <div class="input-wrap">
+                <span class="input-wrap__icon" aria-hidden="true">${ICONS.users}</span>
+                <input type="number" id="rsvp-guests" min="1" max="10" value="1" inputmode="numeric" placeholder="Số người đi cùng (1–10)" aria-label="Số người đi cùng">
+              </div>
+              <p class="error-msg">Số người tham dự phải từ 1 đến 10.</p>
             </div>
 
             <div class="form-group">
-              <label for="rsvp-wishes">Lời chúc gửi cô dâu chú rể</label>
-              <textarea id="rsvp-wishes" placeholder="Viết vài dòng chúc phúc cho ${escapeHtml(WEDDING_CONFIG.couple.groom.shortName)} &amp; ${escapeHtml(WEDDING_CONFIG.couple.bride.shortName)}..."></textarea>
+              <div class="input-wrap input-wrap--textarea">
+                <span class="input-wrap__icon" aria-hidden="true">${ICONS.message}</span>
+                <textarea id="rsvp-wishes" placeholder="Gửi lời chúc tới ${escapeHtml(couple.groom.shortName)} &amp; ${escapeHtml(couple.bride.shortName)}..." aria-label="Lời chúc"></textarea>
+              </div>
             </div>
 
-            <button type="submit" class="btn btn--gold rsvp__submit" id="rsvp-submit">
+            <button type="submit" class="btn btn--burgundy rsvp__submit" id="rsvp-submit">
+              ${ICONS.send}
               <span>Gửi xác nhận</span>
             </button>
           </form>
@@ -775,78 +696,95 @@ function renderRSVPSection() {
             <div class="wishes-list" id="wishes-list"></div>
           </div>
         </div>
+
+        <!-- Cột phải: Hộp Mừng Cưới trực tiếp -->
+        <div class="panel-card gift-inline" id="gift">
+          <h2 class="panel-card__title">Hộp Mừng Cưới</h2>
+
+          <div class="gift-tabs" role="tablist" aria-label="Chọn tài khoản mừng cưới">
+            <button type="button" class="gift-tab active" role="tab" aria-selected="true" data-gift-side="groom">Nhà Trai</button>
+            <button type="button" class="gift-tab" role="tab" aria-selected="false" data-gift-side="bride">Nhà Gái</button>
+          </div>
+
+          ${renderBankPanel(groom, 'groom')}
+          ${renderBankPanel(bride, 'bride')}
+
+          <p class="gift-note">Chạm vào mã QR để phóng to • Cảm ơn tình cảm của bạn!</p>
+        </div>
       </div>
     </section>
   `;
 }
 
 /**
- * Hộp mừng cưới
+ * Footer dải lụa đỏ nhung uốn lượn & hoa hồng
  */
-function renderGiftSection() {
+function renderFooter(config) {
+  const names = `${escapeHtml(config.couple.groom.shortName)} &amp; ${escapeHtml(config.couple.bride.shortName)}`;
   return `
-    <section class="gift section reveal" id="gift">
-      <div class="content-wrapper">
-        ${renderSectionHeader('Hộp Mừng Cưới', 'Gửi Trao Yêu Thương')}
-        <p class="gift__desc">
-          Sự hiện diện của bạn là món quà quý giá nhất đối với chúng mình.
-          Nếu bạn ở xa và muốn gửi quà mừng, xin nhấn nút bên dưới.
-        </p>
-        <button type="button" class="btn btn--gold" id="btn-open-gift">
-          ${ICONS.gift}
-          <span>Mở Hộp Mừng Cưới</span>
-        </button>
+    <footer class="footer" id="footer">
+      <p class="footer__thankyou">Cảm ơn bạn đã đến chung vui cùng chúng tôi!</p>
+      <div class="footer__couple-row">
+        <span class="footer__monogram">${names}</span>
       </div>
-    </section>
+    </footer>
   `;
 }
 
 /**
- * Modal QR mừng cưới (hỗ trợ tab Nhà Trai / Nhà Gái + Copy 1 chạm)
+ * Thanh điều hướng dưới cùng trên điện thoại (giống mockup)
+ */
+function renderMobileDock() {
+  return `
+    <nav class="mobile-dock" id="mobile-dock" aria-label="Điều hướng nhanh">
+      <a href="#hero" class="mobile-dock__item active" data-dock-target="hero">
+        ${ICONS.home}
+        <span>Trang chủ</span>
+      </a>
+      <a href="#event" class="mobile-dock__item" data-dock-target="event">
+        ${ICONS.mapPin}
+        <span>Địa điểm</span>
+      </a>
+      <a href="#gallery" class="mobile-dock__item" data-dock-target="gallery">
+        ${ICONS.gallery}
+        <span>Album</span>
+      </a>
+      <a href="#rsvp" class="mobile-dock__item" data-dock-target="rsvp">
+        ${ICONS.checkCircle}
+        <span>Xác nhận</span>
+      </a>
+      <a href="#gift" class="mobile-dock__item" data-dock-target="gift">
+        ${ICONS.gift}
+        <span>Mừng cưới</span>
+      </a>
+    </nav>
+  `;
+}
+
+/**
+ * Modal phóng to mã QR khi bấm vào QR
  */
 function renderGiftModal(config) {
-  const { groom, bride } = config.bank;
-
-  const renderBankPanel = (info, side) => {
-    const qrHtml = info.qrImage
-      ? `<img src="${sanitizeUrl(info.qrImage)}" alt="Mã QR chuyển khoản ${escapeHtml(info.bankName)}">`
-      : `<div class="gift-modal__qr-fallback">${ICONS.gift}</div>`;
-
-    return `
-      <div class="gift-modal__content" id="gift-content-${side}" ${side === 'bride' ? 'hidden' : ''}>
-        <div class="gift-modal__qr">${qrHtml}</div>
-        <p class="gift-modal__bank-name">${escapeHtml(info.bankName)}</p>
-        <p class="gift-modal__account-number">${escapeHtml(info.accountNumber)}</p>
-        <p class="gift-modal__account-holder">${escapeHtml(info.accountHolder)}</p>
-        <button type="button" class="gift-modal__copy" data-account="${escapeHtml(info.accountNumber)}">
-          ${ICONS.copy}
-          <span>Copy số tài khoản</span>
-        </button>
-      </div>
-    `;
-  };
-
+  const g = config.bank.groom;
   return `
-    <div class="gift-modal" id="gift-modal" role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
+    <div class="gift-modal" id="gift-modal" role="dialog" aria-modal="true" aria-label="Mã QR mừng cưới phóng to">
       <div class="gift-modal__card">
-        <button type="button" class="gift-modal__close" id="gift-modal-close" aria-label="Đóng hộp mừng cưới">
-          ${ICONS.close}
-        </button>
-        <h3 class="gift-modal__title" id="gift-modal-title">Mừng Cưới</h3>
-        <div class="gift-modal__tabs" role="tablist">
-          <button type="button" class="gift-modal__tab active" role="tab" aria-selected="true" data-tab="groom">Nhà Trai</button>
-          <button type="button" class="gift-modal__tab" role="tab" aria-selected="false" data-tab="bride">Nhà Gái</button>
+        <button type="button" class="gift-modal__close" id="gift-modal-close" aria-label="Đóng">${ICONS.close}</button>
+        <div class="gift-modal__qr">
+          <img id="gift-modal-img" src="${sanitizeUrl(g.qrImage)}" alt="Mã QR phóng to">
         </div>
-        ${renderBankPanel(groom, 'groom')}
-        ${renderBankPanel(bride, 'bride')}
+        <p class="gift-bank-name" id="gift-modal-bank">${escapeHtml(g.bankName)}</p>
+        <p class="gift-account-number" id="gift-modal-acc">${escapeHtml(g.accountNumber)}</p>
+        <p class="gift-account-holder" id="gift-modal-holder">${escapeHtml(g.accountHolder)}</p>
+        <button type="button" class="btn btn--burgundy gift-copy-btn" id="gift-modal-copy" data-account="${escapeHtml(g.accountNumber)}">
+          ${ICONS.copy}
+          <span>Sao chép STK</span>
+        </button>
       </div>
     </div>
   `;
 }
 
-/**
- * Lightbox xem ảnh toàn màn hình
- */
 function renderLightbox() {
   return `
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh cưới phóng to">
@@ -864,49 +802,25 @@ function renderLightbox() {
   `;
 }
 
-/**
- * Footer — Lời cảm ơn + Monogram
- */
-function renderFooter(config) {
-  const { groom, bride } = config.couple;
-  const monogram = `${escapeHtml(groom.initial)} &amp; ${escapeHtml(bride.initial)}`;
-
-  return `
-    <footer class="footer section" id="footer">
-      <div class="content-wrapper">
-        <p class="footer__thankyou reveal">Cảm ơn bạn!</p>
-        <p class="footer__message reveal">
-          Sự hiện diện và lời chúc phúc của bạn là điều tuyệt vời nhất<br>
-          trong ngày chung đôi của chúng mình.
-        </p>
-        <div class="footer__monogram-wrap reveal">
-          <span class="footer__monogram">${monogram}</span>
-        </div>
-      </div>
-    </footer>
-  `;
-}
-
 
 /* ============================================================
-   4. THREE.JS 3D SNOW ENGINE — "ÁNH TUYẾT"
-   - Bụi tuyết bokeh lấp lánh trên nền đêm mở phong bì → chuyển ánh sương pha lê trên nền trắng tuyết
-   - Bông tuyết 6 cánh tinh thể vẽ procedural Canvas 2D bằng InstancedMesh (1 draw call, mượt 60 FPS)
-   - Luồng tuyết pha lê & ánh champagne bung tỏa khi mở dấu sáp
-   - DeltaTime độc lập 60Hz/120Hz + wrap quanh cameraY để cuộn sâu vẫn đầy tuyết rơi
+   4. THREE.JS 3D ENGINE — CÁNH HOA HỒNG NHUNG & ÁNH TUYẾT VÀNG
+   - 3D curved rose petals bằng InstancedMesh (1 draw call, mượt 60 FPS)
+   - Bụi ánh tuyết vàng champagne tinh tế giữ dấu ấn tên cô dâu "Ánh Tuyết"
+   - Bung cánh hoa & ánh vàng khi bấm "Mở Thiệp"
    ============================================================ */
 
 let threeScene = null;
 let threeCamera = null;
 let threeRenderer = null;
 let threeClock = null;
-let snowDustPoints = null;
-let snowflakeMesh = null;
-let snowflakeData = [];
+let shimmerPoints = null;
+let petalMesh = null;
+let petalData = [];
+let petalDummy = null;
 let burstPoints = null;
 let burstVelocities = null;
 let burstLife = 0;
-let flakeDummy = null;
 
 let pointerX = 0;
 let pointerY = 0;
@@ -916,7 +830,6 @@ let currentScrollY = 0;
 let targetScrollY = 0;
 let isRendering = true;
 let animationFrameId = null;
-let isEnvelopeOpen = false;
 let elapsedAccum = 0;
 
 function isWebGLAvailable() {
@@ -937,10 +850,7 @@ function lerp(start, end, factor) {
   return start + (end - start) * factor;
 }
 
-/**
- * Tạo texture hạt bụi tuyết bokeh tròn mềm
- */
-function createSnowBokehTexture() {
+function createBokehTexture() {
   const size = 64;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -948,101 +858,44 @@ function createSnowBokehTexture() {
   const ctx = canvas.getContext('2d');
   const half = size / 2;
   const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
-  grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  grad.addColorStop(0.34, 'rgba(244, 249, 255, 0.85)');
-  grad.addColorStop(0.7, 'rgba(218, 232, 246, 0.25)');
-  grad.addColorStop(1, 'rgba(218, 232, 246, 0)');
+  grad.addColorStop(0, 'rgba(255, 250, 238, 1)');
+  grad.addColorStop(0.35, 'rgba(220, 191, 142, 0.8)');
+  grad.addColorStop(0.75, 'rgba(179, 139, 77, 0.22)');
+  grad.addColorStop(1, 'rgba(179, 139, 77, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
-
   const tex = new THREE.CanvasTexture(canvas);
   tex.needsUpdate = true;
   return tex;
 }
 
-/**
- * Vẽ tinh thể bông tuyết 6 cánh sắc nét trên Canvas 2D (tải 0KB, cực nhẹ GPU)
- */
-function createSnowflakeTexture() {
-  const size = 128;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  const cx = size / 2;
-  const cy = size / 2;
-  const radius = size * 0.41;
+function createPetalGeometry() {
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0);
+  shape.bezierCurveTo(0.13, 0.07, 0.16, 0.24, 0.05, 0.34);
+  shape.bezierCurveTo(0.01, 0.37, -0.01, 0.37, -0.05, 0.34);
+  shape.bezierCurveTo(-0.16, 0.24, -0.13, 0.07, 0, 0);
 
-  // Quầng sáng mềm quanh tâm tinh thể
-  const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 1.12);
-  halo.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
-  halo.addColorStop(0.45, 'rgba(255, 255, 255, 0.18)');
-  halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
-  ctx.fillStyle = halo;
-  ctx.fillRect(0, 0, size, size);
-
-  // Vẽ 6 nhánh tinh thể đối xứng lục giác
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
-  ctx.lineCap = 'round';
-
-  for (let i = 0; i < 6; i++) {
-    ctx.save();
-    ctx.rotate((Math.PI / 3) * i);
-
-    // Nhánh chính
-    ctx.lineWidth = 3.2;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(0, -radius);
-    ctx.stroke();
-
-    // Nhánh chữ V cấp 1 & cấp 2
-    ctx.lineWidth = 2.2;
-    const branches = [
-      { y: -radius * 0.42, len: radius * 0.24 },
-      { y: -radius * 0.7, len: radius * 0.2 },
-    ];
-    branches.forEach((b) => {
-      ctx.beginPath();
-      ctx.moveTo(0, b.y);
-      ctx.lineTo(-b.len * 0.72, b.y - b.len * 0.72);
-      ctx.moveTo(0, b.y);
-      ctx.lineTo(b.len * 0.72, b.y - b.len * 0.72);
-      ctx.stroke();
-    });
-
-    ctx.restore();
+  const geometry = new THREE.ShapeGeometry(shape, 6);
+  geometry.center();
+  const pos = geometry.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    pos.setZ(i, (x * x * 1.9) + (y * y * 0.75));
   }
-
-  // Tâm lục giác sáng
-  ctx.fillStyle = 'rgba(255, 255, 255, 1)';
-  ctx.beginPath();
-  ctx.arc(0, 0, 4.2, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
-  return tex;
+  geometry.computeVertexNormals();
+  return geometry;
 }
 
 function initThreeJS() {
-  if (!isWebGLAvailable() || typeof THREE === 'undefined') {
-    return;
-  }
+  if (!isWebGLAvailable() || typeof THREE === 'undefined') return;
 
   threeScene = new THREE.Scene();
   threeClock = new THREE.Clock();
 
-  threeCamera = new THREE.PerspectiveCamera(
-    55,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    100
-  );
-  threeCamera.position.set(0, 0, 5.5);
+  threeCamera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+  threeCamera.position.set(0, 0, 10);
 
   threeRenderer = new THREE.WebGLRenderer({
     antialias: !isMobileDevice(),
@@ -1058,7 +911,13 @@ function initThreeJS() {
   canvas.setAttribute('aria-hidden', 'true');
   document.body.prepend(canvas);
 
-  createSnowDustParticles();
+  const ambient = new THREE.AmbientLight(0xfff4e6, 0.92);
+  const dir = new THREE.DirectionalLight(0xffe1c2, 0.85);
+  dir.position.set(4, 8, 6);
+  threeScene.add(ambient, dir);
+
+  createShimmerParticles();
+  createRosePetals();
 
   window.addEventListener('resize', onWindowResize);
   document.addEventListener('mousemove', onPointerMove, { passive: true });
@@ -1073,91 +932,135 @@ function initThreeJS() {
   animateThree();
 }
 
-/**
- * Hệ bụi tuyết bokeh lơ lửng chậm (tối ưu số hạt cho 60 FPS trên điện thoại)
- */
-function createSnowDustParticles() {
-  const count = isMobileDevice() ? 78 : 190;
+function createShimmerParticles() {
+  const count = isMobileDevice() ? 55 : 120;
   const geometry = new THREE.BufferGeometry();
   const positions = new Float32Array(count * 3);
   const velocities = new Float32Array(count * 3);
 
   for (let i = 0; i < count; i++) {
     const i3 = i * 3;
-    positions[i3] = (Math.random() - 0.5) * 20;
-    positions[i3 + 1] = (Math.random() - 0.5) * 20;
-    positions[i3 + 2] = (Math.random() - 0.5) * 8 - 1;
+    positions[i3] = (Math.random() - 0.5) * 18;
+    positions[i3 + 1] = (Math.random() - 0.5) * 18;
+    positions[i3 + 2] = (Math.random() - 0.5) * 5 - 1;
 
-    velocities[i3] = (Math.random() - 0.5) * 0.16;
-    velocities[i3 + 1] = -(0.14 + Math.random() * 0.22); // rơi nhẹ như tuyết bay
+    velocities[i3] = (Math.random() - 0.5) * 0.14;
+    velocities[i3 + 1] = -(0.12 + Math.random() * 0.18);
     velocities[i3 + 2] = (Math.random() - 0.5) * 0.04;
   }
 
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
   const material = new THREE.PointsMaterial({
-    color: new THREE.Color('#EAF3FC'),
-    map: createSnowBokehTexture(),
-    size: isMobileDevice() ? 0.22 : 0.26,
+    color: new THREE.Color('#C59B56'),
+    map: createBokehTexture(),
+    size: isMobileDevice() ? 0.18 : 0.22,
     transparent: true,
-    opacity: 0.9,
-    blending: THREE.AdditiveBlending,
+    opacity: 0.42,
+    blending: THREE.NormalBlending,
     depthWrite: false,
     sizeAttenuation: true,
   });
 
-  snowDustPoints = new THREE.Points(geometry, material);
-  snowDustPoints.userData.velocities = velocities;
-  threeScene.add(snowDustPoints);
+  shimmerPoints = new THREE.Points(geometry, material);
+  shimmerPoints.userData.velocities = velocities;
+  threeScene.add(shimmerPoints);
 }
 
-/**
- * Chuyển hạt bụi tuyết sang sắc sương pha lê & vàng champagne sau khi mở thiệp
- * để nổi rõ tinh tế trên nền trắng tuyết (#F4F7FA) thay vì bị trắng hóa.
- */
-function switchSnowToEditorialLightMode() {
-  if (!snowDustPoints) return;
-  const mat = snowDustPoints.material;
-  mat.color.set(WEDDING_CONFIG.theme?.frost || '#7E93A8');
-  mat.blending = THREE.NormalBlending;
-  mat.opacity = 0.42;
-  mat.size = isMobileDevice() ? 0.18 : 0.21;
-  mat.needsUpdate = true;
+function createRosePetals() {
+  const count = isMobileDevice() ? 16 : 32;
+  const geometry = createPetalGeometry();
+  const material = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 0.52,
+    metalness: 0.08,
+    transparent: true,
+    opacity: 0.78,
+    side: THREE.DoubleSide,
+  });
+
+  petalMesh = new THREE.InstancedMesh(geometry, material, count);
+  petalMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  petalDummy = new THREE.Object3D();
+
+  // Sắc cánh hoa hồng nhung đỏ rượu vang + hoa hồng phấn kem
+  const palette = [
+    new THREE.Color('#8E1C28'),
+    new THREE.Color('#A92836'),
+    new THREE.Color('#6F131D'),
+    new THREE.Color('#C9646B'),
+  ];
+
+  petalData = [];
+  for (let i = 0; i < count; i++) {
+    // Ưu tiên rơi nhẹ dọc 2 biên trái/phải để không che chữ giữa màn hình
+    const sideBias = (i % 2 === 0 ? -1 : 1) * (3.2 + Math.random() * 5.8);
+    const p = {
+      x: isMobileDevice() ? (Math.random() - 0.5) * 14 : sideBias,
+      y: (Math.random() - 0.5) * 18,
+      z: (Math.random() - 0.5) * 5 - 1,
+      rx: Math.random() * Math.PI * 2,
+      ry: Math.random() * Math.PI * 2,
+      rz: Math.random() * Math.PI * 2,
+      vrx: (Math.random() - 0.5) * 0.9,
+      vry: (Math.random() - 0.5) * 1.1,
+      vrz: (Math.random() - 0.5) * 0.7,
+      fallSpeed: 0.34 + Math.random() * 0.36,
+      swayAmp: 0.32 + Math.random() * 0.42,
+      swayFreq: 0.45 + Math.random() * 0.6,
+      phase: Math.random() * Math.PI * 2,
+      scale: 0.62 + Math.random() * 0.58,
+    };
+    petalData.push(p);
+
+    petalDummy.position.set(p.x, p.y, p.z);
+    petalDummy.rotation.set(p.rx, p.ry, p.rz);
+    petalDummy.scale.setScalar(p.scale);
+    petalDummy.updateMatrix();
+    petalMesh.setMatrixAt(i, petalDummy.matrix);
+    petalMesh.setColorAt(i, palette[i % palette.length]);
+  }
+
+  petalMesh.instanceMatrix.needsUpdate = true;
+  if (petalMesh.instanceColor) petalMesh.instanceColor.needsUpdate = true;
+  threeScene.add(petalMesh);
 }
 
-/**
- * Bung luồng tinh thể tuyết ánh champagne khi bấm mở con dấu sáp
- */
-function triggerSnowBurst() {
+function triggerOpenBurst() {
   if (!threeScene || prefersReducedMotion()) return;
+  if (burstPoints) {
+    threeScene.remove(burstPoints);
+    burstPoints.geometry.dispose();
+    burstPoints.material.dispose();
+  }
 
-  const count = isMobileDevice() ? 38 : 74;
+  const count = isMobileDevice() ? 32 : 60;
   const geometry = new THREE.BufferGeometry();
   const positions = new Float32Array(count * 3);
   burstVelocities = new Float32Array(count * 3);
+  const startY = threeCamera ? threeCamera.position.y + 1.2 : 1.2;
 
   for (let i = 0; i < count; i++) {
     const i3 = i * 3;
     positions[i3] = 0;
-    positions[i3 + 1] = 0;
+    positions[i3 + 1] = startY;
     positions[i3 + 2] = 0.5;
 
     const angle = Math.random() * Math.PI * 2;
-    const speed = 1.5 + Math.random() * 3.4;
+    const speed = 1.8 + Math.random() * 3.6;
     burstVelocities[i3] = Math.cos(angle) * speed;
     burstVelocities[i3 + 1] = Math.sin(angle) * speed;
-    burstVelocities[i3 + 2] = (Math.random() - 0.3) * 2.2;
+    burstVelocities[i3 + 2] = (Math.random() - 0.3) * 2;
   }
 
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-
   const material = new THREE.PointsMaterial({
-    color: new THREE.Color('#F2E5C6'),
-    map: createSnowflakeTexture(),
+    color: new THREE.Color('#D4AF6E'),
+    map: createBokehTexture(),
     size: 0.34,
     transparent: true,
-    opacity: 0.96,
-    blending: THREE.AdditiveBlending,
+    opacity: 0.95,
+    blending: THREE.NormalBlending,
     depthWrite: false,
     sizeAttenuation: true,
   });
@@ -1165,70 +1068,6 @@ function triggerSnowBurst() {
   burstPoints = new THREE.Points(geometry, material);
   burstLife = 1.0;
   threeScene.add(burstPoints);
-}
-
-/**
- * Hệ bông tuyết tinh thể 6 cánh xoay 3D bằng InstancedMesh (1 draw call duy nhất)
- */
-function createFallingSnowflakes() {
-  if (!threeScene || snowflakeMesh) return;
-
-  const count = isMobileDevice() ? 28 : 54;
-  const geometry = new THREE.PlaneGeometry(0.42, 0.42);
-  const material = new THREE.MeshBasicMaterial({
-    color: 0xffffff,
-    map: createSnowflakeTexture(),
-    transparent: true,
-    opacity: 0.72,
-    alphaTest: 0.02,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-  });
-
-  snowflakeMesh = new THREE.InstancedMesh(geometry, material, count);
-  snowflakeMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  if (!flakeDummy) flakeDummy = new THREE.Object3D();
-
-  // Phối sắc tinh thể Ánh Tuyết: xanh sương mai, bạc băng & vàng champagne ấm
-  const palette = [
-    new THREE.Color('#8BA2BA'), // Xanh sương tuyết rõ nét trên nền trắng
-    new THREE.Color('#A2B8CE'), // Bạc pha lê
-    new THREE.Color('#C4A870'), // Ánh vàng champagne (Ánh Tuyết)
-    new THREE.Color('#95ABC2'), // Sương mai nhạt
-  ];
-
-  snowflakeData = [];
-
-  for (let i = 0; i < count; i++) {
-    const f = {
-      x: (Math.random() - 0.5) * 18,
-      y: (Math.random() - 0.5) * 18,
-      z: (Math.random() - 0.5) * 6 - 1.5,
-      rx: Math.random() * Math.PI * 2,
-      ry: Math.random() * Math.PI * 2,
-      rz: Math.random() * Math.PI * 2,
-      vrx: (Math.random() - 0.5) * 0.45,
-      vry: (Math.random() - 0.5) * 0.55,
-      vrz: (Math.random() - 0.5) * 0.65,
-      fallSpeed: 0.34 + Math.random() * 0.38,
-      swayAmp: 0.32 + Math.random() * 0.45,
-      swayFreq: 0.42 + Math.random() * 0.6,
-      phase: Math.random() * Math.PI * 2,
-      scale: 0.55 + Math.random() * 0.75,
-    };
-    snowflakeData.push(f);
-
-    flakeDummy.position.set(f.x, f.y, f.z);
-    flakeDummy.rotation.set(f.rx, f.ry, f.rz);
-    flakeDummy.scale.setScalar(f.scale);
-    flakeDummy.updateMatrix();
-    snowflakeMesh.setMatrixAt(i, flakeDummy.matrix);
-    snowflakeMesh.setColorAt(i, palette[i % palette.length]);
-  }
-
-  snowflakeMesh.instanceMatrix.needsUpdate = true;
-  if (snowflakeMesh.instanceColor) snowflakeMesh.instanceColor.needsUpdate = true;
-  threeScene.add(snowflakeMesh);
 }
 
 function animateThree() {
@@ -1243,43 +1082,33 @@ function animateThree() {
   pointerY = lerp(pointerY, targetPointerY, smoothFactor);
   currentScrollY = lerp(currentScrollY, targetScrollY, 1 - Math.exp(-7 * dt));
 
-  const cameraY = isEnvelopeOpen ? -(currentScrollY * 0.002) : 0;
+  const cameraY = -(currentScrollY * 0.002);
+  threeCamera.position.y = cameraY;
+  threeCamera.position.x = pointerX * 0.28;
+  threeCamera.lookAt(0, cameraY + pointerY * 0.12, 0);
 
-  if (isEnvelopeOpen) {
-    threeCamera.position.y = cameraY;
-    threeCamera.position.x = pointerX * 0.32;
-    threeCamera.lookAt(0, cameraY + pointerY * 0.14, 0);
-  } else {
-    threeCamera.position.x = pointerX * 0.24;
-    threeCamera.position.y = pointerY * 0.16;
-    threeCamera.lookAt(0, 0, 0);
-  }
-
-  // 1. Bụi tuyết bokeh bay nhẹ
-  if (snowDustPoints) {
-    const posArr = snowDustPoints.geometry.attributes.position.array;
-    const velArr = snowDustPoints.userData.velocities;
+  if (shimmerPoints) {
+    const posArr = shimmerPoints.geometry.attributes.position.array;
+    const velArr = shimmerPoints.userData.velocities;
     const count = posArr.length / 3;
     const halfSpanY = 10;
 
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
-      posArr[i3] += (velArr[i3] + Math.sin(elapsedAccum * 0.65 + i) * 0.09 + pointerX * 0.08) * dt;
+      posArr[i3] += (velArr[i3] + Math.sin(elapsedAccum * 0.65 + i) * 0.08 + pointerX * 0.07) * dt;
       posArr[i3 + 1] += velArr[i3 + 1] * dt;
       posArr[i3 + 2] += velArr[i3 + 2] * dt;
 
-      if (posArr[i3] > 10) posArr[i3] = -10;
-      if (posArr[i3] < -10) posArr[i3] = 10;
-
+      if (posArr[i3] > 9.5) posArr[i3] = -9.5;
+      if (posArr[i3] < -9.5) posArr[i3] = 9.5;
       if (posArr[i3 + 1] > cameraY + halfSpanY) posArr[i3 + 1] -= halfSpanY * 2;
       if (posArr[i3 + 1] < cameraY - halfSpanY) posArr[i3 + 1] += halfSpanY * 2;
     }
-    snowDustPoints.geometry.attributes.position.needsUpdate = true;
+    shimmerPoints.geometry.attributes.position.needsUpdate = true;
   }
 
-  // 2. Sparkle burst khi mở con dấu sáp
   if (burstPoints && burstLife > 0) {
-    burstLife -= dt * 0.88;
+    burstLife -= dt * 0.95;
     const posArr = burstPoints.geometry.attributes.position.array;
     const count = posArr.length / 3;
     for (let i = 0; i < count; i++) {
@@ -1287,12 +1116,11 @@ function animateThree() {
       posArr[i3] += burstVelocities[i3] * dt;
       posArr[i3 + 1] += burstVelocities[i3 + 1] * dt;
       posArr[i3 + 2] += burstVelocities[i3 + 2] * dt;
-      burstVelocities[i3] *= 0.96;
-      burstVelocities[i3 + 1] *= 0.96;
+      burstVelocities[i3] *= 0.95;
+      burstVelocities[i3 + 1] *= 0.95;
     }
     burstPoints.geometry.attributes.position.needsUpdate = true;
     burstPoints.material.opacity = Math.max(0, burstLife);
-
     if (burstLife <= 0) {
       threeScene.remove(burstPoints);
       burstPoints.geometry.dispose();
@@ -1302,36 +1130,32 @@ function animateThree() {
     }
   }
 
-  // 3. Bông tuyết 6 cánh xoay 3D rơi nhẹ — luôn wrap theo cameraY
-  if (snowflakeMesh && snowflakeData.length) {
-    const dummy = flakeDummy || new THREE.Object3D();
+  if (petalMesh && petalData.length) {
     const halfSpanY = 10;
+    for (let i = 0; i < petalData.length; i++) {
+      const p = petalData[i];
+      p.y -= p.fallSpeed * dt;
+      p.x += (Math.sin(elapsedAccum * p.swayFreq + p.phase) * p.swayAmp + pointerX * 0.1) * dt;
+      p.rx += p.vrx * dt;
+      p.ry += p.vry * dt;
+      p.rz += p.vrz * dt;
 
-    for (let i = 0; i < snowflakeData.length; i++) {
-      const f = snowflakeData[i];
-      f.y -= f.fallSpeed * dt;
-      f.x += (Math.sin(elapsedAccum * f.swayFreq + f.phase) * f.swayAmp + pointerX * 0.12) * dt;
-      f.rx += f.vrx * dt;
-      f.ry += f.vry * dt;
-      f.rz += f.vrz * dt;
-
-      if (f.y < cameraY - halfSpanY) {
-        f.y = cameraY + halfSpanY + Math.random() * 2;
-        f.x = (Math.random() - 0.5) * 18;
-      } else if (f.y > cameraY + halfSpanY + 3) {
-        f.y = cameraY - halfSpanY + Math.random() * 2;
+      if (p.y < cameraY - halfSpanY) {
+        p.y = cameraY + halfSpanY + Math.random() * 2;
+      } else if (p.y > cameraY + halfSpanY + 3) {
+        p.y = cameraY - halfSpanY + Math.random() * 2;
       }
 
-      if (f.x > 10) f.x = -10;
-      if (f.x < -10) f.x = 10;
+      if (p.x > 10) p.x = -10;
+      if (p.x < -10) p.x = 10;
 
-      dummy.position.set(f.x, f.y, f.z);
-      dummy.rotation.set(f.rx, f.ry, f.rz);
-      dummy.scale.setScalar(f.scale);
-      dummy.updateMatrix();
-      snowflakeMesh.setMatrixAt(i, dummy.matrix);
+      petalDummy.position.set(p.x, p.y, p.z);
+      petalDummy.rotation.set(p.rx, p.ry, p.rz);
+      petalDummy.scale.setScalar(p.scale);
+      petalDummy.updateMatrix();
+      petalMesh.setMatrixAt(i, petalDummy.matrix);
     }
-    snowflakeMesh.instanceMatrix.needsUpdate = true;
+    petalMesh.instanceMatrix.needsUpdate = true;
   }
 
   threeRenderer.render(threeScene, threeCamera);
@@ -1367,7 +1191,7 @@ function onVisibilityChange() {
     }
   } else if (!prefersReducedMotion()) {
     isRendering = true;
-    threeClock.getDelta(); // tránh delta nhảy vọt sau khi quay lại tab
+    threeClock.getDelta();
     animateThree();
   }
 }
@@ -1380,19 +1204,16 @@ function onVisibilityChange() {
 let audioElement = null;
 let mp3Available = true;
 let isMusicPlaying = false;
-
-// Web Audio fallback state (nhạc piano ambient lãng mạn khi không có file .mp3)
 let audioCtx = null;
 let ambientMasterGain = null;
 let ambientInterval = null;
 let ambientStep = 0;
 
-// Chuỗi hợp âm lãng mạn Cmaj7 -> Am7 -> Fmaj7 -> G6 (tần số Hz nhẹ nhàng)
 const ROMANTIC_ARPEGGIO = [
-  261.63, 329.63, 392.00, 493.88, 392.00, 329.63, // Cmaj7
-  220.00, 261.63, 329.63, 392.00, 329.63, 261.63, // Am7
-  174.61, 220.00, 261.63, 329.63, 261.63, 220.00, // Fmaj7
-  196.00, 246.94, 293.66, 329.63, 293.66, 246.94, // G6
+  261.63, 329.63, 392.00, 493.88, 392.00, 329.63,
+  220.00, 261.63, 329.63, 392.00, 329.63, 261.63,
+  174.61, 220.00, 261.63, 329.63, 261.63, 220.00,
+  196.00, 246.94, 293.66, 329.63, 293.66, 246.94,
 ];
 
 function startAmbientPiano() {
@@ -1405,14 +1226,11 @@ function startAmbientPiano() {
     ambientMasterGain.gain.value = 0.0001;
     ambientMasterGain.connect(audioCtx.destination);
   }
-
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
 
   const now = audioCtx.currentTime;
   ambientMasterGain.gain.cancelScheduledValues(now);
-  ambientMasterGain.gain.setTargetAtTime(0.11, now, 0.4);
+  ambientMasterGain.gain.setTargetAtTime(0.1, now, 0.4);
 
   const playNote = () => {
     if (!audioCtx || !ambientMasterGain) return;
@@ -1422,23 +1240,21 @@ function startAmbientPiano() {
     const t = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const overtone = audioCtx.createOscillator();
+    const overtoneGain = audioCtx.createGain();
     const filter = audioCtx.createBiquadFilter();
     const env = audioCtx.createGain();
 
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(freq, t);
-
     overtone.type = 'sine';
     overtone.frequency.setValueAtTime(freq * 2, t);
-
-    const overtoneGain = audioCtx.createGain();
     overtoneGain.gain.value = 0.14;
 
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1100, t);
+    filter.frequency.setValueAtTime(1050, t);
 
     env.gain.setValueAtTime(0.0001, t);
-    env.gain.linearRampToValueAtTime(0.65, t + 0.08);
+    env.gain.linearRampToValueAtTime(0.62, t + 0.08);
     env.gain.exponentialRampToValueAtTime(0.001, t + 2.4);
 
     osc.connect(filter);
@@ -1478,13 +1294,11 @@ function updateMusicToggleUI(playing) {
   if (!btn) return;
   btn.classList.toggle('playing', playing);
   btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-  if (label) {
-    label.textContent = playing ? 'Đang phát' : 'Bật nhạc';
-  }
+  if (label) label.textContent = playing ? 'Đang phát' : 'Bật nhạc';
 }
 
 function initMusic() {
-  if (WEDDING_CONFIG.music && WEDDING_CONFIG.music.src) {
+  if (WEDDING_CONFIG.music?.src) {
     audioElement = new Audio();
     audioElement.loop = true;
     audioElement.volume = 0.48;
@@ -1497,33 +1311,22 @@ function initMusic() {
     mp3Available = false;
   }
 
-  const toggleBtn = document.getElementById('music-toggle');
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      if (isMusicPlaying) {
-        pauseMusic();
-      } else {
-        playMusic(true);
-      }
-    });
-  }
+  document.getElementById('music-toggle')?.addEventListener('click', () => {
+    if (isMusicPlaying) pauseMusic();
+    else playMusic(true);
+  });
 }
 
 function playMusic(fromToggle = false) {
   if (audioElement && mp3Available) {
     audioElement.play()
-      .then(() => {
-        updateMusicToggleUI(true);
-      })
+      .then(() => updateMusicToggleUI(true))
       .catch(() => {
-        // Nếu file MP3 lỗi hoặc không tồn tại, tự chuyển sang nhạc Piano Web Audio
         mp3Available = false;
         if (WEDDING_CONFIG.music?.enableAmbientFallback) {
           const started = startAmbientPiano();
           updateMusicToggleUI(started);
-          if (started && fromToggle) {
-            showToast('Đang phát giai điệu piano cưới dịu nhẹ', 'info');
-          }
+          if (started && fromToggle) showToast('Đang phát giai điệu piano cưới dịu nhẹ', 'info');
         }
       });
     return;
@@ -1532,102 +1335,30 @@ function playMusic(fromToggle = false) {
   if (WEDDING_CONFIG.music?.enableAmbientFallback) {
     const started = startAmbientPiano();
     updateMusicToggleUI(started);
-  } else if (fromToggle) {
-    showToast('Chưa cấu hình file nhạc nền.', 'info');
   }
 }
 
 function pauseMusic() {
-  if (audioElement && !audioElement.paused) {
-    audioElement.pause();
-  }
+  if (audioElement && !audioElement.paused) audioElement.pause();
   stopAmbientPiano();
   updateMusicToggleUI(false);
 }
 
 
 /* ============================================================
-   6. INTERACTIONS — ENVELOPE, COUNTDOWN, TILT, LIGHTBOX,
-                     RSVP + GUESTBOOK, .ICS, GIFT MODAL
+   6. INTERACTIONS
    ============================================================ */
 
-/**
- * Chuỗi hiệu ứng mở phong bì 3D → rút thiệp → lùi camera → bung ánh kim → phát nhạc
- */
-let envelopeOpened = false;
-
-function handleOpenEnvelope() {
-  if (envelopeOpened) return;
-  envelopeOpened = true;
-
-  const overlay = document.getElementById('envelope-overlay');
-  const mainContent = document.getElementById('main-content');
-  const musicToggle = document.getElementById('music-toggle');
-  const mobileDock = document.getElementById('mobile-dock');
-  if (!overlay || !mainContent) return;
-
-  // Bước 1: Mở nắp phong bì 3D & rút thiệp lên + bung tuyết pha lê WebGL
-  overlay.classList.add('is-opening');
-  triggerSnowBurst();
-
-  // Phát nhạc ngay trong user gesture
-  playMusic(false);
-
-  const reduced = prefersReducedMotion();
-  const stageDelay = reduced ? 50 : 620;
-  const revealDelay = reduced ? 100 : 1080;
-
-  // Bước 2: Camera 3D lùi mượt + chuyển tuyết sang chế độ nền sáng + thả bông tuyết 6 cánh 3D
-  setTimeout(() => {
-    if (threeCamera) {
-      isEnvelopeOpen = true;
-      animateCameraPullback();
-      switchSnowToEditorialLightMode();
-      createFallingSnowflakes();
-    }
-  }, stageDelay);
-
-  // Bước 3: Chuyển cảnh vào nội dung thiệp chính + hiện thanh điều hướng mobile
-  setTimeout(() => {
-    overlay.classList.add('is-fading');
-    mainContent.classList.add('visible');
-    if (musicToggle) musicToggle.classList.add('visible');
-    if (mobileDock) mobileDock.classList.add('visible');
-
-    unlockScroll();
-    initScrollReveal();
-  }, revealDelay);
-
-  // Dọn DOM overlay sau khi fade hoàn tất
-  setTimeout(() => {
-    if (overlay.parentNode) overlay.remove();
-  }, revealDelay + 1000);
+function initOpenButton() {
+  document.getElementById('btn-open-invitation')?.addEventListener('click', () => {
+    triggerOpenBurst();
+    if (!isMusicPlaying) playMusic(false);
+    document.getElementById('family')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 }
 
-function animateCameraPullback() {
-  if (!threeCamera || prefersReducedMotion()) {
-    if (threeCamera) threeCamera.position.z = 10.2;
-    return;
-  }
-  const startZ = threeCamera.position.z;
-  const endZ = 10.2;
-  const duration = 1400;
-  const startTime = performance.now();
-
-  function step(now) {
-    const progress = Math.min((now - startTime) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    threeCamera.position.z = lerp(startZ, endZ, eased);
-    if (progress < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
-
-/**
- * Đồng hồ đếm ngược realtime tới đúng giờ đón khách (tự dừng interval khi kết thúc)
- */
 function startCountdown(dateStr, timeStr) {
-  const safeTime = /^\d{2}:\d{2}$/.test(timeStr || '') ? `${timeStr}:00` : '17:00:00';
+  const safeTime = /^\d{2}:\d{2}$/.test(timeStr || '') ? `${timeStr}:00` : '14:00:00';
   const targetDate = new Date(`${dateStr}T${safeTime}`);
   let timerId = null;
 
@@ -1640,39 +1371,26 @@ function startCountdown(dateStr, timeStr) {
     if (!countdownEl || !daysEl) return;
 
     const diff = targetDate.getTime() - Date.now();
-
     if (Number.isNaN(diff) || diff <= 0) {
       countdownEl.classList.add('countdown--finished');
       countdownEl.innerHTML = '<span>Hôm nay là ngày trọng đại của chúng mình!</span>';
-      if (timerId) {
-        clearInterval(timerId);
-        timerId = null;
-      }
+      if (timerId) clearInterval(timerId);
       return;
     }
 
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
-
-    daysEl.textContent = String(days).padStart(2, '0');
-    hoursEl.textContent = String(hours).padStart(2, '0');
-    minutesEl.textContent = String(minutes).padStart(2, '0');
-    secondsEl.textContent = String(seconds).padStart(2, '0');
+    daysEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    hoursEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+    minutesEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+    secondsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
   }
 
   update();
   timerId = setInterval(update, 1000);
 }
 
-/**
- * Scroll reveal bằng IntersectionObserver
- */
 function initScrollReveal() {
   const reveals = document.querySelectorAll('.reveal');
   if (!reveals.length) return;
-
   if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
     reveals.forEach((el) => el.classList.add('revealed'));
     return;
@@ -1685,75 +1403,116 @@ function initScrollReveal() {
         observer.unobserve(entry.target);
       }
     });
-  }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -24px 0px',
-  });
+  }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
 
   reveals.forEach((el) => observer.observe(el));
 }
 
-/**
- * Hiệu ứng nghiêng 3D (Subtle Tilt) hỗ trợ cả chuột desktop lẫn chạm mobile
- */
 function initTiltEffect() {
   if (prefersReducedMotion()) return;
-
-  const cards = document.querySelectorAll('.tilt-card');
-  cards.forEach((card) => {
-    const applyTilt = (clientX, clientY) => {
-      const rect = card.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const x = (clientX - rect.left) / rect.width - 0.5;
-      const y = (clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(700px) rotateY(${(x * 6).toFixed(2)}deg) rotateX(${(-y * 6).toFixed(2)}deg) translateY(-2px)`;
+  document.querySelectorAll('.tilt-card').forEach((card) => {
+    const apply = (cx, cy) => {
+      const r = card.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const x = (cx - r.left) / r.width - 0.5;
+      const y = (cy - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(700px) rotateY(${(x * 5).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg)`;
     };
+    const reset = () => { card.style.transform = ''; };
 
-    const resetTilt = () => {
-      card.style.transform = '';
-    };
-
-    card.addEventListener('mousemove', (e) => applyTilt(e.clientX, e.clientY));
-    card.addEventListener('mouseleave', resetTilt);
-
+    card.addEventListener('mousemove', (e) => apply(e.clientX, e.clientY));
+    card.addEventListener('mouseleave', reset);
     card.addEventListener('touchstart', (e) => {
-      if (e.touches.length > 0) applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+      if (e.touches.length) apply(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
-    card.addEventListener('touchend', resetTilt, { passive: true });
-    card.addEventListener('touchcancel', resetTilt, { passive: true });
+    card.addEventListener('touchend', reset, { passive: true });
+    card.addEventListener('touchcancel', reset, { passive: true });
   });
 }
 
-/**
- * Scroll Parallax + Thanh tiến độ cuộn ánh kim
- */
 function initScrollParallax() {
   const progressBar = document.getElementById('scroll-progress');
-
-  const onScroll = () => {
+  window.addEventListener('scroll', () => {
     targetScrollY = window.scrollY || window.pageYOffset || 0;
     if (progressBar) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = docHeight > 0 ? Math.min(Math.max(targetScrollY / docHeight, 0), 1) : 0;
-      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.transform = `scaleX(${(h > 0 ? Math.min(Math.max(targetScrollY / h, 0), 1) : 0).toFixed(4)})`;
     }
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
+  }, { passive: true });
 }
 
-/**
- * Fallback mượt nếu ảnh gallery bị lỗi đường dẫn
- */
 function initImageFallbacks() {
   document.querySelectorAll('.gallery__img').forEach((img) => {
     img.addEventListener('error', () => {
-      const grad = img.dataset.fallbackGrad || 'linear-gradient(135deg, #f5e6d3, #c9a96e)';
-      const placeholder = document.createElement('div');
-      placeholder.className = 'gallery__placeholder';
-      placeholder.style.background = grad;
-      placeholder.textContent = img.alt || 'Khoảnh khắc cưới';
-      img.replaceWith(placeholder);
+      const div = document.createElement('div');
+      div.className = 'gallery__placeholder';
+      div.style.background = img.dataset.fallbackGrad || 'linear-gradient(135deg, #efe0d1, #c9a26d)';
+      div.textContent = img.alt || 'Khoảnh khắc cưới';
+      img.replaceWith(div);
+    });
+  });
+}
+
+/* --- CHUYỂN TAB TƯ GIA NHÀ TRAI / NHÀ GÁI + BẢN ĐỒ GHIM --- */
+let activeEventSide = 'groom';
+
+function selectEventSide(side, scrollToEvent = false) {
+  const v = WEDDING_CONFIG.event.venues?.[side];
+  if (!v) return;
+  activeEventSide = side;
+
+  document.querySelectorAll('.event__tab').forEach((tab) => {
+    const active = tab.dataset.eventSide === side;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+
+  setText('event-ceremony-tag', v.ceremonyTitle);
+  setText('event-schedule-line', `${v.partyTime} (${v.partyLabel})`);
+  setText('event-ceremony-line', `${v.ceremonyTime} — ${v.ceremonyLabel}`);
+  setText('event-venue-name', v.name);
+  setText('event-venue-address', v.address);
+  setText('event-maps-btn-text', `Chỉ đường ${v.sideLabel}`);
+
+  const pinLabel = document.getElementById('event-map-pin-label');
+  if (pinLabel) {
+    pinLabel.innerHTML = `${ICONS.mapPin}<span>Ghim tọa độ ${escapeHtml(v.sideLabel)}: ${escapeHtml(v.address)}</span>`;
+  }
+
+  const mapFrame = document.getElementById('event-map-frame');
+  if (mapFrame && v.mapEmbedUrl) {
+    mapFrame.src = v.mapEmbedUrl;
+    mapFrame.title = `Bản đồ chỉ đường ${v.name}`;
+  }
+
+  const mapsLink = document.getElementById('event-maps-link');
+  if (mapsLink && v.mapsUrl) mapsLink.href = v.mapsUrl;
+
+  if (scrollToEvent) {
+    document.getElementById('event')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function initEventVenueSwitcher() {
+  const sideParam = new URLSearchParams(window.location.search).get('side');
+  if (sideParam === 'bride' || sideParam === 'groom') {
+    selectEventSide(sideParam, false);
+  }
+
+  document.querySelectorAll('.event__tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      if (tab.dataset.eventSide) selectEventSide(tab.dataset.eventSide, false);
+    });
+  });
+
+  document.querySelectorAll('[data-jump-side]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.jumpSide) selectEventSide(btn.dataset.jumpSide, true);
     });
   });
 }
@@ -1766,8 +1525,8 @@ let isLightboxOpen = false;
 function initLightbox() {
   document.querySelectorAll('.gallery__item').forEach((item) => {
     item.addEventListener('click', () => {
-      const index = parseInt(item.dataset.index, 10);
-      if (!Number.isNaN(index)) openLightbox(index);
+      const idx = parseInt(item.dataset.index, 10);
+      if (!Number.isNaN(idx)) openLightbox(idx);
     });
   });
 
@@ -1775,10 +1534,8 @@ function initLightbox() {
   document.getElementById('lightbox-prev')?.addEventListener('click', () => navigateLightbox(-1));
   document.getElementById('lightbox-next')?.addEventListener('click', () => navigateLightbox(1));
 
-  const lightbox = document.getElementById('lightbox');
-  lightbox?.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
+  const lb = document.getElementById('lightbox');
+  lb?.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
 
   document.addEventListener('keydown', (e) => {
     if (!isLightboxOpen) return;
@@ -1789,44 +1546,38 @@ function initLightbox() {
 
   const lbContent = document.getElementById('lightbox-content');
   if (lbContent) {
-    lbContent.addEventListener('touchstart', (e) => {
-      lightboxTouchStartX = e.touches[0].clientX;
-    }, { passive: true });
-
+    lbContent.addEventListener('touchstart', (e) => { lightboxTouchStartX = e.touches[0].clientX; }, { passive: true });
     lbContent.addEventListener('touchend', (e) => {
-      const deltaX = e.changedTouches[0].clientX - lightboxTouchStartX;
-      if (Math.abs(deltaX) > 45) {
-        navigateLightbox(deltaX > 0 ? -1 : 1);
-      }
+      const dx = e.changedTouches[0].clientX - lightboxTouchStartX;
+      if (Math.abs(dx) > 45) navigateLightbox(dx > 0 ? -1 : 1);
     });
   }
 }
 
 function openLightbox(index) {
   lightboxIndex = index;
-  const lightbox = document.getElementById('lightbox');
-  if (!lightbox) return;
-
+  const lb = document.getElementById('lightbox');
+  if (!lb) return;
   updateLightboxImage();
   if (!isLightboxOpen) {
     isLightboxOpen = true;
-    lightbox.classList.add('active');
+    lb.classList.add('active');
     lockScroll();
   }
 }
 
 function closeLightbox() {
-  const lightbox = document.getElementById('lightbox');
-  if (!lightbox || !isLightboxOpen) return;
+  const lb = document.getElementById('lightbox');
+  if (!lb || !isLightboxOpen) return;
   isLightboxOpen = false;
-  lightbox.classList.remove('active');
+  lb.classList.remove('active');
   unlockScroll();
 }
 
-function navigateLightbox(direction) {
+function navigateLightbox(dir) {
   const total = WEDDING_CONFIG.gallery.length;
   if (!total) return;
-  lightboxIndex = (lightboxIndex + direction + total) % total;
+  lightboxIndex = (lightboxIndex + dir + total) % total;
   updateLightboxImage();
 }
 
@@ -1834,22 +1585,18 @@ function updateLightboxImage() {
   const container = document.getElementById('lightbox-img-container');
   const caption = document.getElementById('lightbox-caption');
   const counter = document.getElementById('lightbox-counter');
-  if (!container) return;
-
   const item = WEDDING_CONFIG.gallery[lightboxIndex];
-  if (!item) return;
+  if (!container || !item) return;
 
-  if (item.src) {
-    container.innerHTML = `<img class="lightbox__img" src="${sanitizeUrl(item.src)}" alt="${escapeHtml(item.alt)}">`;
-  } else {
-    container.innerHTML = `<div class="lightbox__placeholder" style="background: ${sanitizeGradient(item.placeholderGradient)}">${escapeHtml(item.alt)}</div>`;
-  }
+  container.innerHTML = item.src
+    ? `<img class="lightbox__img" src="${sanitizeUrl(item.src)}" alt="${escapeHtml(item.alt)}">`
+    : `<div class="gallery__placeholder" style="width:80vw;height:55vh;border-radius:10px;background:${sanitizeGradient(item.placeholderGradient)}">${escapeHtml(item.alt)}</div>`;
 
   if (caption) caption.textContent = item.alt || '';
   if (counter) counter.textContent = `${lightboxIndex + 1} / ${WEDDING_CONFIG.gallery.length}`;
 }
 
-/* --- RSVP & LIVE GUESTBOOK --- */
+/* --- RSVP & SỔ LƯU BÚT --- */
 const WISHES_STORAGE_KEY = 'wedding_guestbook_wishes_v1';
 let isSubmittingRSVP = false;
 
@@ -1857,12 +1604,8 @@ function loadWishes() {
   const defaults = Array.isArray(WEDDING_CONFIG.initialWishes) ? WEDDING_CONFIG.initialWishes : [];
   try {
     const saved = JSON.parse(localStorage.getItem(WISHES_STORAGE_KEY) || '[]');
-    if (Array.isArray(saved) && saved.length) {
-      return [...saved, ...defaults];
-    }
-  } catch (err) {
-    // Bỏ qua nếu trình duyệt chặn localStorage (private mode)
-  }
+    if (Array.isArray(saved) && saved.length) return [...saved, ...defaults];
+  } catch (err) { /* ignore */ }
   return defaults;
 }
 
@@ -1871,15 +1614,9 @@ function saveNewWish(entry) {
   try {
     const saved = JSON.parse(localStorage.getItem(WISHES_STORAGE_KEY) || '[]');
     const list = Array.isArray(saved) ? saved : [];
-    list.unshift({
-      name: entry.name,
-      status: entry.status,
-      wishes: entry.wishes,
-    });
+    list.unshift({ name: entry.name, status: entry.status, wishes: entry.wishes });
     localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
-  } catch (err) {
-    // Bỏ qua lỗi quota / private mode
-  }
+  } catch (err) { /* ignore */ }
 }
 
 function renderWishesWall() {
@@ -1887,7 +1624,7 @@ function renderWishesWall() {
   const wallEl = document.getElementById('wishes-wall');
   if (!listEl || !wallEl) return;
 
-  const wishes = loadWishes().filter((item) => item.wishes && item.wishes.trim());
+  const wishes = loadWishes().filter((w) => w.wishes && w.wishes.trim());
   if (!wishes.length) {
     wallEl.style.display = 'none';
     return;
@@ -1911,19 +1648,17 @@ function initRSVP() {
 
   const guestsGroup = document.getElementById('fg-guests');
   const guestsInput = document.getElementById('rsvp-guests');
-  const statusRadios = form.querySelectorAll('input[name="rsvp-status"]');
 
-  const syncGuestVisibility = () => {
+  const syncVisibility = () => {
     const checked = form.querySelector('input[name="rsvp-status"]:checked');
-    const isDeclined = checked && checked.value === 'declined';
-    if (guestsGroup) guestsGroup.classList.toggle('form-group--hidden', isDeclined);
-    if (guestsInput) guestsInput.disabled = isDeclined;
-    if (isDeclined && guestsGroup) guestsGroup.classList.remove('has-error');
+    const declined = checked && checked.value === 'declined';
+    guestsGroup?.classList.toggle('form-group--hidden', declined);
+    if (guestsInput) guestsInput.disabled = declined;
+    if (declined) guestsGroup?.classList.remove('has-error');
   };
 
-  statusRadios.forEach((radio) => radio.addEventListener('change', syncGuestVisibility));
-  syncGuestVisibility();
-
+  form.querySelectorAll('input[name="rsvp-status"]').forEach((r) => r.addEventListener('change', syncVisibility));
+  syncVisibility();
   form.addEventListener('submit', handleRSVPSubmit);
   renderWishesWall();
 }
@@ -1935,7 +1670,7 @@ function setRSVPSubmitting(submitting) {
   btn.disabled = submitting;
   btn.innerHTML = submitting
     ? '<span class="spinner" aria-hidden="true"></span><span>Đang gửi...</span>'
-    : '<span>Gửi xác nhận</span>';
+    : `${ICONS.send}<span>Gửi xác nhận</span>`;
 }
 
 function handleRSVPSubmit(e) {
@@ -1966,7 +1701,6 @@ function handleRSVPSubmit(e) {
     fgGuests?.classList.add('has-error');
     hasError = true;
   }
-
   if (hasError) return;
 
   const payload = {
@@ -1977,35 +1711,32 @@ function handleRSVPSubmit(e) {
     timestamp: new Date().toISOString(),
   };
 
-  const successMessage = status === 'attending'
+  const successMsg = status === 'attending'
     ? 'Cảm ơn bạn đã xác nhận tham dự! Hẹn gặp bạn trong ngày vui.'
-    : 'Cảm ơn bạn đã gửi lời chúc! Rất tiếc khi không thể đón tiếp bạn.';
+    : 'Cảm ơn bạn đã gửi lời chúc! Rất tiếc khi chưa thể đón tiếp bạn.';
 
-  const finalizeSuccess = () => {
+  const finalize = () => {
     setRSVPSubmitting(false);
     saveNewWish(payload);
     renderWishesWall();
-    showToast(successMessage, 'success');
+    showToast(successMsg, 'success');
     form.reset();
-    // Khôi phục lại hiển thị trường số người sau khi reset
-    document.getElementById('fg-guests')?.classList.remove('form-group--hidden');
+    fgGuests?.classList.remove('form-group--hidden');
     if (guestsInput) guestsInput.disabled = false;
   };
 
   setRSVPSubmitting(true);
 
   if (WEDDING_CONFIG.rsvp) {
-    const isGoogleScript = /script\.google\.com/i.test(WEDDING_CONFIG.rsvp);
+    const isGas = /script\.google\.com/i.test(WEDDING_CONFIG.rsvp);
     fetch(WEDDING_CONFIG.rsvp, {
       method: 'POST',
-      // Dùng text/plain với Google Apps Script để tránh lỗi CORS preflight (OPTIONS)
-      headers: { 'Content-Type': isGoogleScript ? 'text/plain;charset=utf-8' : 'application/json' },
+      headers: { 'Content-Type': isGas ? 'text/plain;charset=utf-8' : 'application/json' },
       body: JSON.stringify(payload),
     })
       .then((res) => {
-        if (res.ok) {
-          finalizeSuccess();
-        } else {
+        if (res.ok) finalize();
+        else {
           setRSVPSubmitting(false);
           showToast('Có lỗi xảy ra, vui lòng thử lại sau ít phút.', 'error');
         }
@@ -2015,126 +1746,134 @@ function handleRSVPSubmit(e) {
         showToast('Không thể kết nối máy chủ, vui lòng kiểm tra mạng.', 'error');
       });
   } else {
-    setTimeout(finalizeSuccess, 480);
+    setTimeout(finalize, 450);
   }
 }
 
-function showToast(message, type) {
-  const container = document.getElementById('toast-container');
-  if (!container) return;
+/* --- HỘP MỪNG CƯỚI TRỰC TIẾP + QR ZOOM MODAL + CLIPBOARD --- */
+let isGiftModalOpen = false;
 
-  const toast = document.createElement('div');
-  toast.className = `toast toast--${type || 'info'}`;
-  toast.textContent = message;
-  container.appendChild(toast);
-
-  setTimeout(() => {
-    if (toast.parentNode) toast.remove();
-  }, 3200);
-}
-
-/* --- CHUYỂN ĐỔI ĐỊA ĐIỂM TƯ GIA NHÀ TRAI / NHÀ GÁI --- */
-let activeEventSide = 'groom';
-
-function selectEventSide(side, scrollToEvent = false) {
-  const venue = WEDDING_CONFIG.event.venues?.[side];
-  if (!venue) return;
-  activeEventSide = side;
-
-  document.querySelectorAll('.event__tab').forEach((tab) => {
-    const isActive = tab.dataset.eventSide === side;
-    tab.classList.toggle('active', isActive);
-    tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+function initGiftSection() {
+  const tabs = document.querySelectorAll('.gift-tab');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const side = tab.dataset.giftSide;
+      tabs.forEach((t) => {
+        const active = t.dataset.giftSide === side;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      const groomEl = document.getElementById('inline-gift-groom');
+      const brideEl = document.getElementById('inline-gift-bride');
+      if (groomEl) groomEl.hidden = side !== 'groom';
+      if (brideEl) brideEl.hidden = side !== 'bride';
+    });
   });
 
-  const setText = (id, value) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = value;
+  // Tự động chọn tab Nhà Gái nếu vào bằng link ?side=bride
+  if (new URLSearchParams(window.location.search).get('side') === 'bride') {
+    document.querySelector('.gift-tab[data-gift-side="bride"]')?.click();
+  }
+
+  // Nút copy STK (cả inline lẫn modal)
+  document.querySelectorAll('.gift-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const acc = btn.dataset.account;
+      if (acc) copyToClipboard(acc, btn);
+    });
+  });
+
+  // Zoom QR modal
+  const modal = document.getElementById('gift-modal');
+  const closeModal = () => {
+    if (!modal || !isGiftModalOpen) return;
+    isGiftModalOpen = false;
+    modal.classList.remove('active');
+    unlockScroll();
   };
 
-  setText('event-ceremony-tag', venue.ceremonyTitle);
-  setText('event-party-time', venue.partyTime);
-  setText('event-party-label', venue.partyLabel);
-  setText('event-ceremony-time', venue.ceremonyTime);
-  setText('event-ceremony-label', venue.ceremonyLabel);
-  setText('event-venue-name', venue.name);
-  setText('event-venue-address', venue.address);
-  setText('event-maps-btn-text', `Chỉ đường ${venue.sideLabel}`);
-
-  const pinLabel = document.getElementById('event-map-pin-label');
-  if (pinLabel) {
-    pinLabel.innerHTML = `${ICONS.mapPin}<span>Ghim tọa độ: ${escapeHtml(venue.address)}</span>`;
-  }
-
-  const mapFrame = document.getElementById('event-map-frame');
-  if (mapFrame && venue.mapEmbedUrl) {
-    mapFrame.src = venue.mapEmbedUrl;
-    mapFrame.title = `Bản đồ chỉ đường ${venue.name}`;
-  }
-
-  const mapsLink = document.getElementById('event-maps-link');
-  if (mapsLink && venue.mapsUrl) {
-    mapsLink.href = venue.mapsUrl;
-  }
-
-  if (scrollToEvent) {
-    document.getElementById('event')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
-
-function initEventVenueSwitcher() {
-  // Hỗ trợ tham số URL ?side=bride hoặc ?side=groom để gửi link riêng cho khách 2 nhà
-  const params = new URLSearchParams(window.location.search);
-  const sideParam = params.get('side');
-  if (sideParam === 'bride' || sideParam === 'groom') {
-    selectEventSide(sideParam, false);
-  }
-
-  document.querySelectorAll('.event__tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const side = tab.dataset.eventSide;
-      if (side) selectEventSide(side, false);
-    });
-  });
-
-  document.querySelectorAll('[data-jump-side]').forEach((btn) => {
+  document.querySelectorAll('[data-zoom-qr]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const side = btn.dataset.jumpSide;
-      if (side) selectEventSide(side, true);
+      const side = btn.dataset.zoomQr;
+      const info = WEDDING_CONFIG.bank[side];
+      if (!info || !modal) return;
+      const img = document.getElementById('gift-modal-img');
+      if (img) img.src = info.qrImage;
+      document.getElementById('gift-modal-bank').textContent = info.bankName;
+      document.getElementById('gift-modal-acc').textContent = info.accountNumber;
+      document.getElementById('gift-modal-holder').textContent = info.accountHolder;
+      const copyBtn = document.getElementById('gift-modal-copy');
+      if (copyBtn) copyBtn.dataset.account = info.accountNumber;
+
+      isGiftModalOpen = true;
+      modal.classList.add('active');
+      lockScroll();
     });
   });
+
+  document.getElementById('gift-modal-close')?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isGiftModalOpen) closeModal(); });
 }
 
-/* --- RFC-5545 COMPLIANT .ICS GENERATOR (MÚI GIỜ VIỆT NAM) --- */
+function copyToClipboard(text, btn) {
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(() => onCopySuccess(btn)).catch(() => fallbackCopy(text, btn));
+  } else {
+    fallbackCopy(text, btn);
+  }
+}
+
+function fallbackCopy(text, btn) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    onCopySuccess(btn);
+  } catch (err) {
+    showToast('Không thể copy tự động, vui lòng sao chép thủ công.', 'error');
+  }
+  document.body.removeChild(ta);
+}
+
+function onCopySuccess(btn) {
+  showToast('Đã sao chép số tài khoản!', 'success');
+  if (btn) {
+    const oldHtml = btn.innerHTML;
+    btn.classList.add('copied');
+    btn.innerHTML = `${ICONS.check}<span>Đã sao chép</span>`;
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = oldHtml;
+    }, 2000);
+  }
+}
+
+/* --- RFC-5545 .ICS FILE --- */
 function escapeICS(text) {
-  return String(text || '')
-    .replace(/\\/g, '\\\\')
-    .replace(/;/g, '\\;')
-    .replace(/,/g, '\\,')
-    .replace(/\r?\n/g, '\\n');
+  return String(text || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 }
 
 function formatICSTime(hhmm, fallback) {
-  const match = /^(\d{2}):(\d{2})$/.exec(hhmm || '');
-  return match ? `${match[1]}${match[2]}00` : fallback;
+  const m = /^(\d{2}):(\d{2})$/.exec(hhmm || '');
+  return m ? `${m[1]}${m[2]}00` : fallback;
 }
 
 function generateICSFile() {
   const { event, couple } = WEDDING_CONFIG;
-  const venue = event.venues?.[activeEventSide] || event.venues.groom;
+  const v = event.venues?.[activeEventSide] || event.venues.groom;
   const startDate = event.date.replace(/-/g, '');
   const endDate = (event.endDate || event.date).replace(/-/g, '');
-  const startTime = formatICSTime(venue.partyTime || event.welcomeTime, '140000');
+  const startTime = formatICSTime(v.partyTime || event.welcomeTime, '140000');
   const endTime = formatICSTime(event.endTime, '193000');
+  const dtStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 
-  const now = new Date();
-  const dtStamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-  const uid = `wedding-${activeEventSide}-${startDate}-${Date.now()}@thiepmoicuoi`;
-
-  const title = `${venue.ceremonyTitle} — ${couple.groom.shortName} & ${couple.bride.shortName}`;
-  const description = `${venue.partyLabel}: ${venue.partyTime} | ${venue.ceremonyLabel}: ${venue.ceremonyTime}\nĐịa điểm: ${venue.name}\n${venue.address}\nBản đồ: ${venue.mapsUrl}`;
-
-  const icsLines = [
+  const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//Wedding Invitation 3D//VI',
@@ -2150,189 +1889,81 @@ function generateICSFile() {
     'END:STANDARD',
     'END:VTIMEZONE',
     'BEGIN:VEVENT',
-    `UID:${uid}`,
+    `UID:wedding-${activeEventSide}-${startDate}-${Date.now()}@thiepmoicuoi`,
     `DTSTAMP:${dtStamp}`,
     `DTSTART;TZID=Asia/Ho_Chi_Minh:${startDate}T${startTime}`,
     `DTEND;TZID=Asia/Ho_Chi_Minh:${endDate}T${endTime}`,
-    `SUMMARY:${escapeICS(title)}`,
-    `DESCRIPTION:${escapeICS(description)}`,
-    `LOCATION:${escapeICS(`${venue.name}, ${venue.address}`)}`,
-    `URL:${venue.mapsUrl}`,
+    `SUMMARY:${escapeICS(`${v.ceremonyTitle} — ${couple.groom.shortName} & ${couple.bride.shortName}`)}`,
+    `DESCRIPTION:${escapeICS(`${v.partyLabel}: ${v.partyTime} | ${v.ceremonyLabel}: ${v.ceremonyTime}\n${v.name}, ${v.address}\n${v.mapsUrl}`)}`,
+    `LOCATION:${escapeICS(`${v.name}, ${v.address}`)}`,
+    `URL:${v.mapsUrl}`,
     'STATUS:CONFIRMED',
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');
 
-  const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `tiec-cuoi-${activeEventSide}-${startDate}.ics`;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `tiec-cuoi-${activeEventSide}-${startDate}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-  showToast(`Đã tải lịch ${venue.sideLabel} về máy của bạn!`, 'success');
+  showToast(`Đã tải lịch ${v.sideLabel} về máy của bạn!`, 'success');
 }
 
-/* --- CLIPBOARD --- */
-function copyToClipboard(text, buttonEl) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text)
-      .then(() => onCopySuccess(buttonEl))
-      .catch(() => fallbackCopy(text, buttonEl));
-  } else {
-    fallbackCopy(text, buttonEl);
-  }
+function showToast(message, type) {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+  const toast = document.createElement('div');
+  toast.className = `toast toast--${type || 'info'}`;
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(() => { if (toast.parentNode) toast.remove(); }, 3200);
 }
 
-function fallbackCopy(text, buttonEl) {
-  const textarea = document.createElement('textarea');
-  textarea.value = text;
-  textarea.setAttribute('readonly', '');
-  textarea.style.position = 'fixed';
-  textarea.style.opacity = '0';
-  document.body.appendChild(textarea);
-  textarea.select();
-  try {
-    document.execCommand('copy');
-    onCopySuccess(buttonEl);
-  } catch (err) {
-    showToast('Không thể copy tự động, vui lòng sao chép thủ công.', 'error');
-  }
-  document.body.removeChild(textarea);
-}
-
-function onCopySuccess(buttonEl) {
-  showToast('Đã sao chép số tài khoản!', 'success');
-  if (buttonEl) {
-    const originalHtml = buttonEl.innerHTML;
-    buttonEl.classList.add('copied');
-    buttonEl.innerHTML = `${ICONS.check}<span>Đã sao chép</span>`;
-    setTimeout(() => {
-      buttonEl.classList.remove('copied');
-      buttonEl.innerHTML = originalHtml;
-    }, 2000);
-  }
-}
-
-/* --- GIFT MODAL --- */
-let isGiftModalOpen = false;
-
-function initGiftModal() {
-  const openBtn = document.getElementById('btn-open-gift');
-  const modal = document.getElementById('gift-modal');
-  const closeBtn = document.getElementById('gift-modal-close');
-  if (!openBtn || !modal) return;
-
-  const openModal = () => {
-    if (isGiftModalOpen) return;
-    isGiftModalOpen = true;
-    modal.classList.add('active');
-    lockScroll();
-  };
-
-  const closeModal = () => {
-    if (!isGiftModalOpen) return;
-    isGiftModalOpen = false;
-    modal.classList.remove('active');
-    unlockScroll();
-  };
-
-  openBtn.addEventListener('click', openModal);
-  document.getElementById('dock-open-gift')?.addEventListener('click', openModal);
-  closeBtn?.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isGiftModalOpen) closeModal();
-  });
-
-  const tabs = modal.querySelectorAll('.gift-modal__tab');
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      tabs.forEach((t) => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-
-      const side = tab.dataset.tab;
-      const groomContent = document.getElementById('gift-content-groom');
-      const brideContent = document.getElementById('gift-content-bride');
-      if (groomContent) groomContent.hidden = side !== 'groom';
-      if (brideContent) brideContent.hidden = side !== 'bride';
-    });
-  });
-
-  modal.querySelectorAll('.gift-modal__copy').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const account = btn.dataset.account;
-      if (account) copyToClipboard(account, btn);
-    });
-  });
-}
-
-
-/* --- MOBILE FLOATING DOCK ACTIVE TRACKING --- */
+/* --- MOBILE BOTTOM BAR ACTIVE TRACKING --- */
 function initMobileDock() {
   const dockLinks = document.querySelectorAll('.mobile-dock__item[data-dock-target]');
   if (!dockLinks.length || typeof IntersectionObserver === 'undefined') return;
-
-  const sectionIds = Array.from(dockLinks).map((el) => el.dataset.dockTarget);
-  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+  const sections = Array.from(dockLinks).map((el) => document.getElementById(el.dataset.dockTarget)).filter(Boolean);
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        const activeId = entry.target.id;
-        dockLinks.forEach((link) => {
-          link.classList.toggle('active', link.dataset.dockTarget === activeId);
-        });
+        const id = entry.target.id;
+        dockLinks.forEach((l) => l.classList.toggle('active', l.dataset.dockTarget === id));
       }
     });
-  }, {
-    threshold: 0.3,
-    rootMargin: '-15% 0px -35% 0px',
-  });
+  }, { threshold: 0.25, rootMargin: '-12% 0px -40% 0px' });
 
-  sections.forEach((sec) => observer.observe(sec));
+  sections.forEach((s) => observer.observe(s));
 }
 
 
 /* ============================================================
-   7. BOOTSTRAP & THEME SYNCHRONIZATION
+   7. BOOTSTRAP
    ============================================================ */
 
 function applyThemeColors(theme) {
   if (!theme) return;
   const root = document.documentElement;
-  if (theme.ivory) {
-    root.style.setProperty('--ivory', theme.ivory);
-    const rgb = hexToRgbTriplet(theme.ivory);
-    if (rgb) root.style.setProperty('--ivory-rgb', rgb);
-  }
-  if (theme.frost) {
-    root.style.setProperty('--frost', theme.frost);
-    const rgb = hexToRgbTriplet(theme.frost);
-    if (rgb) root.style.setProperty('--frost-rgb', rgb);
-  }
-  if (theme.gold) {
-    root.style.setProperty('--gold', theme.gold);
-    const rgb = hexToRgbTriplet(theme.gold);
-    if (rgb) root.style.setProperty('--gold-rgb', rgb);
-  }
-  if (theme.dark) {
-    root.style.setProperty('--dark', theme.dark);
-    const rgb = hexToRgbTriplet(theme.dark);
-    if (rgb) root.style.setProperty('--dark-rgb', rgb);
-  }
+  const setVar = (name, rgbName, hex) => {
+    if (!hex) return;
+    root.style.setProperty(name, hex);
+    if (rgbName) {
+      const rgb = hexToRgbTriplet(hex);
+      if (rgb) root.style.setProperty(rgbName, rgb);
+    }
+  };
+  setVar('--silk', '--silk-rgb', theme.silk);
+  setVar('--burgundy', '--burgundy-rgb', theme.burgundy);
+  if (theme.burgundyDark) root.style.setProperty('--burgundy-dark', theme.burgundyDark);
+  setVar('--gold', '--gold-rgb', theme.gold);
   if (theme.goldLight) root.style.setProperty('--gold-light', theme.goldLight);
-  if (theme.goldDark) root.style.setProperty('--gold-dark', theme.goldDark);
+  setVar('--ink', '--ink-rgb', theme.ink);
 }
 
 function init() {
@@ -2341,13 +1972,11 @@ function init() {
   applyThemeColors(WEDDING_CONFIG.theme);
   renderAllSections(WEDDING_CONFIG);
 
-  // Khóa cuộn an toàn cho đến khi mở phong bì 3D
-  lockScroll();
-
   initThreeJS();
   initMusic();
+  initOpenButton();
+  initScrollReveal();
 
-  document.getElementById('open-envelope')?.addEventListener('click', handleOpenEnvelope);
   document.getElementById('btn-add-calendar')?.addEventListener('click', generateICSFile);
 
   startCountdown(WEDDING_CONFIG.event.date, WEDDING_CONFIG.event.welcomeTime);
@@ -2355,7 +1984,7 @@ function init() {
   initImageFallbacks();
   initLightbox();
   initRSVP();
-  initGiftModal();
+  initGiftSection();
   initMobileDock();
   initTiltEffect();
   initScrollParallax();

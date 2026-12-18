@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" role="img" aria-label="Mã QR chuyển khoản Vietcombank Nhà Trai">
   <defs>
-    <linearGradient id="frostGoldG" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#B8C9DA"/>
-      <stop offset="50%" stop-color="#A6854C"/>
-      <stop offset="100%" stop-color="#D4BC8B"/>
+    <linearGradient id="velvetGoldG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4B47C"/>
+      <stop offset="50%" stop-color="#7A1822"/>
+      <stop offset="100%" stop-color="#B38B4D"/>
     </linearGradient>
   </defs>
   <rect width="280" height="280" rx="16" fill="#FFFFFF"/>
-  <rect x="6" y="6" width="268" height="268" rx="12" fill="none" stroke="url(#frostGoldG)" stroke-width="1.5"/>
-  <text x="140" y="29" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="2.4" fill="#7F6230" font-weight="600">VIETQR • VIETCOMBANK</text>
-  <g transform="translate(45.5, 42)" fill="#1A222D">
-    <rect x="0" y="0" width="63" height="63" rx="6" fill="none" stroke="#1A222D" stroke-width="9" transform="translate(4.5,4.5) scale(0.857)"/>
-    <rect x="18" y="18" width="27" height="27" rx="3" fill="#A6854C"/>
+  <rect x="6" y="6" width="268" height="268" rx="12" fill="none" stroke="url(#velvetGoldG)" stroke-width="1.5"/>
+  <text x="140" y="29" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="2.4" fill="#7A1822" font-weight="600">VIETQR • VIETCOMBANK</text>
+  <g transform="translate(45.5, 42)" fill="#2D191B">
+    <rect x="0" y="0" width="63" height="63" rx="6" fill="none" stroke="#2D191B" stroke-width="9" transform="translate(4.5,4.5) scale(0.857)"/>
+    <rect x="18" y="18" width="27" height="27" rx="3" fill="#7A1822"/>
     <g transform="translate(126, 0)">
-      <rect x="0" y="0" width="63" height="63" rx="6" fill="none" stroke="#1A222D" stroke-width="9" transform="translate(4.5,4.5) scale(0.857)"/>
-      <rect x="18" y="18" width="27" height="27" rx="3" fill="#A6854C"/>
+      <rect x="0" y="0" width="63" height="63" rx="6" fill="none" stroke="#2D191B" stroke-width="9" transform="translate(4.5,4.5) scale(0.857)"/>
+      <rect x="18" y="18" width="27" height="27" rx="3" fill="#7A1822"/>
     </g>
     <g transform="translate(0, 126)">
-      <rect x="0" y="0" width="63" height="63" rx="6" fill="none" stroke="#1A222D" stroke-width="9" transform="translate(4.5,4.5) scale(0.857)"/>
-      <rect x="18" y="18" width="27" height="27" rx="3" fill="#A6854C"/>
+      <rect x="0" y="0" width="63" height="63" rx="6" fill="none" stroke="#2D191B" stroke-width="9" transform="translate(4.5,4.5) scale(0.857)"/>
+      <rect x="18" y="18" width="27" height="27" rx="3" fill="#7A1822"/>
     </g>
     <rect x="72" y="9" width="9" height="9" rx="2"/><rect x="90" y="9" width="9" height="9" rx="2"/><rect x="108" y="9" width="9" height="9" rx="2"/>
     <rect x="72" y="27" width="9" height="18" rx="2"/><rect x="90" y="18" width="9" height="18" rx="2"/><rect x="108" y="27" width="9" height="9" rx="2"/>
@@ -33,12 +33,12 @@
     <rect x="72" y="144" width="9" height="18" rx="2"/><rect x="90" y="153" width="18" height="9" rx="2"/><rect x="117" y="144" width="9" height="9" rx="2"/>
     <rect x="72" y="171" width="18" height="18" rx="2"/><rect x="99" y="171" width="9" height="9" rx="2"/><rect x="117" y="162" width="18" height="9" rx="2"/>
     <rect x="108" y="180" width="27" height="9" rx="2"/>
-    <rect x="144" y="135" width="36" height="36" rx="4" fill="none" stroke="#1A222D" stroke-width="6" transform="translate(3,3) scale(0.84)"/>
-    <rect x="157.5" y="148.5" width="9" height="9" rx="2" fill="#A6854C"/>
+    <rect x="144" y="135" width="36" height="36" rx="4" fill="none" stroke="#2D191B" stroke-width="6" transform="translate(3,3) scale(0.84)"/>
+    <rect x="157.5" y="148.5" width="9" height="9" rx="2" fill="#7A1822"/>
     <rect x="144" y="180" width="9" height="9" rx="2"/><rect x="162" y="180" width="27" height="9" rx="2"/>
     <rect x="180" y="153" width="9" height="18" rx="2"/>
-    <rect x="73" y="73" width="43" height="43" rx="10" fill="#F4F7FA" stroke="#A6854C" stroke-width="1.5"/>
-    <text x="94.5" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#7F6230" font-style="italic">H&amp;T</text>
+    <rect x="73" y="73" width="43" height="43" rx="10" fill="#F9F1E8" stroke="#7A1822" stroke-width="1.5"/>
+    <text x="94.5" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#7A1822" font-style="italic">H&amp;T</text>
   </g>
-  <text x="140" y="254" text-anchor="middle" font-family="Georgia, serif" font-size="10" letter-spacing="1.5" fill="#64748B">QUÉT MÃ ĐỂ GỬI LỜI CHÚC</text>
+  <text x="140" y="254" text-anchor="middle" font-family="Georgia, serif" font-size="10" letter-spacing="1.5" fill="#7B625D">QUÉT MÃ ĐỂ GỬI LỜI CHÚC</text>
 </svg>
