@@ -56,7 +56,7 @@ const WEDDING_CONFIG = {
     weekdayDisplay: 'Thứ Bảy – Chủ Nhật',
     dateLunar: 'Ngày 15 – 16 tháng Giêng năm Đinh Mùi',
     welcomeTime: '14:00',
-    ceremonyTime: '15:00',
+    ceremonyTime: '11:00',
     endTime: '19:30',
     venues: {
       groom: {
@@ -67,7 +67,7 @@ const WEDDING_CONFIG = {
         partyLabel: 'Tiệc mừng (20/02)',
         partyTime: '14:00',
         ceremonyLabel: 'Lễ Thành Hôn (21/02)',
-        ceremonyTime: '15:00',
+        ceremonyTime: '11:00',
         coords: '21.165278, 105.502778',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=21.165278,105.502778',
         mapEmbedUrl: 'https://maps.google.com/maps?q=21.165278,105.502778&z=15&output=embed',
@@ -80,7 +80,7 @@ const WEDDING_CONFIG = {
         partyLabel: 'Tiệc mừng (20/02)',
         partyTime: '14:00',
         ceremonyLabel: 'Lễ Vu Quy (21/02)',
-        ceremonyTime: '15:00',
+        ceremonyTime: '09:30',
         coords: '21.181389, 105.503333',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=21.181389,105.503333',
         mapEmbedUrl: 'https://maps.google.com/maps?q=21.181389,105.503333&z=15&output=embed',
@@ -417,7 +417,7 @@ function renderHeroSection(config) {
  * Thư Mời — 2 Gia đình cân xứng với cành lá vàng & đôi tim lồng
  */
 function renderFamilySection(config) {
-  const { groomFamily, brideFamily, groom, bride } = config.couple;
+  const { groomFamily, brideFamily, groom, bride, heroPhoto, heroPhotoAlt } = config.couple;
 
   return `
     <section class="family section reveal" id="family">
@@ -460,15 +460,26 @@ function renderFamilySection(config) {
           </button>
         </article>
       </div>
+
+      ${heroPhoto ? `
+        <button type="button" class="family__spotlight tilt-card" id="btn-spotlight-photo" aria-label="Phóng to ảnh cưới ${escapeHtml(heroPhotoAlt)}">
+          <img
+            class="family__spotlight-img"
+            src="${sanitizeUrl(heroPhoto)}"
+            alt="${escapeHtml(heroPhotoAlt)}"
+            loading="eager"
+          >
+        </button>
+      ` : ''}
     </section>
   `;
 }
 
 /**
- * Thông Tin Tiệc Cưới — Tư Gia 2 Nhà (chuyển tab) + Ảnh cưới + Bản đồ ghim riêng
+ * Thông Tin Tiệc Cưới — Tư Gia 2 Nhà (chuyển tab) + Bản đồ ghim riêng song song trên Desktop
  */
 function renderEventSection(config) {
-  const { event, couple } = config;
+  const { event } = config;
   const v = event.venues.groom;
 
   return `
@@ -518,7 +529,7 @@ function renderEventSection(config) {
             <div class="event__buttons">
               <a href="${sanitizeUrl(v.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--burgundy" id="event-maps-link">
                 ${ICONS.mapPin}
-                <span id="event-maps-btn-text">Xem chỉ đường</span>
+                <span id="event-maps-btn-text">Chỉ đường Nhà Trai</span>
               </a>
               <button type="button" class="btn btn--cream" id="btn-add-calendar">
                 ${ICONS.calendar}
@@ -527,28 +538,19 @@ function renderEventSection(config) {
             </div>
           </div>
 
-          <div class="event__photo-frame tilt-card">
-            <img
-              class="event__photo-img"
-              src="${sanitizeUrl(couple.heroPhoto)}"
-              alt="${escapeHtml(couple.heroPhotoAlt)}"
+          <div class="event__map-wrap">
+            <iframe
+              id="event-map-frame"
+              class="event__map-frame"
+              src="${sanitizeUrl(v.mapEmbedUrl)}"
+              title="Bản đồ chỉ đường ${escapeHtml(v.name)}"
               loading="lazy"
-            >
-          </div>
-        </div>
-
-        <div class="event__map-wrap">
-          <iframe
-            id="event-map-frame"
-            class="event__map-frame"
-            src="${sanitizeUrl(v.mapEmbedUrl)}"
-            title="Bản đồ chỉ đường ${escapeHtml(v.name)}"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-          <div class="event__map-pin-label" id="event-map-pin-label">
-            ${ICONS.mapPin}
-            <span>Ghim tọa độ ${escapeHtml(v.sideLabel)}: ${escapeHtml(v.address)}</span>
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <div class="event__map-pin-label" id="event-map-pin-label">
+              ${ICONS.mapPin}
+              <span>Ghim tọa độ ${escapeHtml(v.sideLabel)}: ${escapeHtml(v.address)}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -690,11 +692,6 @@ function renderRSVPAndGiftSection(config) {
               <span>Gửi xác nhận</span>
             </button>
           </form>
-
-          <div class="wishes-wall" id="wishes-wall">
-            <p class="wishes-wall__title">Sổ Lưu Bút Lời Chúc</p>
-            <div class="wishes-list" id="wishes-list"></div>
-          </div>
         </div>
 
         <!-- Cột phải: Hộp Mừng Cưới trực tiếp -->
@@ -711,6 +708,12 @@ function renderRSVPAndGiftSection(config) {
 
           <p class="gift-note">Chạm vào mã QR để phóng to • Cảm ơn tình cảm của bạn!</p>
         </div>
+      </div>
+
+      <!-- Dải Sổ Lưu Bút tách riêng ngay dưới để 2 thẻ RSVP & Hộp Mừng Cưới cao bằng nhau -->
+      <div class="wishes-panel" id="wishes-wall">
+        <p class="wishes-wall__title">Sổ Lưu Bút Lời Chúc</p>
+        <div class="wishes-list" id="wishes-list"></div>
       </div>
     </section>
   `;
@@ -1523,6 +1526,8 @@ let lightboxTouchStartX = 0;
 let isLightboxOpen = false;
 
 function initLightbox() {
+  document.getElementById('btn-spotlight-photo')?.addEventListener('click', () => openLightbox(1));
+
   document.querySelectorAll('.gallery__item').forEach((item) => {
     item.addEventListener('click', () => {
       const idx = parseInt(item.dataset.index, 10);
