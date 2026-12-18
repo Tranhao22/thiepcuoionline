@@ -37,7 +37,7 @@ const WEDDING_CONFIG = {
     heroPhotoAlt: 'Chân dung cưới Trần Văn Hào & Đàm Thị Ánh Tuyết',
     groomFamily: {
       fatherName: 'Ông Trần Quang Khải',
-      motherName: 'Bà Trần Thị Nhun',
+      motherName: 'Bà Trần Thị Nhung',
       address: 'Khách Nhi Xuôi, Vĩnh Phú, Phú Thọ',
     },
     brideFamily: {
