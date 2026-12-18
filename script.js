@@ -1207,6 +1207,8 @@ function onVisibilityChange() {
 let audioElement = null;
 let mp3Available = true;
 let isMusicPlaying = false;
+let userMuted = false;
+let unlockListenersAttached = false;
 let audioCtx = null;
 let ambientMasterGain = null;
 let ambientInterval = null;
@@ -1297,15 +1299,45 @@ function updateMusicToggleUI(playing) {
   if (!btn) return;
   btn.classList.toggle('playing', playing);
   btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-  if (label) label.textContent = playing ? 'Đang phát' : 'Bật nhạc';
+  btn.setAttribute('aria-label', playing ? 'Tắt nhạc nền' : 'Bật nhạc nền');
+  if (label) label.textContent = playing ? 'Tắt nhạc' : 'Bật nhạc';
+}
+
+function detachAutoUnlock() {
+  if (!unlockListenersAttached) return;
+  unlockListenersAttached = false;
+  document.removeEventListener('pointerdown', handleFirstInteractionUnlock, true);
+  document.removeEventListener('touchstart', handleFirstInteractionUnlock, true);
+  document.removeEventListener('keydown', handleFirstInteractionUnlock, true);
+}
+
+function handleFirstInteractionUnlock(e) {
+  if (userMuted || isMusicPlaying) {
+    detachAutoUnlock();
+    return;
+  }
+  // Không kích hoạt trùng nếu người dùng đang bấm chính nút bật/tắt nhạc
+  if (e.target && e.target.closest && e.target.closest('#music-toggle')) {
+    return;
+  }
+  detachAutoUnlock();
+  playMusic(false);
+}
+
+function attachAutoUnlock() {
+  if (unlockListenersAttached || userMuted) return;
+  unlockListenersAttached = true;
+  document.addEventListener('pointerdown', handleFirstInteractionUnlock, { capture: true, passive: true });
+  document.addEventListener('touchstart', handleFirstInteractionUnlock, { capture: true, passive: true });
+  document.addEventListener('keydown', handleFirstInteractionUnlock, { capture: true, passive: true });
 }
 
 function initMusic() {
   if (WEDDING_CONFIG.music?.src) {
     audioElement = new Audio();
     audioElement.loop = true;
-    audioElement.volume = 0.48;
-    audioElement.preload = 'metadata';
+    audioElement.volume = 0.5;
+    audioElement.preload = 'auto';
     audioElement.src = WEDDING_CONFIG.music.src;
     audioElement.addEventListener('error', () => {
       mp3Available = false;
@@ -1315,29 +1347,58 @@ function initMusic() {
   }
 
   document.getElementById('music-toggle')?.addEventListener('click', () => {
-    if (isMusicPlaying) pauseMusic();
-    else playMusic(true);
+    detachAutoUnlock();
+    if (isMusicPlaying) {
+      userMuted = true;
+      pauseMusic();
+    } else {
+      userMuted = false;
+      playMusic(true);
+    }
   });
+
+  // Mặc định tự động bật nhạc ngay khi mở trang;
+  // nếu trình duyệt điện thoại chặn autoplay, tự bật ở lần chạm đầu tiên bất kỳ
+  playMusic(false, true);
 }
 
-function playMusic(fromToggle = false) {
+function playMusic(fromToggle = false, isAutoStart = false) {
+  if (userMuted && !fromToggle) return;
+
   if (audioElement && mp3Available) {
-    audioElement.play()
-      .then(() => updateMusicToggleUI(true))
-      .catch(() => {
-        mp3Available = false;
-        if (WEDDING_CONFIG.music?.enableAmbientFallback) {
-          const started = startAmbientPiano();
-          updateMusicToggleUI(started);
-          if (started && fromToggle) showToast('Đang phát giai điệu piano cưới dịu nhẹ', 'info');
-        }
-      });
+    const playPromise = audioElement.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          detachAutoUnlock();
+          updateMusicToggleUI(true);
+        })
+        .catch((err) => {
+          // Trình duyệt chặn autoplay trước khi người dùng chạm màn hình
+          // -> giữ nguyên file nhạc thật (.m4a) và tự bật ngay ở lần chạm đầu tiên
+          if (err && err.name === 'NotAllowedError') {
+            updateMusicToggleUI(false);
+            attachAutoUnlock();
+            return;
+          }
+          // Chỉ fallback sang Web Audio khi file nhạc thực sự lỗi / không hỗ trợ
+          mp3Available = false;
+          if (!isAutoStart && WEDDING_CONFIG.music?.enableAmbientFallback) {
+            const started = startAmbientPiano();
+            updateMusicToggleUI(started);
+          } else {
+            attachAutoUnlock();
+          }
+        });
+    }
     return;
   }
 
-  if (WEDDING_CONFIG.music?.enableAmbientFallback) {
+  if (!isAutoStart && WEDDING_CONFIG.music?.enableAmbientFallback) {
     const started = startAmbientPiano();
     updateMusicToggleUI(started);
+  } else {
+    attachAutoUnlock();
   }
 }
 
@@ -1355,7 +1416,10 @@ function pauseMusic() {
 function initOpenButton() {
   document.getElementById('btn-open-invitation')?.addEventListener('click', () => {
     triggerOpenBurst();
-    if (!isMusicPlaying) playMusic(false);
+    if (!isMusicPlaying && !userMuted) {
+      detachAutoUnlock();
+      playMusic(false);
+    }
     document.getElementById('family')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 }
