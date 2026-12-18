@@ -154,8 +154,8 @@ const WEDDING_CONFIG = {
   ],
 
   music: {
-    src: 'music/wedding-song.mp3',
-    title: "Can't Help Falling In Love",
+    src: 'music/a-thousand-years.m4a',
+    title: 'A Thousand Years (Piano & Cello)',
     enableAmbientFallback: true,
   },
 
