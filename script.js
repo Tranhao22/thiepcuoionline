@@ -1,16 +1,16 @@
 /* ============================================================
-   THIỆP MỜI CƯỚI ONLINE 3D — LUXURY EDITORIAL ENGINE
-   Phong cách: Luxury Editorial / Modern Minimalist
+   THIỆP MỜI CƯỚI ONLINE 3D — "ÁNH TUYẾT" LUXURY EDITORIAL ENGINE
+   Chủ đề: Frosted Snow Ivory • Crystal Mist • Champagne Gold
 
    Cấu trúc:
    1. WEDDING_CONFIG       — Cấu hình dữ liệu tập trung (100% động)
-   2. Utilities & Icons    — Escape, sanitize, SVG icons, iOS scroll-lock
-   3. DOM Renderers        — Sinh toàn bộ HTML từ WEDDING_CONFIG
-   4. Three.js 3D Manager  — Gold bokeh, 3D curved rose petals (InstancedMesh),
-                             seal sparkle burst, deltaTime, infinite scroll parallax
+   2. Utilities & Icons    — Escape, sanitize, Snowflake SVG icons, iOS scroll-lock
+   3. DOM Renderers        — Sinh toàn bộ HTML từ WEDDING_CONFIG + Mobile Dock
+   4. Three.js Snow 3D     — Snow bokeh, 3D 6-pointed crystalline snowflakes (InstancedMesh),
+                             wax-seal snow sparkle burst, deltaTime, infinite parallax
    5. Audio Manager        — MP3 + Web Audio romantic piano ambient fallback
-   6. Interactions         — 3D Envelope, Countdown, Tilt, Lightbox, RSVP + Guestbook,
-                             RFC-5545 .ics, Gift Modal, Clipboard, Scroll progress
+   6. Interactions         — 3D Envelope, Countdown, Dual-Home Maps, Tilt, Lightbox,
+                             RSVP + Guestbook, RFC-5545 .ics, Gift Modal, Mobile Dock
    7. Bootstrap            — Entry point & Theme synchronization
    ============================================================ */
 
@@ -35,6 +35,7 @@ const WEDDING_CONFIG = {
     },
     heroPhoto: 'images/wedding-02.jpg',
     heroPhotoAlt: 'Chân dung cưới Trần Văn Hào & Đàm Thị Ánh Tuyết',
+    heroQuote: 'Giữa những ngày đầu đông 02/12, anh gặp được Ánh Tuyết của đời mình.',
     groomFamily: {
       fatherName: 'Ông Trần Quang Khải',
       motherName: 'Bà Trần Thị Nhung',
@@ -120,38 +121,38 @@ const WEDDING_CONFIG = {
   gallery: [
     {
       src: 'images/wedding-01.jpg',
-      alt: 'Nắng chiều bên nhau',
-      placeholderGradient: 'linear-gradient(135deg, #f5e6d3 0%, #e4cfb6 50%, #c9a96e 100%)',
+      alt: 'Ánh tuyết chiều đông',
+      placeholderGradient: 'linear-gradient(135deg, #e9eff6 0%, #d6e1ec 50%, #c9b180 100%)',
     },
     {
       src: 'images/wedding-02.jpg',
       alt: 'Khoảnh khắc bình yên',
-      placeholderGradient: 'linear-gradient(135deg, #ede0d1 0%, #c9a96e 100%)',
+      placeholderGradient: 'linear-gradient(135deg, #edf2f7 0%, #d4bc8b 100%)',
     },
     {
       src: 'images/wedding-03.jpg',
       alt: 'Tín vật trăm năm',
-      placeholderGradient: 'linear-gradient(135deg, #e5d8c7 0%, #f5ece0 100%)',
+      placeholderGradient: 'linear-gradient(135deg, #e5ebf2 0%, #f5f7fa 100%)',
     },
     {
       src: 'images/wedding-04.jpg',
       alt: 'Nét dịu dàng ngày cưới',
-      placeholderGradient: 'linear-gradient(135deg, #d7c3a5 0%, #f5e6d3 100%)',
+      placeholderGradient: 'linear-gradient(135deg, #d8e2ec 0%, #f4f7fa 100%)',
     },
     {
       src: 'images/wedding-05.jpg',
-      alt: 'Nụ cười trên đồi thông',
-      placeholderGradient: 'linear-gradient(45deg, #e8d5c4 0%, #d4c4b0 50%, #c9a96e 100%)',
+      alt: 'Nụ cười giữa sương mai',
+      placeholderGradient: 'linear-gradient(45deg, #e4ecf4 0%, #cfdbe7 50%, #d4bc8b 100%)',
     },
     {
       src: 'images/wedding-06.jpg',
       alt: 'Điệu nhảy dưới ánh đèn',
-      placeholderGradient: 'linear-gradient(135deg, #e7d8c5 0%, #c9a96e 100%)',
+      placeholderGradient: 'linear-gradient(135deg, #e6edf5 0%, #c9b180 100%)',
     },
     {
       src: 'images/wedding-07.jpg',
-      alt: 'Bước vào chương mới',
-      placeholderGradient: 'linear-gradient(135deg, #d9c6ad 0%, #c9a96e 50%, #f5e6d3 100%)',
+      alt: 'Dưới ánh nến và tuyết rơi',
+      placeholderGradient: 'linear-gradient(135deg, #cfdbe7 0%, #a6854c 50%, #f4f7fa 100%)',
     },
   ],
 
@@ -195,13 +196,14 @@ const WEDDING_CONFIG = {
     },
   ],
 
-  // --- Bảng màu chủ đạo ---
+  // --- Bảng màu chủ đạo "Ánh Tuyết" (Frosted Snow & Champagne Gold) ---
   theme: {
-    ivory: '#FAF7F2',
-    gold: '#A67C37',
-    dark: '#1E1D1B',
-    goldLight: '#C9A96E',
-    goldDark: '#846123',
+    ivory: '#F4F7FA',
+    frost: '#7E93A8',
+    gold: '#A6854C',
+    dark: '#1A222D',
+    goldLight: '#D4BC8B',
+    goldDark: '#7F6230',
   },
 };
 
@@ -211,9 +213,11 @@ const WEDDING_CONFIG = {
    ============================================================ */
 
 const ICONS = {
-  ornament: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/></svg>`,
+  ornament: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/><path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5M4.5 9.5L7 12l-2.5 2.5M19.5 9.5L17 12l2.5 2.5"/></svg>`,
   mapPin: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 1 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></svg>`,
   calendar: `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>`,
+  gallery: `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-4.5-4.5L7 20"/></svg>`,
+  mail: `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>`,
   gift: `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M12 8H8.5a2.2 2.2 0 1 1 0-4.4C11 3.6 12 8 12 8zM12 8h3.5a2.2 2.2 0 1 0 0-4.4C13 3.6 12 8 12 8z"/></svg>`,
   copy: `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
   check: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>`,
@@ -341,6 +345,7 @@ function renderAllSections(config) {
   app.innerHTML = [
     renderEnvelopeOverlay(config),
     renderMusicToggle(config),
+    renderMobileDock(),
     '<main class="main-content" id="main-content">',
     renderHeroSection(config),
     renderFamilySection(config),
@@ -355,6 +360,32 @@ function renderAllSections(config) {
     renderLightbox(),
     '<div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>',
   ].join('\n');
+}
+
+/**
+ * Thanh điều hướng nhanh pha lê nổi phía dưới — tối ưu ngón cái trên điện thoại
+ */
+function renderMobileDock() {
+  return `
+    <nav class="mobile-dock" id="mobile-dock" aria-label="Điều hướng nhanh">
+      <a href="#event" class="mobile-dock__item" data-dock-target="event">
+        ${ICONS.mapPin}
+        <span>Địa điểm</span>
+      </a>
+      <a href="#gallery" class="mobile-dock__item" data-dock-target="gallery">
+        ${ICONS.gallery}
+        <span>Album</span>
+      </a>
+      <a href="#rsvp" class="mobile-dock__item" data-dock-target="rsvp">
+        ${ICONS.mail}
+        <span>Xác nhận</span>
+      </a>
+      <button type="button" class="mobile-dock__item mobile-dock__item--accent" id="dock-open-gift">
+        ${ICONS.gift}
+        <span>Mừng cưới</span>
+      </button>
+    </nav>
+  `;
 }
 
 /**
@@ -422,7 +453,7 @@ function renderMusicToggle(config) {
  * Hero Section — Khung ảnh vòm Luxury Editorial, 1 thẻ <h1> duy nhất, Countdown
  */
 function renderHeroSection(config) {
-  const { groom, bride, heroPhoto, heroPhotoAlt } = config.couple;
+  const { groom, bride, heroPhoto, heroPhotoAlt, heroQuote } = config.couple;
 
   const portraitHtml = heroPhoto
     ? `
@@ -437,6 +468,10 @@ function renderHeroSection(config) {
     `
     : '';
 
+  const quoteHtml = heroQuote
+    ? `<p class="hero__quote reveal reveal--delay-2">“${escapeHtml(heroQuote)}”</p>`
+    : '';
+
   return `
     <section class="hero section" id="hero">
       <div class="hero__inner">
@@ -448,6 +483,7 @@ function renderHeroSection(config) {
           <span class="hero__bride">${escapeHtml(bride.shortName)}</span>
         </h1>
         <div class="ornament-divider reveal reveal--delay-2" aria-hidden="true">${ICONS.ornament}</div>
+        ${quoteHtml}
         <p class="hero__date reveal reveal--delay-3">${escapeHtml(config.event.dateDisplay)}</p>
         <p class="hero__venue-short reveal reveal--delay-3">${escapeHtml(config.event.heroVenueShort || config.event.venues.groom.address)}</p>
 
@@ -853,25 +889,24 @@ function renderFooter(config) {
 
 
 /* ============================================================
-   4. THREE.JS 3D MANAGER
-   - Soft radial bokeh texture (không còn hạt vuông cứng)
-   - NormalBlending màu vàng đồng sau khi mở thiệp (nhìn rõ trên nền kem #FAF7F2)
-   - Cánh hoa 3D uốn cong bằng InstancedMesh (1 draw call, mượt 60 FPS)
-   - Sparkle burst khi mở con dấu sáp
-   - DeltaTime độc lập tốc độ làm tươi (60Hz/120Hz chạy đồng tốc)
-   - Wrap hạt theo cameraY nên cuộn xuống cuối trang vẫn đầy ắp hiệu ứng
+   4. THREE.JS 3D SNOW ENGINE — "ÁNH TUYẾT"
+   - Bụi tuyết bokeh lấp lánh trên nền đêm mở phong bì → chuyển ánh sương pha lê trên nền trắng tuyết
+   - Bông tuyết 6 cánh tinh thể vẽ procedural Canvas 2D bằng InstancedMesh (1 draw call, mượt 60 FPS)
+   - Luồng tuyết pha lê & ánh champagne bung tỏa khi mở dấu sáp
+   - DeltaTime độc lập 60Hz/120Hz + wrap quanh cameraY để cuộn sâu vẫn đầy tuyết rơi
    ============================================================ */
 
 let threeScene = null;
 let threeCamera = null;
 let threeRenderer = null;
 let threeClock = null;
-let goldDustPoints = null;
-let petalMesh = null;
-let petalData = [];
+let snowDustPoints = null;
+let snowflakeMesh = null;
+let snowflakeData = [];
 let burstPoints = null;
 let burstVelocities = null;
 let burstLife = 0;
+let flakeDummy = null;
 
 let pointerX = 0;
 let pointerY = 0;
@@ -903,9 +938,9 @@ function lerp(start, end, factor) {
 }
 
 /**
- * Tạo texture hạt bokeh tròn mềm bằng Canvas 2D (không cần tải file ảnh ngoài)
+ * Tạo texture hạt bụi tuyết bokeh tròn mềm
  */
-function createBokehTexture() {
+function createSnowBokehTexture() {
   const size = 64;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -914,9 +949,9 @@ function createBokehTexture() {
   const half = size / 2;
   const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
   grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  grad.addColorStop(0.32, 'rgba(255, 250, 238, 0.85)');
-  grad.addColorStop(0.68, 'rgba(255, 240, 210, 0.25)');
-  grad.addColorStop(1, 'rgba(255, 240, 210, 0)');
+  grad.addColorStop(0.34, 'rgba(244, 249, 255, 0.85)');
+  grad.addColorStop(0.7, 'rgba(218, 232, 246, 0.25)');
+  grad.addColorStop(1, 'rgba(218, 232, 246, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
@@ -926,28 +961,71 @@ function createBokehTexture() {
 }
 
 /**
- * Tạo hình học cánh hoa hồng 3D cong mềm tự nhiên
+ * Vẽ tinh thể bông tuyết 6 cánh sắc nét trên Canvas 2D (tải 0KB, cực nhẹ GPU)
  */
-function createPetalGeometry() {
-  const shape = new THREE.Shape();
-  shape.moveTo(0, 0);
-  shape.bezierCurveTo(0.11, 0.06, 0.14, 0.22, 0.04, 0.32);
-  shape.bezierCurveTo(0.01, 0.35, -0.01, 0.35, -0.04, 0.32);
-  shape.bezierCurveTo(-0.14, 0.22, -0.11, 0.06, 0, 0);
+function createSnowflakeTexture() {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const cx = size / 2;
+  const cy = size / 2;
+  const radius = size * 0.41;
 
-  const geometry = new THREE.ShapeGeometry(shape, 6);
-  geometry.center();
+  // Quầng sáng mềm quanh tâm tinh thể
+  const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 1.12);
+  halo.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
+  halo.addColorStop(0.45, 'rgba(255, 255, 255, 0.18)');
+  halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = halo;
+  ctx.fillRect(0, 0, size, size);
 
-  // Uốn cong nhẹ cánh hoa theo trục Z để bắt sáng 3D khi xoay
-  const pos = geometry.attributes.position;
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i);
-    const y = pos.getY(i);
-    const bend = (x * x * 1.9) + (y * y * 0.7);
-    pos.setZ(i, bend);
+  // Vẽ 6 nhánh tinh thể đối xứng lục giác
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+  ctx.lineCap = 'round';
+
+  for (let i = 0; i < 6; i++) {
+    ctx.save();
+    ctx.rotate((Math.PI / 3) * i);
+
+    // Nhánh chính
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -radius);
+    ctx.stroke();
+
+    // Nhánh chữ V cấp 1 & cấp 2
+    ctx.lineWidth = 2.2;
+    const branches = [
+      { y: -radius * 0.42, len: radius * 0.24 },
+      { y: -radius * 0.7, len: radius * 0.2 },
+    ];
+    branches.forEach((b) => {
+      ctx.beginPath();
+      ctx.moveTo(0, b.y);
+      ctx.lineTo(-b.len * 0.72, b.y - b.len * 0.72);
+      ctx.moveTo(0, b.y);
+      ctx.lineTo(b.len * 0.72, b.y - b.len * 0.72);
+      ctx.stroke();
+    });
+
+    ctx.restore();
   }
-  geometry.computeVertexNormals();
-  return geometry;
+
+  // Tâm lục giác sáng
+  ctx.fillStyle = 'rgba(255, 255, 255, 1)';
+  ctx.beginPath();
+  ctx.arc(0, 0, 4.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.needsUpdate = true;
+  return tex;
 }
 
 function initThreeJS() {
@@ -980,13 +1058,7 @@ function initThreeJS() {
   canvas.setAttribute('aria-hidden', 'true');
   document.body.prepend(canvas);
 
-  // Ánh sáng mềm cho cánh hoa 3D
-  const ambientLight = new THREE.AmbientLight(0xfff6e8, 0.9);
-  const dirLight = new THREE.DirectionalLight(0xffe6bd, 0.85);
-  dirLight.position.set(4, 8, 6);
-  threeScene.add(ambientLight, dirLight);
-
-  createGoldDustParticles();
+  createSnowDustParticles();
 
   window.addEventListener('resize', onWindowResize);
   document.addEventListener('mousemove', onPointerMove, { passive: true });
@@ -1002,10 +1074,10 @@ function initThreeJS() {
 }
 
 /**
- * Hệ bụi vàng bokeh (dùng sprite tròn mượt + màu đồng bộ với WEDDING_CONFIG.theme)
+ * Hệ bụi tuyết bokeh lơ lửng chậm (tối ưu số hạt cho 60 FPS trên điện thoại)
  */
-function createGoldDustParticles() {
-  const count = isMobileDevice() ? 95 : 220;
+function createSnowDustParticles() {
+  const count = isMobileDevice() ? 78 : 190;
   const geometry = new THREE.BufferGeometry();
   const positions = new Float32Array(count * 3);
   const velocities = new Float32Array(count * 3);
@@ -1016,52 +1088,50 @@ function createGoldDustParticles() {
     positions[i3 + 1] = (Math.random() - 0.5) * 20;
     positions[i3 + 2] = (Math.random() - 0.5) * 8 - 1;
 
-    velocities[i3] = (Math.random() - 0.5) * 0.14;
-    velocities[i3 + 1] = (Math.random() - 0.5) * 0.12 + 0.03;
-    velocities[i3 + 2] = (Math.random() - 0.5) * 0.05;
+    velocities[i3] = (Math.random() - 0.5) * 0.16;
+    velocities[i3 + 1] = -(0.14 + Math.random() * 0.22); // rơi nhẹ như tuyết bay
+    velocities[i3 + 2] = (Math.random() - 0.5) * 0.04;
   }
 
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
-  const goldLightHex = WEDDING_CONFIG.theme?.goldLight || '#C9A96E';
   const material = new THREE.PointsMaterial({
-    color: new THREE.Color(goldLightHex),
-    map: createBokehTexture(),
+    color: new THREE.Color('#EAF3FC'),
+    map: createSnowBokehTexture(),
     size: isMobileDevice() ? 0.22 : 0.26,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.9,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     sizeAttenuation: true,
   });
 
-  goldDustPoints = new THREE.Points(geometry, material);
-  goldDustPoints.userData.velocities = velocities;
-  threeScene.add(goldDustPoints);
+  snowDustPoints = new THREE.Points(geometry, material);
+  snowDustPoints.userData.velocities = velocities;
+  threeScene.add(snowDustPoints);
 }
 
 /**
- * Chuyển vật liệu bụi vàng sang chế độ nền sáng kem ngà (#FAF7F2)
- * để các hạt ánh kim luôn nổi bật tinh tế thay vì bị trắng hóa do AdditiveBlending.
+ * Chuyển hạt bụi tuyết sang sắc sương pha lê & vàng champagne sau khi mở thiệp
+ * để nổi rõ tinh tế trên nền trắng tuyết (#F4F7FA) thay vì bị trắng hóa.
  */
-function switchParticlesToEditorialLightMode() {
-  if (!goldDustPoints) return;
-  const goldHex = WEDDING_CONFIG.theme?.gold || '#A67C37';
-  const mat = goldDustPoints.material;
-  mat.color.set(goldHex);
+function switchSnowToEditorialLightMode() {
+  if (!snowDustPoints) return;
+  const mat = snowDustPoints.material;
+  mat.color.set(WEDDING_CONFIG.theme?.frost || '#7E93A8');
   mat.blending = THREE.NormalBlending;
-  mat.opacity = 0.52;
-  mat.size = isMobileDevice() ? 0.19 : 0.22;
+  mat.opacity = 0.42;
+  mat.size = isMobileDevice() ? 0.18 : 0.21;
   mat.needsUpdate = true;
 }
 
 /**
- * Hiệu ứng bung tia ánh kim khi mở dấu sáp
+ * Bung luồng tinh thể tuyết ánh champagne khi bấm mở con dấu sáp
  */
-function triggerSealBurst() {
+function triggerSnowBurst() {
   if (!threeScene || prefersReducedMotion()) return;
 
-  const count = isMobileDevice() ? 36 : 70;
+  const count = isMobileDevice() ? 38 : 74;
   const geometry = new THREE.BufferGeometry();
   const positions = new Float32Array(count * 3);
   burstVelocities = new Float32Array(count * 3);
@@ -1073,7 +1143,7 @@ function triggerSealBurst() {
     positions[i3 + 2] = 0.5;
 
     const angle = Math.random() * Math.PI * 2;
-    const speed = 1.6 + Math.random() * 3.4;
+    const speed = 1.5 + Math.random() * 3.4;
     burstVelocities[i3] = Math.cos(angle) * speed;
     burstVelocities[i3 + 1] = Math.sin(angle) * speed;
     burstVelocities[i3 + 2] = (Math.random() - 0.3) * 2.2;
@@ -1082,11 +1152,11 @@ function triggerSealBurst() {
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
   const material = new THREE.PointsMaterial({
-    color: new THREE.Color(WEDDING_CONFIG.theme?.goldLight || '#E0C07F'),
-    map: createBokehTexture(),
-    size: 0.28,
+    color: new THREE.Color('#F2E5C6'),
+    map: createSnowflakeTexture(),
+    size: 0.34,
     transparent: true,
-    opacity: 0.95,
+    opacity: 0.96,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     sizeAttenuation: true,
@@ -1098,69 +1168,68 @@ function triggerSealBurst() {
 }
 
 /**
- * Tạo 3D Falling Silk/Rose Petals bằng InstancedMesh (1 draw call duy nhất)
+ * Hệ bông tuyết tinh thể 6 cánh xoay 3D bằng InstancedMesh (1 draw call duy nhất)
  */
-function createFallingPetals() {
-  if (!threeScene || petalMesh) return;
+function createFallingSnowflakes() {
+  if (!threeScene || snowflakeMesh) return;
 
-  const count = isMobileDevice() ? 22 : 44;
-  const geometry = createPetalGeometry();
-  const material = new THREE.MeshStandardMaterial({
+  const count = isMobileDevice() ? 28 : 54;
+  const geometry = new THREE.PlaneGeometry(0.42, 0.42);
+  const material = new THREE.MeshBasicMaterial({
     color: 0xffffff,
-    roughness: 0.55,
-    metalness: 0.18,
+    map: createSnowflakeTexture(),
     transparent: true,
     opacity: 0.72,
+    alphaTest: 0.02,
+    depthWrite: false,
     side: THREE.DoubleSide,
   });
 
-  petalMesh = new THREE.InstancedMesh(geometry, material, count);
-  petalMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  if (!petalDummy) petalDummy = new THREE.Object3D();
+  snowflakeMesh = new THREE.InstancedMesh(geometry, material, count);
+  snowflakeMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  if (!flakeDummy) flakeDummy = new THREE.Object3D();
 
+  // Phối sắc tinh thể Ánh Tuyết: xanh sương mai, bạc băng & vàng champagne ấm
   const palette = [
-    new THREE.Color('#E8C9A8'), // Champagne blush
-    new THREE.Color('#D4B07A'), // Soft gold
-    new THREE.Color('#F2DCD2'), // Rose ivory
-    new THREE.Color(WEDDING_CONFIG.theme?.goldLight || '#C9A96E'),
+    new THREE.Color('#8BA2BA'), // Xanh sương tuyết rõ nét trên nền trắng
+    new THREE.Color('#A2B8CE'), // Bạc pha lê
+    new THREE.Color('#C4A870'), // Ánh vàng champagne (Ánh Tuyết)
+    new THREE.Color('#95ABC2'), // Sương mai nhạt
   ];
 
-  const dummy = new THREE.Object3D();
-  petalData = [];
+  snowflakeData = [];
 
   for (let i = 0; i < count; i++) {
-    const p = {
+    const f = {
       x: (Math.random() - 0.5) * 18,
       y: (Math.random() - 0.5) * 18,
       z: (Math.random() - 0.5) * 6 - 1.5,
       rx: Math.random() * Math.PI * 2,
       ry: Math.random() * Math.PI * 2,
       rz: Math.random() * Math.PI * 2,
-      vrx: (Math.random() - 0.5) * 1.1,
-      vry: (Math.random() - 0.5) * 1.3,
-      vrz: (Math.random() - 0.5) * 0.8,
-      fallSpeed: 0.42 + Math.random() * 0.45,
-      swayAmp: 0.35 + Math.random() * 0.5,
-      swayFreq: 0.5 + Math.random() * 0.7,
+      vrx: (Math.random() - 0.5) * 0.45,
+      vry: (Math.random() - 0.5) * 0.55,
+      vrz: (Math.random() - 0.5) * 0.65,
+      fallSpeed: 0.34 + Math.random() * 0.38,
+      swayAmp: 0.32 + Math.random() * 0.45,
+      swayFreq: 0.42 + Math.random() * 0.6,
       phase: Math.random() * Math.PI * 2,
-      scale: 0.65 + Math.random() * 0.65,
+      scale: 0.55 + Math.random() * 0.75,
     };
-    petalData.push(p);
+    snowflakeData.push(f);
 
-    dummy.position.set(p.x, p.y, p.z);
-    dummy.rotation.set(p.rx, p.ry, p.rz);
-    dummy.scale.setScalar(p.scale);
-    dummy.updateMatrix();
-    petalMesh.setMatrixAt(i, dummy.matrix);
-    petalMesh.setColorAt(i, palette[i % palette.length]);
+    flakeDummy.position.set(f.x, f.y, f.z);
+    flakeDummy.rotation.set(f.rx, f.ry, f.rz);
+    flakeDummy.scale.setScalar(f.scale);
+    flakeDummy.updateMatrix();
+    snowflakeMesh.setMatrixAt(i, flakeDummy.matrix);
+    snowflakeMesh.setColorAt(i, palette[i % palette.length]);
   }
 
-  petalMesh.instanceMatrix.needsUpdate = true;
-  if (petalMesh.instanceColor) petalMesh.instanceColor.needsUpdate = true;
-  threeScene.add(petalMesh);
+  snowflakeMesh.instanceMatrix.needsUpdate = true;
+  if (snowflakeMesh.instanceColor) snowflakeMesh.instanceColor.needsUpdate = true;
+  threeScene.add(snowflakeMesh);
 }
-
-let petalDummy = null;
 
 function animateThree() {
   if (!isRendering || !threeRenderer || !threeScene || !threeCamera) return;
@@ -1169,35 +1238,34 @@ function animateThree() {
   const dt = Math.min(threeClock.getDelta(), 0.05);
   elapsedAccum += dt;
 
-  // Frame-rate independent smoothing
   const smoothFactor = 1 - Math.exp(-5 * dt);
   pointerX = lerp(pointerX, targetPointerX, smoothFactor);
   pointerY = lerp(pointerY, targetPointerY, smoothFactor);
   currentScrollY = lerp(currentScrollY, targetScrollY, 1 - Math.exp(-7 * dt));
 
-  const cameraY = isEnvelopeOpen ? -(currentScrollY * 0.0022) : 0;
+  const cameraY = isEnvelopeOpen ? -(currentScrollY * 0.002) : 0;
 
   if (isEnvelopeOpen) {
     threeCamera.position.y = cameraY;
-    threeCamera.position.x = pointerX * 0.35;
-    threeCamera.lookAt(0, cameraY + pointerY * 0.15, 0);
+    threeCamera.position.x = pointerX * 0.32;
+    threeCamera.lookAt(0, cameraY + pointerY * 0.14, 0);
   } else {
-    threeCamera.position.x = pointerX * 0.25;
-    threeCamera.position.y = pointerY * 0.18;
+    threeCamera.position.x = pointerX * 0.24;
+    threeCamera.position.y = pointerY * 0.16;
     threeCamera.lookAt(0, 0, 0);
   }
 
-  // 1. Gold dust bokeh — tự wrap quanh cameraY để không bao giờ mất hạt khi cuộn sâu
-  if (goldDustPoints) {
-    const posArr = goldDustPoints.geometry.attributes.position.array;
-    const velArr = goldDustPoints.userData.velocities;
+  // 1. Bụi tuyết bokeh bay nhẹ
+  if (snowDustPoints) {
+    const posArr = snowDustPoints.geometry.attributes.position.array;
+    const velArr = snowDustPoints.userData.velocities;
     const count = posArr.length / 3;
     const halfSpanY = 10;
 
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
-      posArr[i3] += (velArr[i3] + Math.sin(elapsedAccum * 0.7 + i) * 0.06 + pointerX * 0.08) * dt;
-      posArr[i3 + 1] += (velArr[i3 + 1] + Math.cos(elapsedAccum * 0.5 + i * 0.5) * 0.05) * dt;
+      posArr[i3] += (velArr[i3] + Math.sin(elapsedAccum * 0.65 + i) * 0.09 + pointerX * 0.08) * dt;
+      posArr[i3 + 1] += velArr[i3 + 1] * dt;
       posArr[i3 + 2] += velArr[i3 + 2] * dt;
 
       if (posArr[i3] > 10) posArr[i3] = -10;
@@ -1206,12 +1274,12 @@ function animateThree() {
       if (posArr[i3 + 1] > cameraY + halfSpanY) posArr[i3 + 1] -= halfSpanY * 2;
       if (posArr[i3 + 1] < cameraY - halfSpanY) posArr[i3 + 1] += halfSpanY * 2;
     }
-    goldDustPoints.geometry.attributes.position.needsUpdate = true;
+    snowDustPoints.geometry.attributes.position.needsUpdate = true;
   }
 
-  // 2. Sparkle burst khi bấm mở dấu sáp
+  // 2. Sparkle burst khi mở con dấu sáp
   if (burstPoints && burstLife > 0) {
-    burstLife -= dt * 0.9;
+    burstLife -= dt * 0.88;
     const posArr = burstPoints.geometry.attributes.position.array;
     const count = posArr.length / 3;
     for (let i = 0; i < count; i++) {
@@ -1234,36 +1302,36 @@ function animateThree() {
     }
   }
 
-  // 3. Cánh hoa 3D rơi xoay mềm (InstancedMesh) — tự wrap theo cameraY
-  if (petalMesh && petalData.length) {
-    const dummy = petalDummy || new THREE.Object3D();
+  // 3. Bông tuyết 6 cánh xoay 3D rơi nhẹ — luôn wrap theo cameraY
+  if (snowflakeMesh && snowflakeData.length) {
+    const dummy = flakeDummy || new THREE.Object3D();
     const halfSpanY = 10;
 
-    for (let i = 0; i < petalData.length; i++) {
-      const p = petalData[i];
-      p.y -= p.fallSpeed * dt;
-      p.x += Math.sin(elapsedAccum * p.swayFreq + p.phase) * p.swayAmp * dt;
-      p.rx += p.vrx * dt;
-      p.ry += p.vry * dt;
-      p.rz += p.vrz * dt;
+    for (let i = 0; i < snowflakeData.length; i++) {
+      const f = snowflakeData[i];
+      f.y -= f.fallSpeed * dt;
+      f.x += (Math.sin(elapsedAccum * f.swayFreq + f.phase) * f.swayAmp + pointerX * 0.12) * dt;
+      f.rx += f.vrx * dt;
+      f.ry += f.vry * dt;
+      f.rz += f.vrz * dt;
 
-      if (p.y < cameraY - halfSpanY) {
-        p.y = cameraY + halfSpanY + Math.random() * 2;
-        p.x = (Math.random() - 0.5) * 18;
-      } else if (p.y > cameraY + halfSpanY + 3) {
-        p.y = cameraY - halfSpanY + Math.random() * 2;
+      if (f.y < cameraY - halfSpanY) {
+        f.y = cameraY + halfSpanY + Math.random() * 2;
+        f.x = (Math.random() - 0.5) * 18;
+      } else if (f.y > cameraY + halfSpanY + 3) {
+        f.y = cameraY - halfSpanY + Math.random() * 2;
       }
 
-      if (p.x > 10) p.x = -10;
-      if (p.x < -10) p.x = 10;
+      if (f.x > 10) f.x = -10;
+      if (f.x < -10) f.x = 10;
 
-      dummy.position.set(p.x, p.y, p.z);
-      dummy.rotation.set(p.rx, p.ry, p.rz);
-      dummy.scale.setScalar(p.scale);
+      dummy.position.set(f.x, f.y, f.z);
+      dummy.rotation.set(f.rx, f.ry, f.rz);
+      dummy.scale.setScalar(f.scale);
       dummy.updateMatrix();
-      petalMesh.setMatrixAt(i, dummy.matrix);
+      snowflakeMesh.setMatrixAt(i, dummy.matrix);
     }
-    petalMesh.instanceMatrix.needsUpdate = true;
+    snowflakeMesh.instanceMatrix.needsUpdate = true;
   }
 
   threeRenderer.render(threeScene, threeCamera);
@@ -1495,11 +1563,12 @@ function handleOpenEnvelope() {
   const overlay = document.getElementById('envelope-overlay');
   const mainContent = document.getElementById('main-content');
   const musicToggle = document.getElementById('music-toggle');
+  const mobileDock = document.getElementById('mobile-dock');
   if (!overlay || !mainContent) return;
 
-  // Bước 1: Mở nắp phong bì 3D & rút thiệp lên + bung hạt ánh kim WebGL
+  // Bước 1: Mở nắp phong bì 3D & rút thiệp lên + bung tuyết pha lê WebGL
   overlay.classList.add('is-opening');
-  triggerSealBurst();
+  triggerSnowBurst();
 
   // Phát nhạc ngay trong user gesture
   playMusic(false);
@@ -1508,21 +1577,22 @@ function handleOpenEnvelope() {
   const stageDelay = reduced ? 50 : 620;
   const revealDelay = reduced ? 100 : 1080;
 
-  // Bước 2: Camera 3D lùi mượt + chuyển particles sang chế độ nền kem ngà + thả cánh hoa 3D
+  // Bước 2: Camera 3D lùi mượt + chuyển tuyết sang chế độ nền sáng + thả bông tuyết 6 cánh 3D
   setTimeout(() => {
     if (threeCamera) {
       isEnvelopeOpen = true;
       animateCameraPullback();
-      switchParticlesToEditorialLightMode();
-      createFallingPetals();
+      switchSnowToEditorialLightMode();
+      createFallingSnowflakes();
     }
   }, stageDelay);
 
-  // Bước 3: Chuyển cảnh vào nội dung thiệp chính
+  // Bước 3: Chuyển cảnh vào nội dung thiệp chính + hiện thanh điều hướng mobile
   setTimeout(() => {
     overlay.classList.add('is-fading');
     mainContent.classList.add('visible');
     if (musicToggle) musicToggle.classList.add('visible');
+    if (mobileDock) mobileDock.classList.add('visible');
 
     unlockScroll();
     initScrollReveal();
@@ -2171,6 +2241,7 @@ function initGiftModal() {
   };
 
   openBtn.addEventListener('click', openModal);
+  document.getElementById('dock-open-gift')?.addEventListener('click', openModal);
   closeBtn?.addEventListener('click', closeModal);
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
@@ -2207,6 +2278,32 @@ function initGiftModal() {
 }
 
 
+/* --- MOBILE FLOATING DOCK ACTIVE TRACKING --- */
+function initMobileDock() {
+  const dockLinks = document.querySelectorAll('.mobile-dock__item[data-dock-target]');
+  if (!dockLinks.length || typeof IntersectionObserver === 'undefined') return;
+
+  const sectionIds = Array.from(dockLinks).map((el) => el.dataset.dockTarget);
+  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const activeId = entry.target.id;
+        dockLinks.forEach((link) => {
+          link.classList.toggle('active', link.dataset.dockTarget === activeId);
+        });
+      }
+    });
+  }, {
+    threshold: 0.3,
+    rootMargin: '-15% 0px -35% 0px',
+  });
+
+  sections.forEach((sec) => observer.observe(sec));
+}
+
+
 /* ============================================================
    7. BOOTSTRAP & THEME SYNCHRONIZATION
    ============================================================ */
@@ -2218,6 +2315,11 @@ function applyThemeColors(theme) {
     root.style.setProperty('--ivory', theme.ivory);
     const rgb = hexToRgbTriplet(theme.ivory);
     if (rgb) root.style.setProperty('--ivory-rgb', rgb);
+  }
+  if (theme.frost) {
+    root.style.setProperty('--frost', theme.frost);
+    const rgb = hexToRgbTriplet(theme.frost);
+    if (rgb) root.style.setProperty('--frost-rgb', rgb);
   }
   if (theme.gold) {
     root.style.setProperty('--gold', theme.gold);
@@ -2254,6 +2356,7 @@ function init() {
   initLightbox();
   initRSVP();
   initGiftModal();
+  initMobileDock();
   initTiltEffect();
   initScrollParallax();
 }
