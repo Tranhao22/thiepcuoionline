@@ -1086,6 +1086,139 @@ input, textarea, select {
 }
 
 /* === 9. THÔNG TIN TIỆC CƯỚI (LỊCH THÁNG KHOANH TIM + TƯ GIA 2 NHÀ + BẢN ĐỒ) === */
+/* Ô ngày cưới đỏ nổi bật kiểu Hoàng Gia đặt cạnh giờ lễ */
+.event__plaque-row {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.event__date-plaque {
+  padding: 12px 8px;
+  border-radius: 14px;
+  background: linear-gradient(155deg, var(--burgundy-soft) 0%, var(--burgundy) 48%, var(--burgundy-dark) 100%);
+  border: 1.5px solid var(--gold-light);
+  box-shadow:
+    0 10px 24px rgba(82, 13, 21, 0.28),
+    inset 0 0 0 3px rgba(242, 215, 158, 0.18);
+  text-align: center;
+  color: #FFF7EA;
+}
+
+.event__plaque-day {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+}
+
+.event__plaque-num {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: #FFF9EE;
+}
+
+.event__plaque-year {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: rgba(255, 244, 224, 0.85);
+  margin-top: 3px;
+}
+
+/* Thanh 4 mốc Hành Trình Tình Yêu phát sáng ngang (bấm chọn chuyển thẳng mùa 3D!) */
+.story-ribbon {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  max-width: 680px;
+  margin: 0 auto 20px;
+  padding: 6px 4px;
+}
+
+.story-ribbon::before {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 24px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.25), var(--gold-light), var(--gold), var(--gold-light), rgba(var(--gold-rgb), 0.25));
+  box-shadow: 0 0 10px rgba(242, 215, 158, 0.65);
+  pointer-events: none;
+}
+
+.story-ribbon__node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 2px;
+  color: var(--ink);
+  transition: transform 0.22s ease;
+}
+
+.story-ribbon__node:hover {
+  transform: translateY(-2px);
+}
+
+.story-ribbon__dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #F6DDA6 0%, #B38B4D 100%);
+  border: 2px solid #FFF7E8;
+  color: #4A090F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 0 3px rgba(220, 191, 142, 0.28),
+    0 4px 14px rgba(82, 13, 21, 0.24);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.story-ribbon__dot .icon-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.story-ribbon__node.active .story-ribbon__dot {
+  background: linear-gradient(145deg, #A92330 0%, #6D0D14 100%);
+  color: #FFE9B8;
+  border-color: #F6DDA6;
+  transform: scale(1.12);
+  box-shadow:
+    0 0 18px rgba(246, 221, 166, 0.75),
+    0 6px 16px rgba(82, 13, 21, 0.38);
+}
+
+.story-ribbon__year {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  line-height: 1;
+}
+
+.story-ribbon__label {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  color: var(--ink-soft);
+  text-align: center;
+  line-height: 1.25;
+}
+
 .wedding-calendar {
   position: relative;
   max-width: 460px;
@@ -2974,7 +3107,170 @@ body[data-theme="minimal"] .family__spotlight {
   border-radius: 26px;
 }
 
-/* === 21. THEME 2 — SONG HỶ V2 ĐỎ SON (NỀN ĐỎ SÓNG NƯỚC + BẢNG GIẤY KEM VIỀN VÀNG) === */
+/* === 21. THEME 2 — HOÀNG GIA ĐỎ NHUNG / SONG HỶ V2 (HERO POSTER + GOLD FOIL + GÓC HOÀNG GIA) === */
+.hero__gala {
+  display: none;
+}
+
+body[data-theme="songhy"] .hero__banner,
+body[data-theme="songhy"] .hero__cta-wrap {
+  display: none;
+}
+
+body[data-theme="songhy"] .hero__gala {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  padding: calc(64px + var(--safe-top)) 18px 34px;
+  min-height: 410px;
+  background:
+    radial-gradient(ellipse at 22% 38%, rgba(164, 24, 36, 0.55) 0%, transparent 60%),
+    linear-gradient(155deg, #4B060E 0%, #6E0D17 48%, #3B040A 100%);
+  text-align: center;
+}
+
+.hero__gala-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  opacity: 0.44;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.65) 60%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.65) 60%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero__gala::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(56, 4, 10, 0.25) 0%, rgba(48, 4, 9, 0.82) 78%),
+    linear-gradient(180deg, rgba(42, 4, 8, 0.52) 0%, transparent 32%, rgba(114, 14, 22, 0.92) 92%, #760F17 100%);
+  pointer-events: none;
+}
+
+.hero__gala-content {
+  position: relative;
+  z-index: 3;
+  max-width: 460px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero__gala-songhy {
+  width: 54px;
+  height: 54px;
+  color: #F7DFA4;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 14px rgba(247, 223, 164, 0.5));
+}
+
+.hero__gala-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(252, 236, 198, 0.86);
+  margin-bottom: 6px;
+}
+
+.hero__gala-eyebrow::before,
+.hero__gala-eyebrow::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #E8C57B);
+}
+
+.hero__gala-eyebrow::after {
+  background: linear-gradient(90deg, #E8C57B, transparent);
+}
+
+/* Chữ mạ vàng ánh kim (Gold Foil Gradient) */
+.hero__gala-names {
+  font-family: var(--font-script);
+  font-size: clamp(3.15rem, 12vw, 4.9rem);
+  font-weight: 400;
+  line-height: 1.12;
+  background: linear-gradient(135deg, #FFF7DC 0%, #F4D28A 35%, #C89440 65%, #FCE8B6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(32, 3, 7, 0.72));
+  margin-bottom: 8px;
+}
+
+.hero__gala-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #FCE8BE;
+  margin-bottom: 10px;
+}
+
+.hero__gala-date .icon-svg {
+  width: 17px;
+  height: 17px;
+  color: #E8C57B;
+}
+
+.hero__gala-lead {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: rgba(255, 244, 228, 0.9);
+  max-width: 340px;
+  margin-bottom: 18px;
+  text-shadow: 0 1px 8px rgba(24, 3, 6, 0.65);
+}
+
+.hero__gala-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(244, 210, 138, 0.25) 0%, rgba(164, 24, 36, 0.78) 50%, rgba(200, 148, 64, 0.35) 100%);
+  border: 1.5px solid #F2D392;
+  color: #FFF8EA;
+  box-shadow:
+    0 8px 26px rgba(24, 2, 5, 0.52),
+    0 0 20px rgba(242, 211, 146, 0.28);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hero__gala-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(24, 2, 5, 0.62), 0 0 28px rgba(242, 211, 146, 0.45);
+}
+
+body[data-theme="songhy"] .hero__names,
+body[data-theme="songhy"] .hero__date-line,
+body[data-theme="songhy"] .hero__sub-heart,
+body[data-theme="songhy"] .top-bar {
+  display: none;
+}
+
 body[data-theme="songhy"] {
   --silk: #FBF4E8;
   --silk-light: #FFFBF4;
@@ -2988,25 +3284,25 @@ body[data-theme="songhy"] {
   --gold-light: #F2D79E;
   --gold-dark: #9B712B;
 
-  background-color: #6B0E15;
+  background-color: #540910;
   background-image:
     radial-gradient(ellipse at 50% 0%, rgba(184, 34, 44, 0.36) 0%, transparent 55%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23E8C784' stroke-width='0.75' opacity='0.18'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0M32 32a16 16 0 0 1 32 0M16 32a16 16 0 0 1 32 0M-16 32a16 16 0 0 1 32 0M48 32a16 16 0 0 1 32 0'/%3E%3Cpath d='M0 16a16 16 0 0 1 32 0M32 16a16 16 0 0 1 32 0M16 16a16 16 0 0 1 32 0M-16 16a16 16 0 0 1 32 0M48 16a16 16 0 0 1 32 0'/%3E%3C/g%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23E8C784' stroke-width='0.75' opacity='0.16'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0M32 32a16 16 0 0 1 32 0M16 32a16 16 0 0 1 32 0M-16 32a16 16 0 0 1 32 0M48 32a16 16 0 0 1 32 0'/%3E%3Cpath d='M0 16a16 16 0 0 1 32 0M32 16a16 16 0 0 1 32 0M16 16a16 16 0 0 1 32 0M-16 16a16 16 0 0 1 32 0M48 16a16 16 0 0 1 32 0'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 body[data-theme="songhy"] .main-content {
-  background-color: #82121A;
+  background-color: #760F17;
   background-image:
-    radial-gradient(ellipse at 50% 10%, rgba(190, 34, 44, 0.4) 0%, transparent 45%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23F2D79E' stroke-width='0.75' opacity='0.16'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0M32 32a16 16 0 0 1 32 0M16 32a16 16 0 0 1 32 0M-16 32a16 16 0 0 1 32 0M48 32a16 16 0 0 1 32 0'/%3E%3Cpath d='M0 16a16 16 0 0 1 32 0M32 16a16 16 0 0 1 32 0M16 16a16 16 0 0 1 32 0M-16 16a16 16 0 0 1 32 0M48 16a16 16 0 0 1 32 0'/%3E%3C/g%3E%3C/svg%3E");
-  border-color: rgba(242, 215, 158, 0.5);
+    radial-gradient(ellipse at 50% 12%, rgba(188, 32, 42, 0.42) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 62%, rgba(140, 18, 28, 0.35) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23F2D79E' stroke-width='0.75' opacity='0.15'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0M32 32a16 16 0 0 1 32 0M16 32a16 16 0 0 1 32 0M-16 32a16 16 0 0 1 32 0M48 32a16 16 0 0 1 32 0'/%3E%3Cpath d='M0 16a16 16 0 0 1 32 0M32 16a16 16 0 0 1 32 0M16 16a16 16 0 0 1 32 0M-16 16a16 16 0 0 1 32 0M48 16a16 16 0 0 1 32 0'/%3E%3C/g%3E%3C/svg%3E");
+  border-color: rgba(242, 215, 158, 0.55);
 }
 
-/* Rèm mở màn đỏ son hoa văn sóng nước + chữ Song Hỷ nổi bật */
 body[data-theme="songhy"] .velvet-curtain__door {
-  background-color: #7D1119;
+  background-color: #6B0D14;
   background-image:
-    radial-gradient(ellipse at 50% 35%, rgba(192, 34, 44, 0.42) 0%, rgba(92, 10, 16, 0.92) 72%),
+    radial-gradient(ellipse at 50% 35%, rgba(188, 32, 42, 0.44) 0%, rgba(78, 8, 14, 0.94) 72%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23F2D79E' stroke-width='0.8' opacity='0.22'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0M32 32a16 16 0 0 1 32 0M16 32a16 16 0 0 1 32 0'/%3E%3C/g%3E%3C/svg%3E");
 }
 
@@ -3016,28 +3312,66 @@ body[data-theme="songhy"] .velvet-curtain__songhy {
   color: #F7DFA8;
 }
 
-/* Hero đỏ son + thẻ giấy kem lụa viền vàng */
-body[data-theme="songhy"] .hero__banner::before {
-  background: linear-gradient(
-    180deg,
-    rgba(64, 6, 12, 0.52) 0%,
-    rgba(64, 6, 12, 0.08) 34%,
-    rgba(130, 18, 26, 0) 62%,
-    rgba(130, 18, 26, 0.85) 90%,
-    #82121A 100%
-  );
-}
-
 body[data-theme="songhy"] .hero__body {
-  margin: 0 14px;
-  padding: 24px 16px 26px;
+  margin: -14px 16px 0;
+  padding: 18px 14px 20px;
+  position: relative;
+  z-index: 4;
   border-radius: 18px;
-  background: var(--silk);
+  background: linear-gradient(180deg, #FFFBF3 0%, #F8E9D5 100%);
   border: 1.5px solid var(--gold);
   box-shadow:
-    0 18px 42px rgba(42, 4, 8, 0.35),
-    inset 0 0 0 5px var(--silk),
-    inset 0 0 0 6px rgba(200, 157, 82, 0.45);
+    0 18px 42px rgba(42, 4, 8, 0.38),
+    inset 0 0 0 4px #FFFBF3,
+    inset 0 0 0 5px rgba(200, 157, 82, 0.42);
+}
+
+body[data-theme="songhy"] .hero__quote {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+body[data-theme="songhy"] .story-ribbon__year {
+  color: #FCE2A6;
+}
+
+body[data-theme="songhy"] .story-ribbon__label {
+  color: rgba(255, 242, 224, 0.88);
+}
+
+@media (min-width: 768px) {
+  body[data-theme="songhy"] .hero__gala {
+    min-height: 440px;
+    padding: 78px 44px 56px;
+    text-align: left;
+  }
+
+  body[data-theme="songhy"] .hero__gala-photo {
+    width: 62%;
+    left: auto;
+    right: 0;
+    opacity: 0.94;
+    object-position: center 20%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.92) 34%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.92) 34%, #000 100%);
+  }
+
+  body[data-theme="songhy"] .hero__gala::after {
+    background:
+      linear-gradient(90deg, rgba(64, 6, 12, 0.94) 0%, rgba(86, 10, 18, 0.72) 44%, transparent 72%),
+      linear-gradient(180deg, rgba(42, 4, 8, 0.35) 0%, transparent 25%, rgba(118, 15, 23, 0.94) 94%, #760F17 100%);
+  }
+
+  body[data-theme="songhy"] .hero__gala-content {
+    margin: 0;
+    align-items: flex-start;
+    max-width: 430px;
+  }
+
+  body[data-theme="songhy"] .hero__body {
+    max-width: 640px;
+    margin: -24px auto 0;
+  }
 }
 
 /* Tiêu đề section mạ vàng nổi bật trên nền đỏ son */
@@ -3156,6 +3490,9 @@ body[data-theme="songhy"] .story-mood-pill {
 
 body[data-theme="songhy"] .footer {
   border-top: 2px solid rgba(242, 215, 158, 0.55);
+  background:
+    linear-gradient(180deg, rgba(64, 7, 13, 0.72) 0%, rgba(44, 5, 10, 0.84) 100%),
+    url('images/wedding-07.jpg') center 70% / cover no-repeat;
 }
 
 @media print {

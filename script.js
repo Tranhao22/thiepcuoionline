@@ -35,6 +35,7 @@ const WEDDING_CONFIG = {
     },
     heroBanner: 'images/hero-velvet-envelope.jpg',
     heroPhoto: 'images/wedding-02.jpg',
+    spotlightPhoto: 'images/wedding-01.jpg',
     heroPhotoAlt: 'Chân dung cưới Trần Văn Hào & Đàm Thị Ánh Tuyết',
     heroQuote: 'Giữa những ngày đầu đông 02/12, anh gặp được Ánh Tuyết của đời mình.',
     groomFamily: {
@@ -196,9 +197,9 @@ const WEDDING_CONFIG = {
     },
   ],
 
-  // Phong cách mặc định: 'minimal' (Minimalism Đỏ Đậm) hoặc 'songhy' (Song Hỷ V2 Đỏ Son)
+  // Phong cách mặc định: 'songhy' (Hoàng Gia Đỏ Nhung Poster) hoặc 'minimal' (Minimalism Lụa Kem)
   // Có thể đổi tức thì bằng nút trên thiệp hoặc qua URL ?theme=songhy / ?theme=minimal
-  defaultStyle: 'minimal',
+  defaultStyle: 'songhy',
 
   theme: {
     silk: '#F8EFE6',
@@ -427,8 +428,8 @@ function renderVelvetCurtain(config, guestName) {
 function renderThemeSwitcher() {
   return `
     <div class="theme-switcher" id="theme-switcher" role="group" aria-label="Chọn phong cách thiệp cưới">
-      <button type="button" class="theme-switcher__btn active" data-style-mode="minimal">Minimal</button>
-      <button type="button" class="theme-switcher__btn" data-style-mode="songhy">Song Hỷ</button>
+      <button type="button" class="theme-switcher__btn active" data-style-mode="songhy">Hoàng Gia</button>
+      <button type="button" class="theme-switcher__btn" data-style-mode="minimal">Minimal</button>
     </div>
   `;
 }
@@ -463,11 +464,33 @@ function renderMusicToggle(config) {
  * Hero Banner Lụa Kem + Hoa Hồng Nhung + Phong Bì Dấu Sáp + Tên + 4 Ô Đếm Ngược
  */
 function renderHeroSection(config) {
-  const { groom, bride, heroBanner, heroQuote } = config.couple;
+  const { groom, bride, heroBanner, heroPhoto, heroPhotoAlt, heroQuote } = config.couple;
   const coupleNames = `${escapeHtml(groom.shortName)} &amp; ${escapeHtml(bride.shortName)}`;
 
   return `
     <section class="hero" id="hero">
+      <!-- Hero Poster Hoàng Gia Đỏ Nhung (chế độ Hoàng Gia / Song Hỷ) -->
+      <div class="hero__gala">
+        <img
+          class="hero__gala-photo"
+          src="${sanitizeUrl(heroPhoto)}"
+          alt="${escapeHtml(heroPhotoAlt)}"
+          fetchpriority="high"
+        >
+        <div class="hero__gala-content">
+          <div class="hero__gala-songhy" aria-hidden="true">${ICONS.songHy}</div>
+          <p class="hero__gala-eyebrow">Thiệp Mời Cưới</p>
+          <p class="hero__gala-names">${coupleNames}</p>
+          <p class="hero__gala-date">${ICONS.calendar}<span>${escapeHtml(config.event.dateDisplay)}</span></p>
+          <p class="hero__gala-lead">Trân trọng kính mời Quý khách tham dự lễ thành hôn của chúng tôi!</p>
+          <a href="#rsvp" class="hero__gala-cta">
+            ${ICONS.message}
+            <span>Xác nhận tham dự →</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Phong Bì Lụa Kem (chế độ Minimalism) -->
       <div class="hero__banner">
         <img
           class="hero__banner-img"
@@ -522,7 +545,8 @@ function renderHeroSection(config) {
  * Thư Mời — 2 Gia đình cân xứng với cành lá vàng & đôi tim lồng
  */
 function renderFamilySection(config, guestName) {
-  const { groomFamily, brideFamily, groom, bride, heroPhoto, heroPhotoAlt } = config.couple;
+  const { groomFamily, brideFamily, groom, bride, spotlightPhoto, heroPhoto, heroPhotoAlt } = config.couple;
+  const featuredPhoto = spotlightPhoto || heroPhoto;
   const leadHtml = guestName
     ? `Trân trọng kính mời <span class="guest-highlight">${escapeHtml(guestName)}</span> đến tham dự lễ thành hôn và chung vui cùng gia đình chúng tôi!`
     : 'Trân trọng kính mời Quý khách đến tham dự lễ thành hôn và chung vui cùng gia đình chúng tôi!';
@@ -567,11 +591,11 @@ function renderFamilySection(config, guestName) {
         </article>
       </div>
 
-      ${heroPhoto ? `
+      ${featuredPhoto ? `
         <button type="button" class="family__spotlight tilt-card" id="btn-spotlight-photo" aria-label="Phóng to ảnh cưới ${escapeHtml(heroPhotoAlt)}">
           <img
             class="family__spotlight-img"
-            src="${sanitizeUrl(heroPhoto)}"
+            src="${sanitizeUrl(featuredPhoto)}"
             alt="${escapeHtml(heroPhotoAlt)}"
             loading="eager"
           >
@@ -675,28 +699,28 @@ function renderEventSection(config) {
           <div class="event__info">
             <p class="event__ceremony-tag" id="event-ceremony-tag">${escapeHtml(v.ceremonyTitle)}</p>
 
-            <div class="event__meta-list">
-              <div class="event__meta-row">
-                <span class="event__meta-icon" aria-hidden="true">${ICONS.calendar}</span>
-                <div>
-                  <p class="event__meta-main">${escapeHtml(event.weekdayDisplay)} • ${escapeHtml(event.dateDisplay)}</p>
-                  <p class="event__meta-sub">Tức ${escapeHtml(event.dateLunar)}</p>
-                </div>
+            <div class="event__plaque-row">
+              <div class="event__date-plaque">
+                <p class="event__plaque-day">Thứ 7 – CN</p>
+                <p class="event__plaque-num">20–21.02</p>
+                <p class="event__plaque-year">2027</p>
               </div>
 
-              <div class="event__meta-row">
-                <span class="event__meta-icon" aria-hidden="true">${ICONS.clock}</span>
-                <div>
-                  <p class="event__meta-main" id="event-schedule-line">${escapeHtml(v.partyTime)} (${escapeHtml(v.partyLabel)})</p>
-                  <p class="event__meta-sub" id="event-ceremony-line">${escapeHtml(v.ceremonyTime)} — ${escapeHtml(v.ceremonyLabel)}</p>
+              <div class="event__meta-list" style="margin-bottom:0;">
+                <div class="event__meta-row">
+                  <span class="event__meta-icon" aria-hidden="true">${ICONS.clock}</span>
+                  <div>
+                    <p class="event__meta-main" id="event-schedule-line">${escapeHtml(v.partyTime)} (${escapeHtml(v.partyLabel)})</p>
+                    <p class="event__meta-sub" id="event-ceremony-line">${escapeHtml(v.ceremonyTime)} — ${escapeHtml(v.ceremonyLabel)}</p>
+                  </div>
                 </div>
-              </div>
 
-              <div class="event__meta-row">
-                <span class="event__meta-icon" aria-hidden="true">${ICONS.mapPin}</span>
-                <div>
-                  <p class="event__meta-main" id="event-venue-name">${escapeHtml(v.name)}</p>
-                  <p class="event__meta-sub" id="event-venue-address">${escapeHtml(v.address)}</p>
+                <div class="event__meta-row">
+                  <span class="event__meta-icon" aria-hidden="true">${ICONS.mapPin}</span>
+                  <div>
+                    <p class="event__meta-main" id="event-venue-name">${escapeHtml(v.name)}</p>
+                    <p class="event__meta-sub" id="event-venue-address">${escapeHtml(v.address)}</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -737,6 +761,19 @@ function renderEventSection(config) {
  * Chuyện Tình Yêu — Sân khấu 3D Đôi Nhẫn Cưới xoay theo cuộn & tay + 4 mốc kỷ niệm
  */
 function renderStoryTimeline(config) {
+  const ribbonNodes = config.story.map((item, idx) => {
+    const iconSvg = ICONS[item.icon] || ICONS.heart;
+    const yearMatch = String(item.date).match(/\d{4}/);
+    const year = yearMatch ? yearMatch[0] : '';
+    return `
+      <button type="button" class="story-ribbon__node${idx === 0 ? ' active' : ''}" data-ribbon-chapter="${idx}" aria-label="${escapeHtml(item.date)} - ${escapeHtml(item.title)}">
+        <span class="story-ribbon__dot">${iconSvg}</span>
+        <span class="story-ribbon__year">${escapeHtml(year)}</span>
+        <span class="story-ribbon__label">${escapeHtml(item.title)}</span>
+      </button>
+    `;
+  }).join('');
+
   const items = config.story.map((item, idx) => {
     const iconSvg = ICONS[item.icon] || ICONS.heart;
     return `
@@ -754,7 +791,11 @@ function renderStoryTimeline(config) {
 
   return `
     <section class="story section reveal" id="story">
-      ${renderSectionHeading('Chuyện Tình Yêu')}
+      ${renderSectionHeading('Hành Trình Tình Yêu')}
+
+      <div class="story-ribbon" role="tablist" aria-label="4 mốc hành trình tình yêu">
+        ${ribbonNodes}
+      </div>
 
       <div class="story-mood-wrap">
         <span class="story-mood-pill" id="story-mood-pill">02/12/2022 • Tuyết đầu đông — Gặp Ánh Tuyết</span>
@@ -2604,7 +2645,7 @@ let lightboxTouchStartX = 0;
 let isLightboxOpen = false;
 
 function initLightbox() {
-  document.getElementById('btn-spotlight-photo')?.addEventListener('click', () => openLightbox(1));
+  document.getElementById('btn-spotlight-photo')?.addEventListener('click', () => openLightbox(0));
 
   document.querySelectorAll('.gallery__item').forEach((item) => {
     item.addEventListener('click', () => {
@@ -3085,8 +3126,8 @@ function applyVisualStyle(mode, announce = false) {
     triggerOpenBurst(0.85);
     showToast(
       safeMode === 'songhy'
-        ? 'Phong cách Song Hỷ V2 Đỏ Son truyền thống'
-        : 'Phong cách Minimalism V3 Đỏ Đậm hiện đại',
+        ? 'Phong cách Hoàng Gia Đỏ Nhung (Poster điện ảnh)'
+        : 'Phong cách Minimalism Lụa Kem hiện đại',
       'info'
     );
   }
@@ -3114,16 +3155,31 @@ function initThemeSwitcher() {
 /* --- 4-SEASON SCROLLYTELLING OBSERVER --- */
 function initStoryScrollytelling() {
   const storyItems = document.querySelectorAll('.timeline__item[data-chapter]');
+  const ribbonNodes = document.querySelectorAll('[data-ribbon-chapter]');
+
+  const activateChapter = (ch) => {
+    storyItems.forEach((el) => el.classList.toggle('timeline__item--active', Number(el.dataset.chapter) === ch));
+    ribbonNodes.forEach((el) => el.classList.toggle('active', Number(el.dataset.ribbonChapter) === ch));
+    setStoryWeatherMood(ch);
+  };
+
+  ribbonNodes.forEach((node) => {
+    node.addEventListener('click', () => {
+      const ch = parseInt(node.dataset.ribbonChapter, 10);
+      if (!Number.isNaN(ch)) {
+        activateChapter(ch);
+        triggerOpenBurst(0.75);
+      }
+    });
+  });
+
   if (!storyItems.length || typeof IntersectionObserver === 'undefined') return;
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const ch = parseInt(entry.target.dataset.chapter, 10);
-        if (!Number.isNaN(ch)) {
-          storyItems.forEach((el) => el.classList.toggle('timeline__item--active', el === entry.target));
-          setStoryWeatherMood(ch);
-        }
+        if (!Number.isNaN(ch)) activateChapter(ch);
       }
     });
   }, { threshold: 0.45, rootMargin: '-18% 0px -28% 0px' });

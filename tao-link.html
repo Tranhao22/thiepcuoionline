@@ -158,8 +158,8 @@
       <div>
         <label for="style-mode">Phong cách thiệp</label>
         <select id="style-mode">
-          <option value="minimal">Minimalism V3 Đỏ Đậm (Trẻ trung)</option>
-          <option value="songhy">Song Hỷ V2 Đỏ Son (Truyền thống)</option>
+          <option value="songhy">Hoàng Gia Đỏ Nhung (Poster điện ảnh)</option>
+          <option value="minimal">Minimalism Lụa Kem (Tối giản hiện đại)</option>
         </select>
       </div>
     </div>
@@ -228,7 +228,7 @@
 
       const buildUrl = (name) => {
         const params = new URLSearchParams();
-        if (styleMode === 'songhy') params.set('theme', 'songhy');
+        if (styleMode === 'minimal') params.set('theme', 'minimal');
         if (side === 'bride') params.set('side', 'bride');
         params.set('guest', name);
         return `${base}?${params.toString()}`;
