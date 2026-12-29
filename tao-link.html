@@ -156,13 +156,19 @@
         </select>
       </div>
       <div>
-        <label for="prefix">Lời nhắn kèm link</label>
-        <select id="prefix">
-          <option value="friendly">Thân mật (Bạn bè / Anh chị)</option>
-          <option value="formal">Trang trọng (Cô chú / Bác)</option>
+        <label for="style-mode">Phong cách thiệp</label>
+        <select id="style-mode">
+          <option value="minimal">Minimalism V3 Đỏ Đậm (Trẻ trung)</option>
+          <option value="songhy">Song Hỷ V2 Đỏ Son (Truyền thống)</option>
         </select>
       </div>
     </div>
+
+    <label for="prefix">Lời nhắn kèm link</label>
+    <select id="prefix">
+      <option value="friendly">Thân mật (Bạn bè / Anh chị)</option>
+      <option value="formal">Trang trọng (Cô chú / Bác)</option>
+    </select>
 
     <label for="guests">Danh sách khách mời (mỗi người 1 dòng)</label>
     <textarea id="guests" placeholder="Anh Minh Quân&#10;Gia đình chú Hùng&#10;Bạn Thu Hà &amp; người thương"></textarea>
@@ -176,6 +182,7 @@
   <script>
     const baseInput = document.getElementById('base-url');
     const sideInput = document.getElementById('side');
+    const styleInput = document.getElementById('style-mode');
     const prefixInput = document.getElementById('prefix');
     const guestsInput = document.getElementById('guests');
     const resultsEl = document.getElementById('results');
@@ -210,6 +217,7 @@
     function generate() {
       const base = baseInput.value.trim().replace(/\?.*$/, '');
       const side = sideInput.value;
+      const styleMode = styleInput.value;
       const mode = prefixInput.value;
       const lines = guestsInput.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
 
@@ -218,14 +226,16 @@
         return;
       }
 
-      resultsEl.innerHTML = lines.map((name, i) => {
+      const buildUrl = (name) => {
         const params = new URLSearchParams();
+        if (styleMode === 'songhy') params.set('theme', 'songhy');
         if (side === 'bride') params.set('side', 'bride');
         params.set('guest', name);
-        const url = `${base}?${params.toString()}`;
-        const msg = mode === 'formal'
-          ? `Gia đình cháu xin trân trọng kính mời ${name} bớt chút thời gian đến dự tiệc chung vui Lễ Thành Hôn của Trần Văn Hào & Đàm Thị Ánh Tuyết vào ngày 20–21/02/2027 (tức 15–16 tháng Giêng).\nThiệp mời online: ${url}`
-          : `Trân trọng kính mời ${name} đến chung vui ngày trọng đại của Hào & Tuyết vào 20–21/02/2027 nhé! 💕\nMở thiệp tại đây: ${url}`;
+        return `${base}?${params.toString()}`;
+      };
+
+      resultsEl.innerHTML = lines.map((name, i) => {
+        const url = buildUrl(name);
 
         return `
           <div class="item">
@@ -244,19 +254,13 @@
 
       resultsEl.querySelectorAll('[data-copy-url]').forEach((btn) => {
         const name = lines[Number(btn.dataset.copyUrl)];
-        const params = new URLSearchParams();
-        if (side === 'bride') params.set('side', 'bride');
-        params.set('guest', name);
-        const url = `${base}?${params.toString()}`;
+        const url = buildUrl(name);
         btn.addEventListener('click', () => copyText(url, `Đã copy link của ${name}`));
       });
 
       resultsEl.querySelectorAll('[data-copy-msg]').forEach((btn) => {
         const name = lines[Number(btn.dataset.copyMsg)];
-        const params = new URLSearchParams();
-        if (side === 'bride') params.set('side', 'bride');
-        params.set('guest', name);
-        const url = `${base}?${params.toString()}`;
+        const url = buildUrl(name);
         const msg = mode === 'formal'
           ? `Gia đình cháu xin trân trọng kính mời ${name} bớt chút thời gian đến dự tiệc chung vui Lễ Thành Hôn của Trần Văn Hào & Đàm Thị Ánh Tuyết vào ngày 20–21/02/2027 (tức 15–16 tháng Giêng).\nThiệp mời online: ${url}`
           : `Trân trọng kính mời ${name} đến chung vui ngày trọng đại của Hào & Tuyết vào 20–21/02/2027 nhé! 💕\nMở thiệp tại đây: ${url}`;

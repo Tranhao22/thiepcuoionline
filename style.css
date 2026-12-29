@@ -403,13 +403,13 @@ input, textarea, select {
 /* === 5. TOP HEADER BAR (TRÊN ẢNH HERO) === */
 .top-bar {
   position: absolute;
-  top: calc(12px + var(--safe-top));
+  top: calc(54px + var(--safe-top));
   left: 0;
   right: 0;
   z-index: 30;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   padding: 0 16px;
   pointer-events: none;
 }
@@ -437,15 +437,52 @@ input, textarea, select {
   margin-top: 1px;
 }
 
+/* Nút chuyển nhanh 2 phong cách (Minimalism V3 / Song Hỷ V2) */
+.theme-switcher {
+  position: fixed;
+  top: calc(12px + var(--safe-top));
+  left: 12px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(46, 14, 18, 0.76);
+  border: 1px solid rgba(220, 191, 142, 0.45);
+  box-shadow: 0 6px 20px rgba(38, 8, 12, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.theme-switcher__btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 245, 232, 0.78);
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+.theme-switcher__btn.active {
+  background: linear-gradient(135deg, #E3C288 0%, #B38B4D 100%);
+  color: #3A080E;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
 /* Nút nhạc nền dạng viên thuốc giống mockup */
 .music-toggle {
   pointer-events: auto;
   position: fixed;
   top: calc(12px + var(--safe-top));
-  right: 14px;
+  right: 12px;
   z-index: 90;
-  height: 38px;
-  padding: 0 14px;
+  height: 36px;
+  padding: 0 12px;
   border-radius: 999px;
   background: rgba(46, 14, 18, 0.72);
   color: #FFF7EC;
@@ -2598,9 +2635,202 @@ input, textarea, select {
   }
 }
 
+/* === 20. THEME 1 REFINEMENTS — MINIMALISM V3 ĐỎ ĐẬM (KHUNG VÒM CUNG THANH LỊCH) === */
+body[data-theme="minimal"] .wedding-calendar {
+  border-radius: 140px 140px 22px 22px;
+  padding-top: 28px;
+}
+
+body[data-theme="minimal"] .wedding-calendar::before {
+  border-radius: 134px 134px 16px 16px;
+}
+
+body[data-theme="minimal"] .family__spotlight {
+  border-radius: 26px;
+}
+
+/* === 21. THEME 2 — SONG HỶ V2 ĐỎ SON (NỀN ĐỎ SÓNG NƯỚC + BẢNG GIẤY KEM VIỀN VÀNG) === */
+body[data-theme="songhy"] {
+  --silk: #FBF4E8;
+  --silk-light: #FFFBF4;
+  --silk-deep: #F2E3CC;
+  --burgundy: #9E1922;
+  --burgundy-rgb: 158, 25, 34;
+  --burgundy-dark: #6D0D14;
+  --burgundy-soft: #B8222C;
+  --gold: #C89D52;
+  --gold-rgb: 200, 157, 82;
+  --gold-light: #F2D79E;
+  --gold-dark: #9B712B;
+
+  background-color: #6B0E15;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(184, 34, 44, 0.36) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23E8C784' stroke-width='0.75' opacity='0.18'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0M32 32a16 16 0 0 1 32 0M16 32a16 16 0 0 1 32 0M-16 32a16 16 0 0 1 32 0M48 32a16 16 0 0 1 32 0'/%3E%3Cpath d='M0 16a16 16 0 0 1 32 0M32 16a16 16 0 0 1 32 0M16 16a16 16 0 0 1 32 0M-16 16a16 16 0 0 1 32 0M48 16a16 16 0 0 1 32 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+body[data-theme="songhy"] .main-content {
+  background-color: #82121A;
+  background-image:
+    radial-gradient(ellipse at 50% 10%, rgba(190, 34, 44, 0.4) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23F2D79E' stroke-width='0.75' opacity='0.16'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0M32 32a16 16 0 0 1 32 0M16 32a16 16 0 0 1 32 0M-16 32a16 16 0 0 1 32 0M48 32a16 16 0 0 1 32 0'/%3E%3Cpath d='M0 16a16 16 0 0 1 32 0M32 16a16 16 0 0 1 32 0M16 16a16 16 0 0 1 32 0M-16 16a16 16 0 0 1 32 0M48 16a16 16 0 0 1 32 0'/%3E%3C/g%3E%3C/svg%3E");
+  border-color: rgba(242, 215, 158, 0.5);
+}
+
+/* Rèm mở màn đỏ son hoa văn sóng nước + chữ Song Hỷ nổi bật */
+body[data-theme="songhy"] .velvet-curtain__door {
+  background-color: #7D1119;
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(192, 34, 44, 0.42) 0%, rgba(92, 10, 16, 0.92) 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23F2D79E' stroke-width='0.8' opacity='0.22'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0M32 32a16 16 0 0 1 32 0M16 32a16 16 0 0 1 32 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+body[data-theme="songhy"] .velvet-curtain__songhy {
+  width: 62px;
+  height: 62px;
+  color: #F7DFA8;
+}
+
+/* Hero đỏ son + thẻ giấy kem lụa viền vàng */
+body[data-theme="songhy"] .hero__banner::before {
+  background: linear-gradient(
+    180deg,
+    rgba(64, 6, 12, 0.52) 0%,
+    rgba(64, 6, 12, 0.08) 34%,
+    rgba(130, 18, 26, 0) 62%,
+    rgba(130, 18, 26, 0.85) 90%,
+    #82121A 100%
+  );
+}
+
+body[data-theme="songhy"] .hero__body {
+  margin: 0 14px;
+  padding: 24px 16px 26px;
+  border-radius: 18px;
+  background: var(--silk);
+  border: 1.5px solid var(--gold);
+  box-shadow:
+    0 18px 42px rgba(42, 4, 8, 0.35),
+    inset 0 0 0 5px var(--silk),
+    inset 0 0 0 6px rgba(200, 157, 82, 0.45);
+}
+
+/* Tiêu đề section mạ vàng nổi bật trên nền đỏ son */
+body[data-theme="songhy"] .section-heading::before {
+  background: linear-gradient(90deg, transparent, var(--gold-light));
+}
+
+body[data-theme="songhy"] .section-heading::after {
+  background: linear-gradient(90deg, var(--gold-light), transparent);
+}
+
+body[data-theme="songhy"] .section-heading__text {
+  color: #FBE6B7;
+  text-shadow: 0 2px 10px rgba(42, 4, 8, 0.45);
+}
+
+body[data-theme="songhy"] .section-lead {
+  color: rgba(255, 243, 224, 0.9);
+}
+
+body[data-theme="songhy"] .guest-highlight {
+  color: #FCE2A6;
+  border-bottom-color: rgba(252, 226, 166, 0.75);
+}
+
+body[data-theme="songhy"] .family__botanical {
+  color: var(--gold-light);
+  opacity: 0.35;
+}
+
+/* Các bảng giấy kem viền đôi mạ vàng kiểu Song Hỷ V2 */
+body[data-theme="songhy"] .family__side,
+body[data-theme="songhy"] .wedding-calendar,
+body[data-theme="songhy"] .event__card,
+body[data-theme="songhy"] .rings-stage,
+body[data-theme="songhy"] .timeline__item,
+body[data-theme="songhy"] .panel-card,
+body[data-theme="songhy"] .wishes-panel {
+  background: var(--silk);
+  border: 1.5px solid var(--gold);
+  box-shadow:
+    0 14px 34px rgba(44, 4, 8, 0.28),
+    inset 0 0 0 4px var(--silk),
+    inset 0 0 0 5px rgba(200, 157, 82, 0.35);
+}
+
+/* Khung ảnh cưới vòm bo góc lớn kiểu Song Hỷ V2 */
+body[data-theme="songhy"] .family__spotlight {
+  border-radius: 140px 140px 18px 18px;
+  border: 3px solid var(--gold-light);
+  box-shadow: 0 18px 40px rgba(42, 4, 8, 0.38);
+}
+
+body[data-theme="songhy"] .timeline::before {
+  background: linear-gradient(to bottom, transparent, var(--gold-light) 12%, #FFE5AA 50%, var(--gold-light) 88%, transparent);
+}
+
+body[data-theme="songhy"] .timeline__dot {
+  background: #F4D590;
+  border-color: #7D1119;
+  box-shadow: 0 0 0 3px rgba(244, 213, 144, 0.35);
+}
+
+body[data-theme="songhy"] .gallery__mode-btn {
+  background: rgba(255, 248, 236, 0.14);
+  border-color: rgba(242, 215, 158, 0.45);
+  color: #FCE8BF;
+}
+
+body[data-theme="songhy"] .gallery__mode-btn.active {
+  background: linear-gradient(135deg, #F2D79E 0%, #C89D52 100%);
+  border-color: transparent;
+  color: #4A090F;
+  font-weight: 600;
+}
+
+body[data-theme="songhy"] .coverflow__meta {
+  color: #FCECD0;
+}
+
+body[data-theme="songhy"] .coverflow__count {
+  background: rgba(242, 215, 158, 0.2);
+  color: #FCE2A6;
+}
+
+body[data-theme="songhy"] .coverflow__thumb.active {
+  border-color: #F2D79E;
+}
+
+/* Hộp mừng cưới mang sắc phong bao lì xì đỏ-vàng */
+body[data-theme="songhy"] .gift-inline {
+  background: linear-gradient(180deg, #FFFBF3 0%, #F9ECDA 100%);
+}
+
+/* Mobile dock đồng bộ đỏ son – vàng kim */
+body[data-theme="songhy"] .mobile-dock {
+  background: rgba(88, 10, 17, 0.96);
+  border-top-color: rgba(242, 215, 158, 0.38);
+}
+
+body[data-theme="songhy"] .mobile-dock__item {
+  color: rgba(255, 240, 220, 0.68);
+}
+
+body[data-theme="songhy"] .mobile-dock__item.active,
+body[data-theme="songhy"] .mobile-dock__item:hover {
+  color: #F7DFA8;
+}
+
+/* Footer Song Hỷ dải sóng mạ vàng */
+body[data-theme="songhy"] .footer {
+  border-top: 2px solid rgba(242, 215, 158, 0.55);
+}
+
 @media print {
   #webgl-canvas,
   .velvet-curtain,
+  .theme-switcher,
   .scroll-progress,
   .music-toggle,
   .mobile-dock,

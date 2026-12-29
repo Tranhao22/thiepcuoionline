@@ -196,6 +196,10 @@ const WEDDING_CONFIG = {
     },
   ],
 
+  // Phong cách mặc định: 'minimal' (Minimalism Đỏ Đậm) hoặc 'songhy' (Song Hỷ V2 Đỏ Son)
+  // Có thể đổi tức thì bằng nút trên thiệp hoặc qua URL ?theme=songhy / ?theme=minimal
+  defaultStyle: 'minimal',
+
   theme: {
     silk: '#F8EFE6',
     burgundy: '#7A1822',
@@ -342,10 +346,13 @@ function renderAllSections(config) {
   if (!app) return;
 
   const guestName = getInvitedGuestName();
-  const skipCurtain = new URLSearchParams(window.location.search).get('skip') === '1';
+  const params = new URLSearchParams(window.location.search);
+  const skipCurtain = params.get('skip') === '1';
+  const lockTheme = params.get('lock') === '1';
 
   app.innerHTML = [
     skipCurtain ? '' : renderVelvetCurtain(config, guestName),
+    lockTheme ? '' : renderThemeSwitcher(),
     '<main class="main-content" id="main-content">',
     renderTopBar(config),
     renderMusicToggle(config),
@@ -396,6 +403,15 @@ function renderVelvetCurtain(config, guestName) {
 
         <p class="velvet-curtain__hint">Chạm dấu sáp để mở thiệp</p>
       </div>
+    </div>
+  `;
+}
+
+function renderThemeSwitcher() {
+  return `
+    <div class="theme-switcher" id="theme-switcher" role="group" aria-label="Chọn phong cách thiệp cưới">
+      <button type="button" class="theme-switcher__btn active" data-style-mode="minimal">Minimal</button>
+      <button type="button" class="theme-switcher__btn" data-style-mode="songhy">Song Hỷ</button>
     </div>
   `;
 }
@@ -2743,6 +2759,63 @@ function showToast(message, type) {
   setTimeout(() => { if (toast.parentNode) toast.remove(); }, 3200);
 }
 
+/* --- CHUYỂN ĐỔI 2 PHONG CÁCH: MINIMALISM V3 ĐỎ ĐẬM <-> SONG HỶ V2 ĐỎ SON --- */
+let activeStyleMode = 'minimal';
+
+function applyVisualStyle(mode, announce = false) {
+  const safeMode = mode === 'songhy' ? 'songhy' : 'minimal';
+  activeStyleMode = safeMode;
+  document.body.dataset.theme = safeMode;
+
+  document.querySelectorAll('[data-style-mode]').forEach((btn) => {
+    const active = btn.dataset.styleMode === safeMode;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+
+  // Cập nhật màu thanh địa chỉ trình duyệt mobile
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', safeMode === 'songhy' ? '#82121A' : '#7A1822');
+  }
+
+  // Điều chỉnh độ sáng hạt bụi vàng 3D phù hợp nền kem (minimal) vs nền đỏ son (songhy)
+  if (shimmerPoints && shimmerPoints.material) {
+    shimmerPoints.material.color.set(safeMode === 'songhy' ? '#F6DFA4' : '#C59B56');
+    shimmerPoints.material.opacity = safeMode === 'songhy' ? 0.62 : 0.42;
+    shimmerPoints.material.needsUpdate = true;
+  }
+
+  if (announce) {
+    triggerOpenBurst(0.85);
+    showToast(
+      safeMode === 'songhy'
+        ? 'Phong cách Song Hỷ V2 Đỏ Son truyền thống'
+        : 'Phong cách Minimalism V3 Đỏ Đậm hiện đại',
+      'info'
+    );
+  }
+}
+
+function initThemeSwitcher() {
+  const params = new URLSearchParams(window.location.search);
+  const urlTheme = params.get('theme');
+  const initialMode = (urlTheme === 'songhy' || urlTheme === 'minimal')
+    ? urlTheme
+    : (WEDDING_CONFIG.defaultStyle || 'minimal');
+
+  applyVisualStyle(initialMode, false);
+
+  document.querySelectorAll('[data-style-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.styleMode;
+      if (mode && mode !== activeStyleMode) {
+        applyVisualStyle(mode, true);
+      }
+    });
+  });
+}
+
 /* --- MOBILE BOTTOM BAR ACTIVE TRACKING --- */
 function initMobileDock() {
   const dockLinks = document.querySelectorAll('.mobile-dock__item[data-dock-target]');
@@ -2796,6 +2869,7 @@ function init() {
 
   initThreeJS();
   initWeddingRings3D();
+  initThemeSwitcher();
   initMusic();
   initVelvetCurtain();
   initOpenButton();
