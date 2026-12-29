@@ -159,21 +159,28 @@ const WEDDING_CONFIG = {
     enableAmbientFallback: true,
   },
 
+  // --- Thông tin mừng cưới ---
+  // Khi thay số tài khoản thật, đổi `useLiveVietQR: true` để tự tạo mã VietQR quét thật 100%!
   bank: {
     groom: {
+      bankId: 'VCB',                  // Mã ngân hàng chuẩn VietQR (VCB, TCB, MB, BIDV, ACB, TPB, VPB...)
       bankName: 'Vietcombank',
       accountNumber: '1234567890',
       accountHolder: 'TRAN VAN HAO',
-      qrImage: 'images/qr-groom.svg',
+      qrImage: 'images/qr-groom.svg', // Ảnh dự phòng khi offline / chưa bật VietQR thật
+      useLiveVietQR: false,
     },
     bride: {
+      bankId: 'TCB',
       bankName: 'Techcombank',
       accountNumber: '0987654321',
       accountHolder: 'DAM THI ANH TUYET',
       qrImage: 'images/qr-bride.svg',
+      useLiveVietQR: false,
     },
   },
 
+  // Dán URL Google Apps Script Web App (từ file google-apps-script.js) để đồng bộ RSVP & Sổ Lưu Bút 2 chiều
   rsvp: null,
 
   initialWishes: [
@@ -269,6 +276,29 @@ function prefersReducedMotion() {
   return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+/**
+ * Đọc tên khách mời cá nhân hóa từ URL (?guest=Anh+Quân hoặc ?to=Gia+đình+chú+Hùng)
+ */
+function getInvitedGuestName() {
+  const params = new URLSearchParams(window.location.search);
+  const raw = params.get('guest') || params.get('to') || params.get('name') || '';
+  return raw.replace(/\s+/g, ' ').trim().slice(0, 64);
+}
+
+/**
+ * Tự tạo URL ảnh mã VietQR quét thật khi `useLiveVietQR: true`, fallback sang ảnh SVG cục bộ
+ */
+function getBankQrUrl(info) {
+  if (info && info.useLiveVietQR && info.bankId && info.accountNumber) {
+    const bank = encodeURIComponent(info.bankId.trim());
+    const acc = encodeURIComponent(info.accountNumber.replace(/\s+/g, ''));
+    const name = encodeURIComponent(info.accountHolder || '');
+    const addInfo = encodeURIComponent(`Mung cuoi ${WEDDING_CONFIG.couple.groom.shortName} ${WEDDING_CONFIG.couple.bride.shortName}`);
+    return `https://img.vietqr.io/image/${bank}-${acc}-compact2.png?accountName=${name}&addInfo=${addInfo}`;
+  }
+  return info?.qrImage || 'images/qr-groom.svg';
+}
+
 /* --- iOS-Safe Scroll Lock --- */
 let scrollLockCount = 0;
 let lockedScrollY = 0;
@@ -309,16 +339,20 @@ function renderAllSections(config) {
   const app = document.getElementById('app');
   if (!app) return;
 
+  const guestName = getInvitedGuestName();
+  const skipCurtain = new URLSearchParams(window.location.search).get('skip') === '1';
+
   app.innerHTML = [
+    skipCurtain ? '' : renderVelvetCurtain(config, guestName),
     '<main class="main-content" id="main-content">',
     renderTopBar(config),
     renderMusicToggle(config),
     renderHeroSection(config),
-    renderFamilySection(config),
+    renderFamilySection(config, guestName),
     renderEventSection(config),
     renderStoryTimeline(config),
     renderGallerySection(config),
-    renderRSVPAndGiftSection(config),
+    renderRSVPAndGiftSection(config, guestName),
     renderFooter(config),
     '</main>',
     renderMobileDock(),
@@ -326,6 +360,41 @@ function renderAllSections(config) {
     renderLightbox(),
     '<div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>',
   ].join('\n');
+}
+
+/**
+ * Màn mở rèm nhung đỏ 2 cánh + dấu sáp H & T + tên khách mời cá nhân hóa
+ */
+function renderVelvetCurtain(config, guestName) {
+  const { groom, bride } = config.couple;
+  const coupleNames = `${escapeHtml(groom.shortName)} &amp; ${escapeHtml(bride.shortName)}`;
+  const monogram = `${escapeHtml(groom.initial)} &amp; ${escapeHtml(bride.initial)}`;
+  const displayGuest = guestName ? escapeHtml(guestName) : 'Quý khách';
+
+  return `
+    <div class="velvet-curtain" id="velvet-curtain" role="dialog" aria-modal="true" aria-label="Mở thiệp mời cưới ${coupleNames}">
+      <div class="velvet-curtain__door velvet-curtain__door--left" aria-hidden="true"></div>
+      <div class="velvet-curtain__door velvet-curtain__door--right" aria-hidden="true"></div>
+
+      <div class="velvet-curtain__center">
+        <p class="velvet-curtain__eyebrow">Thiệp Mời Cưới</p>
+        <p class="velvet-curtain__names">${coupleNames}</p>
+        <p class="velvet-curtain__date">${escapeHtml(config.event.dateDisplay)}</p>
+
+        <div class="velvet-curtain__guest">
+          <p class="velvet-curtain__guest-label">Trân trọng kính mời</p>
+          <p class="velvet-curtain__guest-name">${displayGuest}</p>
+        </div>
+
+        <button type="button" class="curtain-seal" id="btn-curtain-open" aria-label="Chạm dấu sáp để mở thiệp cưới">
+          <span class="curtain-seal__monogram">${monogram}</span>
+          <span class="curtain-seal__text">Mở Thiệp</span>
+        </button>
+
+        <p class="velvet-curtain__hint">Chạm dấu sáp để mở thiệp</p>
+      </div>
+    </div>
+  `;
 }
 
 function renderTopBar(config) {
@@ -416,8 +485,11 @@ function renderHeroSection(config) {
 /**
  * Thư Mời — 2 Gia đình cân xứng với cành lá vàng & đôi tim lồng
  */
-function renderFamilySection(config) {
+function renderFamilySection(config, guestName) {
   const { groomFamily, brideFamily, groom, bride, heroPhoto, heroPhotoAlt } = config.couple;
+  const leadHtml = guestName
+    ? `Trân trọng kính mời <span class="guest-highlight">${escapeHtml(guestName)}</span> đến tham dự lễ thành hôn và chung vui cùng gia đình chúng tôi!`
+    : 'Trân trọng kính mời Quý khách đến tham dự lễ thành hôn và chung vui cùng gia đình chúng tôi!';
 
   return `
     <section class="family section reveal" id="family">
@@ -425,9 +497,7 @@ function renderFamilySection(config) {
       <span class="family__botanical family__botanical--right" aria-hidden="true">${ICONS.botanical}</span>
 
       ${renderSectionHeading('Thư Mời')}
-      <p class="section-lead">
-        Trân trọng kính mời Quý khách đến tham dự lễ thành hôn và chung vui cùng gia đình chúng tôi!
-      </p>
+      <p class="section-lead">${leadHtml}</p>
 
       <div class="family__grid">
         <article class="family__side tilt-card">
@@ -624,24 +694,28 @@ function renderGallerySection(config) {
 /**
  * Xác Nhận Tham Dự (RSVP + Sổ Lưu Bút) & Hộp Mừng Cưới trực tiếp (2 cột trên Desktop)
  */
-function renderRSVPAndGiftSection(config) {
+function renderRSVPAndGiftSection(config, guestName) {
   const { groom, bride } = config.bank;
   const { couple } = config;
 
-  const renderBankPanel = (info, side) => `
-    <div id="inline-gift-${side}" ${side === 'bride' ? 'hidden' : ''}>
-      <button type="button" class="gift-qr-btn" data-zoom-qr="${side}" aria-label="Phóng to mã QR ${escapeHtml(info.bankName)}">
-        <img src="${sanitizeUrl(info.qrImage)}" alt="Mã QR chuyển khoản ${escapeHtml(info.bankName)}">
-      </button>
-      <p class="gift-bank-name">${escapeHtml(info.bankName)}</p>
-      <p class="gift-account-number">${escapeHtml(info.accountNumber)}</p>
-      <p class="gift-account-holder">${escapeHtml(info.accountHolder)}</p>
-      <button type="button" class="btn btn--burgundy gift-copy-btn" data-account="${escapeHtml(info.accountNumber)}">
-        ${ICONS.copy}
-        <span>Sao chép STK</span>
-      </button>
-    </div>
-  `;
+  const renderBankPanel = (info, side) => {
+    const qrSrc = getBankQrUrl(info);
+    const fallbackSrc = sanitizeUrl(info.qrImage);
+    return `
+      <div id="inline-gift-${side}" ${side === 'bride' ? 'hidden' : ''}>
+        <button type="button" class="gift-qr-btn" data-zoom-qr="${side}" aria-label="Phóng to mã QR ${escapeHtml(info.bankName)}">
+          <img src="${sanitizeUrl(qrSrc)}" data-fallback-qr="${fallbackSrc}" alt="Mã QR chuyển khoản ${escapeHtml(info.bankName)}">
+        </button>
+        <p class="gift-bank-name">${escapeHtml(info.bankName)}</p>
+        <p class="gift-account-number">${escapeHtml(info.accountNumber)}</p>
+        <p class="gift-account-holder">${escapeHtml(info.accountHolder)}</p>
+        <button type="button" class="btn btn--burgundy gift-copy-btn" data-account="${escapeHtml(info.accountNumber)}">
+          ${ICONS.copy}
+          <span>Sao chép STK</span>
+        </button>
+      </div>
+    `;
+  };
 
   return `
     <section class="section reveal" id="rsvp">
@@ -654,7 +728,7 @@ function renderRSVPAndGiftSection(config) {
             <div class="form-group" id="fg-name">
               <div class="input-wrap">
                 <span class="input-wrap__icon" aria-hidden="true">${ICONS.user}</span>
-                <input type="text" id="rsvp-name" autocomplete="name" placeholder="Họ và tên của bạn" required aria-label="Họ và tên">
+                <input type="text" id="rsvp-name" autocomplete="name" value="${escapeHtml(guestName || '')}" placeholder="Họ và tên của bạn" required aria-label="Họ và tên">
               </div>
               <p class="error-msg">Vui lòng nhập họ và tên của bạn.</p>
             </div>
@@ -774,7 +848,7 @@ function renderGiftModal(config) {
       <div class="gift-modal__card">
         <button type="button" class="gift-modal__close" id="gift-modal-close" aria-label="Đóng">${ICONS.close}</button>
         <div class="gift-modal__qr">
-          <img id="gift-modal-img" src="${sanitizeUrl(g.qrImage)}" alt="Mã QR phóng to">
+          <img id="gift-modal-img" src="${sanitizeUrl(getBankQrUrl(g))}" alt="Mã QR phóng to">
         </div>
         <p class="gift-bank-name" id="gift-modal-bank">${escapeHtml(g.bankName)}</p>
         <p class="gift-account-number" id="gift-modal-acc">${escapeHtml(g.accountNumber)}</p>
@@ -1029,7 +1103,7 @@ function createRosePetals() {
   threeScene.add(petalMesh);
 }
 
-function triggerOpenBurst() {
+function triggerOpenBurst(intensity = 1) {
   if (!threeScene || prefersReducedMotion()) return;
   if (burstPoints) {
     threeScene.remove(burstPoints);
@@ -1037,39 +1111,40 @@ function triggerOpenBurst() {
     burstPoints.material.dispose();
   }
 
-  const count = isMobileDevice() ? 32 : 60;
+  const baseCount = isMobileDevice() ? 38 : 74;
+  const count = Math.round(baseCount * intensity);
   const geometry = new THREE.BufferGeometry();
   const positions = new Float32Array(count * 3);
   burstVelocities = new Float32Array(count * 3);
-  const startY = threeCamera ? threeCamera.position.y + 1.2 : 1.2;
+  const startY = threeCamera ? threeCamera.position.y + 0.6 : 0.6;
 
   for (let i = 0; i < count; i++) {
     const i3 = i * 3;
-    positions[i3] = 0;
+    positions[i3] = (Math.random() - 0.5) * 0.6;
     positions[i3 + 1] = startY;
-    positions[i3 + 2] = 0.5;
+    positions[i3 + 2] = 0.8;
 
     const angle = Math.random() * Math.PI * 2;
-    const speed = 1.8 + Math.random() * 3.6;
+    const speed = (2.0 + Math.random() * 4.2) * (0.85 + intensity * 0.25);
     burstVelocities[i3] = Math.cos(angle) * speed;
-    burstVelocities[i3 + 1] = Math.sin(angle) * speed;
-    burstVelocities[i3 + 2] = (Math.random() - 0.3) * 2;
+    burstVelocities[i3 + 1] = Math.sin(angle) * speed + (intensity > 1 ? 1.4 : 0);
+    burstVelocities[i3 + 2] = (Math.random() - 0.3) * 2.4;
   }
 
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   const material = new THREE.PointsMaterial({
-    color: new THREE.Color('#D4AF6E'),
+    color: new THREE.Color('#E3C388'),
     map: createBokehTexture(),
-    size: 0.34,
+    size: intensity > 1 ? 0.42 : 0.36,
     transparent: true,
-    opacity: 0.95,
+    opacity: 0.98,
     blending: THREE.NormalBlending,
     depthWrite: false,
     sizeAttenuation: true,
   });
 
   burstPoints = new THREE.Points(geometry, material);
-  burstLife = 1.0;
+  burstLife = 1.15;
   threeScene.add(burstPoints);
 }
 
@@ -1413,9 +1488,48 @@ function pauseMusic() {
    6. INTERACTIONS
    ============================================================ */
 
+function initVelvetCurtain() {
+  const curtain = document.getElementById('velvet-curtain');
+  const sealBtn = document.getElementById('btn-curtain-open');
+  if (!curtain) {
+    initScrollReveal();
+    return;
+  }
+
+  lockScroll();
+
+  let opened = false;
+  const openCurtain = () => {
+    if (opened) return;
+    opened = true;
+
+    // Bật nhạc ngay trong user gesture mở dấu sáp
+    if (!userMuted && !isMusicPlaying) {
+      detachAutoUnlock();
+      playMusic(false);
+    }
+
+    curtain.classList.add('is-opening');
+    triggerOpenBurst(1.35);
+
+    const delay = prefersReducedMotion() ? 60 : 950;
+    setTimeout(() => {
+      curtain.classList.add('is-done');
+      unlockScroll();
+      initScrollReveal();
+    }, delay);
+
+    setTimeout(() => {
+      if (curtain.parentNode) curtain.remove();
+    }, delay + 500);
+  };
+
+  sealBtn?.addEventListener('click', openCurtain);
+}
+
 function initOpenButton() {
   document.getElementById('btn-open-invitation')?.addEventListener('click', () => {
-    triggerOpenBurst();
+    triggerOpenBurst(1);
     if (!isMusicPlaying && !userMuted) {
       detachAutoUnlock();
       playMusic(false);
@@ -1516,6 +1630,14 @@ function initImageFallbacks() {
       div.style.background = img.dataset.fallbackGrad || 'linear-gradient(135deg, #efe0d1, #c9a26d)';
       div.textContent = img.alt || 'Khoảnh khắc cưới';
       img.replaceWith(div);
+    });
+  });
+
+  // Fallback tự động nếu mạng yếu không tải được ảnh VietQR trực tuyến
+  document.querySelectorAll('img[data-fallback-qr]').forEach((img) => {
+    img.addEventListener('error', () => {
+      const fb = img.dataset.fallbackQr;
+      if (fb && img.src !== fb) img.src = fb;
     });
   });
 }
@@ -1665,17 +1787,42 @@ function updateLightboxImage() {
   if (counter) counter.textContent = `${lightboxIndex + 1} / ${WEDDING_CONFIG.gallery.length}`;
 }
 
-/* --- RSVP & SỔ LƯU BÚT --- */
+/* --- RSVP & SỔ LƯU BÚT (HỖ TRỢ ĐỒNG BỘ 2 CHIỀU GOOGLE SHEETS) --- */
 const WISHES_STORAGE_KEY = 'wedding_guestbook_wishes_v1';
 let isSubmittingRSVP = false;
+let remoteWishesCache = [];
 
 function loadWishes() {
   const defaults = Array.isArray(WEDDING_CONFIG.initialWishes) ? WEDDING_CONFIG.initialWishes : [];
+  let localSaved = [];
   try {
     const saved = JSON.parse(localStorage.getItem(WISHES_STORAGE_KEY) || '[]');
-    if (Array.isArray(saved) && saved.length) return [...saved, ...defaults];
+    if (Array.isArray(saved)) localSaved = saved;
   } catch (err) { /* ignore */ }
-  return defaults;
+
+  // Gộp lời chúc cục bộ + lời chúc đồng bộ từ Google Sheets + lời chúc mẫu (chống trùng)
+  const merged = [...localSaved, ...remoteWishesCache, ...defaults];
+  const seen = new Set();
+  return merged.filter((item) => {
+    if (!item || !item.wishes || !item.wishes.trim()) return false;
+    const key = `${(item.name || '').trim().toLowerCase()}|${item.wishes.trim().toLowerCase()}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function fetchRemoteWishes() {
+  if (!WEDDING_CONFIG.rsvp) return;
+  fetch(WEDDING_CONFIG.rsvp, { method: 'GET' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data && Array.isArray(data.wishes)) {
+        remoteWishesCache = data.wishes;
+        renderWishesWall(false);
+      }
+    })
+    .catch(() => { /* giữ lời chúc cục bộ nếu offline */ });
 }
 
 function saveNewWish(entry) {
@@ -1688,20 +1835,20 @@ function saveNewWish(entry) {
   } catch (err) { /* ignore */ }
 }
 
-function renderWishesWall() {
+function renderWishesWall(highlightFirst = false) {
   const listEl = document.getElementById('wishes-list');
   const wallEl = document.getElementById('wishes-wall');
   if (!listEl || !wallEl) return;
 
-  const wishes = loadWishes().filter((w) => w.wishes && w.wishes.trim());
+  const wishes = loadWishes();
   if (!wishes.length) {
     wallEl.style.display = 'none';
     return;
   }
 
   wallEl.style.display = '';
-  listEl.innerHTML = wishes.map((item) => `
-    <article class="wish-card">
+  listEl.innerHTML = wishes.map((item, idx) => `
+    <article class="wish-card${highlightFirst && idx === 0 ? ' wish-card--new' : ''}">
       <div class="wish-card__head">
         <span class="wish-card__author">${escapeHtml(item.name)}</span>
         <span class="wish-card__badge">${item.status === 'declined' ? 'Gửi lời chúc từ xa' : 'Sẽ tham dự'}</span>
@@ -1709,6 +1856,10 @@ function renderWishesWall() {
       <p class="wish-card__text">${escapeHtml(item.wishes)}</p>
     </article>
   `).join('');
+
+  if (highlightFirst) {
+    listEl.scrollTop = 0;
+  }
 }
 
 function initRSVP() {
@@ -1729,7 +1880,8 @@ function initRSVP() {
   form.querySelectorAll('input[name="rsvp-status"]').forEach((r) => r.addEventListener('change', syncVisibility));
   syncVisibility();
   form.addEventListener('submit', handleRSVPSubmit);
-  renderWishesWall();
+  renderWishesWall(false);
+  fetchRemoteWishes();
 }
 
 function setRSVPSubmitting(submitting) {
@@ -1777,6 +1929,7 @@ function handleRSVPSubmit(e) {
     guests: status === 'attending' ? guestsNum : 0,
     status,
     wishes: wishesInput ? wishesInput.value.trim() : '',
+    side: activeEventSide,
     timestamp: new Date().toISOString(),
   };
 
@@ -1787,9 +1940,12 @@ function handleRSVPSubmit(e) {
   const finalize = () => {
     setRSVPSubmitting(false);
     saveNewWish(payload);
-    renderWishesWall();
+    renderWishesWall(Boolean(payload.wishes));
+    triggerOpenBurst(1.6);
     showToast(successMsg, 'success');
     form.reset();
+    const guestParam = getInvitedGuestName();
+    if (guestParam && nameInput) nameInput.value = guestParam;
     fgGuests?.classList.remove('form-group--hidden');
     if (guestsInput) guestsInput.disabled = false;
   };
@@ -1867,7 +2023,10 @@ function initGiftSection() {
       const info = WEDDING_CONFIG.bank[side];
       if (!info || !modal) return;
       const img = document.getElementById('gift-modal-img');
-      if (img) img.src = info.qrImage;
+      if (img) {
+        img.src = getBankQrUrl(info);
+        img.onerror = () => { img.src = info.qrImage; };
+      }
       document.getElementById('gift-modal-bank').textContent = info.bankName;
       document.getElementById('gift-modal-acc').textContent = info.accountNumber;
       document.getElementById('gift-modal-holder').textContent = info.accountHolder;
@@ -2036,15 +2195,18 @@ function applyThemeColors(theme) {
 }
 
 function init() {
-  document.title = `Thiệp Mời Cưới — ${WEDDING_CONFIG.couple.groom.shortName} & ${WEDDING_CONFIG.couple.bride.shortName} | ${WEDDING_CONFIG.event.dateDisplay}`;
+  const guestName = getInvitedGuestName();
+  document.title = guestName
+    ? `Kính mời ${guestName} — Thiệp Cưới ${WEDDING_CONFIG.couple.groom.shortName} & ${WEDDING_CONFIG.couple.bride.shortName}`
+    : `Thiệp Mời Cưới — ${WEDDING_CONFIG.couple.groom.shortName} & ${WEDDING_CONFIG.couple.bride.shortName} | ${WEDDING_CONFIG.event.dateDisplay}`;
 
   applyThemeColors(WEDDING_CONFIG.theme);
   renderAllSections(WEDDING_CONFIG);
 
   initThreeJS();
   initMusic();
+  initVelvetCurtain();
   initOpenButton();
-  initScrollReveal();
 
   document.getElementById('btn-add-calendar')?.addEventListener('click', generateICSFile);
 
