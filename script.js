@@ -197,8 +197,8 @@ const WEDDING_CONFIG = {
     },
   ],
 
-  // Phong cách mặc định: 'songhy' (Hoàng Gia Đỏ Nhung Poster) hoặc 'minimal' (Minimalism Lụa Kem)
-  // Có thể đổi tức thì bằng nút trên thiệp hoặc qua URL ?theme=songhy / ?theme=minimal
+  // Phong cách mặc định: 'songhy' (Đỏ Truyền Thống Hoàng Gia) hoặc 'modern' (Bản Giới Trẻ Hiện Đại)
+  // Có thể đổi tức thì bằng nút trên thiệp hoặc qua URL ?theme=songhy / ?theme=modern
   defaultStyle: 'songhy',
 
   theme: {
@@ -428,8 +428,8 @@ function renderVelvetCurtain(config, guestName) {
 function renderThemeSwitcher() {
   return `
     <div class="theme-switcher" id="theme-switcher" role="group" aria-label="Chọn phong cách thiệp cưới">
-      <button type="button" class="theme-switcher__btn active" data-style-mode="songhy">Hoàng Gia</button>
-      <button type="button" class="theme-switcher__btn" data-style-mode="minimal">Minimal</button>
+      <button type="button" class="theme-switcher__btn active" data-style-mode="songhy">Truyền Thống</button>
+      <button type="button" class="theme-switcher__btn" data-style-mode="modern">Hiện Đại</button>
     </div>
   `;
 }
@@ -464,12 +464,12 @@ function renderMusicToggle(config) {
  * Hero Banner Lụa Kem + Hoa Hồng Nhung + Phong Bì Dấu Sáp + Tên + 4 Ô Đếm Ngược
  */
 function renderHeroSection(config) {
-  const { groom, bride, heroBanner, heroPhoto, heroPhotoAlt, heroQuote } = config.couple;
+  const { groom, bride, heroPhoto, heroPhotoAlt } = config.couple;
   const coupleNames = `${escapeHtml(groom.shortName)} &amp; ${escapeHtml(bride.shortName)}`;
+  const monogramCompact = `${escapeHtml(groom.initial)}${escapeHtml(bride.initial)}`;
 
   return `
     <section class="hero" id="hero">
-      <!-- Hero Poster Hoàng Gia Đỏ Nhung (chế độ Hoàng Gia / Song Hỷ) -->
       <div class="hero__gala">
         <img
           class="hero__gala-photo"
@@ -479,62 +479,39 @@ function renderHeroSection(config) {
         >
         <div class="hero__gala-content">
           <div class="hero__gala-songhy" aria-hidden="true">${ICONS.songHy}</div>
-          <p class="hero__gala-eyebrow">Thiệp Mời Cưới</p>
-          <p class="hero__gala-names">${coupleNames}</p>
+          <div class="hero__modern-badge" aria-hidden="true">
+            <span class="hero__modern-monogram">${monogramCompact}</span>
+            <span>${escapeHtml(groom.shortName.toUpperCase())} &amp; ${escapeHtml(bride.shortName.toUpperCase())}</span>
+          </div>
+
+          <p class="hero__gala-eyebrow" id="hero-eyebrow">Thiệp Mời Cưới</p>
+          <h1 class="hero__gala-names">${coupleNames}<span class="hero__modern-heart" aria-hidden="true">♡</span></h1>
           <p class="hero__gala-date">${ICONS.calendar}<span>${escapeHtml(config.event.dateDisplay)}</span></p>
-          <p class="hero__gala-lead">Trân trọng kính mời Quý khách tham dự lễ thành hôn của chúng tôi!</p>
-          <a href="#rsvp" class="hero__gala-cta">
+          <p class="hero__gala-lead" id="hero-lead">Trân trọng kính mời Quý khách tham dự lễ thành hôn của chúng tôi!</p>
+
+          <div class="countdown" id="countdown" aria-label="Đếm ngược tới ngày cưới">
+            <div class="countdown__item">
+              <span class="countdown__number" id="cd-days">--</span>
+              <span class="countdown__label">Ngày</span>
+            </div>
+            <div class="countdown__item">
+              <span class="countdown__number" id="cd-hours">--</span>
+              <span class="countdown__label">Giờ</span>
+            </div>
+            <div class="countdown__item">
+              <span class="countdown__number" id="cd-minutes">--</span>
+              <span class="countdown__label">Phút</span>
+            </div>
+            <div class="countdown__item">
+              <span class="countdown__number" id="cd-seconds">--</span>
+              <span class="countdown__label">Giây</span>
+            </div>
+          </div>
+
+          <a href="#rsvp" class="hero__gala-cta" id="btn-hero-rsvp">
             ${ICONS.message}
             <span>Xác nhận tham dự →</span>
           </a>
-        </div>
-      </div>
-
-      <!-- Hero Phong Bì Lụa Kem (chế độ Minimalism) -->
-      <div class="hero__banner">
-        <img
-          class="hero__banner-img"
-          src="${sanitizeUrl(heroBanner)}"
-          alt="Phong bì thiệp cưới dấu sáp đỏ và hoa hồng nhung ${coupleNames}"
-          fetchpriority="high"
-        >
-      </div>
-
-      <div class="hero__cta-wrap">
-        <button type="button" class="hero__open-btn" id="btn-open-invitation">
-          <span>Mở Thiệp</span>
-          ${ICONS.chevronDown}
-        </button>
-      </div>
-
-      <div class="hero__body">
-        <h1 class="hero__names reveal">${coupleNames}</h1>
-
-        <div class="hero__date-line reveal">
-          <p class="hero__date">${escapeHtml(config.event.dateDisplay)}</p>
-        </div>
-
-        <div class="hero__sub-heart reveal" aria-hidden="true">${ICONS.heart}</div>
-
-        ${heroQuote ? `<p class="hero__quote reveal">“${escapeHtml(heroQuote)}”</p>` : ''}
-
-        <div class="countdown reveal" id="countdown" aria-label="Đếm ngược tới ngày cưới">
-          <div class="countdown__item">
-            <span class="countdown__number" id="cd-days">--</span>
-            <span class="countdown__label">Ngày</span>
-          </div>
-          <div class="countdown__item">
-            <span class="countdown__number" id="cd-hours">--</span>
-            <span class="countdown__label">Giờ</span>
-          </div>
-          <div class="countdown__item">
-            <span class="countdown__number" id="cd-minutes">--</span>
-            <span class="countdown__label">Phút</span>
-          </div>
-          <div class="countdown__item">
-            <span class="countdown__number" id="cd-seconds">--</span>
-            <span class="countdown__label">Giây</span>
-          </div>
         </div>
       </div>
     </section>
@@ -574,7 +551,7 @@ function renderFamilySection(config, guestName) {
           </button>
         </article>
 
-        <div class="family__emblem" aria-label="Song Hỷ">${ICONS.songHy}</div>
+        <div class="family__emblem" id="family-emblem" aria-label="Biểu tượng hôn lễ">${ICONS.songHy}</div>
 
         <article class="family__side tilt-card">
           <p class="family__side-title">Nhà Gái</p>
@@ -753,6 +730,8 @@ function renderEventSection(config) {
           </div>
         </div>
       </div>
+
+      <p class="modern-script-note" aria-hidden="true">Love forever ♡</p>
     </section>
   `;
 }
@@ -1002,6 +981,7 @@ function renderRSVPAndGiftSection(config, guestName) {
       </div>
 
       <!-- Dải Sổ Lưu Bút tách riêng ngay dưới để 2 thẻ RSVP & Hộp Mừng Cưới cao bằng nhau -->
+      <p class="modern-script-note" aria-hidden="true">See you at our wedding ♡</p>
       <div class="wishes-panel" id="wishes-wall">
         <div class="wishes-wall__head">
           <p class="wishes-wall__title">Sổ Lưu Bút &amp; Chữ Ký Khách Mời</p>
@@ -3095,11 +3075,11 @@ function showToast(message, type) {
   setTimeout(() => { if (toast.parentNode) toast.remove(); }, 3200);
 }
 
-/* --- CHUYỂN ĐỔI 2 PHONG CÁCH: MINIMALISM V3 ĐỎ ĐẬM <-> SONG HỶ V2 ĐỎ SON --- */
-let activeStyleMode = 'minimal';
+/* --- CHUYỂN ĐỔI 2 PHONG CÁCH: ĐỎ TRUYỀN THỐNG (songhy) <-> BẢN GIỚI TRẺ HIỆN ĐẠI (modern) --- */
+let activeStyleMode = 'songhy';
 
 function applyVisualStyle(mode, announce = false) {
-  const safeMode = mode === 'songhy' ? 'songhy' : 'minimal';
+  const safeMode = (mode === 'modern' || mode === 'minimal') ? 'modern' : 'songhy';
   activeStyleMode = safeMode;
   document.body.dataset.theme = safeMode;
 
@@ -3109,16 +3089,30 @@ function applyVisualStyle(mode, announce = false) {
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
 
-  // Cập nhật màu thanh địa chỉ trình duyệt mobile
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) {
-    metaTheme.setAttribute('content', safeMode === 'songhy' ? '#82121A' : '#7A1822');
+  // Cập nhật câu chữ & biểu tượng đúng tinh thần Truyền Thống vs Giới Trẻ
+  const eyebrow = document.getElementById('hero-eyebrow');
+  if (eyebrow) eyebrow.textContent = safeMode === 'modern' ? 'THE WEDDING OF' : 'Thiệp Mời Cưới';
+
+  const lead = document.getElementById('hero-lead');
+  if (lead) {
+    lead.textContent = safeMode === 'modern'
+      ? '“Cùng nhau, đi hết quãng đường còn lại...”'
+      : 'Trân trọng kính mời Quý khách tham dự lễ thành hôn của chúng tôi!';
   }
 
-  // Điều chỉnh độ sáng hạt bụi vàng 3D phù hợp nền kem (minimal) vs nền đỏ son (songhy)
+  const emblem = document.getElementById('family-emblem');
+  if (emblem) {
+    emblem.innerHTML = safeMode === 'modern' ? ICONS.ring : ICONS.songHy;
+  }
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', safeMode === 'songhy' ? '#760F17' : '#241515');
+  }
+
   if (shimmerPoints && shimmerPoints.material) {
-    shimmerPoints.material.color.set(safeMode === 'songhy' ? '#F6DFA4' : '#C59B56');
-    shimmerPoints.material.opacity = safeMode === 'songhy' ? 0.62 : 0.42;
+    shimmerPoints.material.color.set(safeMode === 'songhy' ? '#F6DFA4' : '#C89E63');
+    shimmerPoints.material.opacity = safeMode === 'songhy' ? 0.62 : 0.45;
     shimmerPoints.material.needsUpdate = true;
   }
 
@@ -3126,8 +3120,8 @@ function applyVisualStyle(mode, announce = false) {
     triggerOpenBurst(0.85);
     showToast(
       safeMode === 'songhy'
-        ? 'Phong cách Hoàng Gia Đỏ Nhung (Poster điện ảnh)'
-        : 'Phong cách Minimalism Lụa Kem hiện đại',
+        ? 'Phong cách Đỏ Truyền Thống Hoàng Gia'
+        : 'Phong cách Hiện Đại — Bản Giới Trẻ',
       'info'
     );
   }
@@ -3136,9 +3130,9 @@ function applyVisualStyle(mode, announce = false) {
 function initThemeSwitcher() {
   const params = new URLSearchParams(window.location.search);
   const urlTheme = params.get('theme');
-  const initialMode = (urlTheme === 'songhy' || urlTheme === 'minimal')
+  const initialMode = (urlTheme === 'songhy' || urlTheme === 'modern' || urlTheme === 'minimal')
     ? urlTheme
-    : (WEDDING_CONFIG.defaultStyle || 'minimal');
+    : (WEDDING_CONFIG.defaultStyle || 'songhy');
 
   applyVisualStyle(initialMode, false);
 
