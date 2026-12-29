@@ -1156,7 +1156,86 @@ input, textarea, select {
   cursor: not-allowed;
 }
 
-/* === 11. CHUYỆN TÌNH YÊU (4 MỐC) === */
+/* === 11. CHUYỆN TÌNH YÊU & SÂN KHẤU 3D ĐÔI NHẪN CƯỚI === */
+.rings-stage {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto 24px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 252, 245, 0.96) 0%, rgba(246, 234, 220, 0.85) 58%, rgba(234, 214, 194, 0.72) 100%);
+  border: 1px solid var(--border-gold-strong);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 40px rgba(179, 139, 77, 0.12);
+}
+
+.rings-stage::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 16px;
+  border: 1px solid rgba(var(--gold-rgb), 0.22);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rings-stage__canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rings-stage__canvas-wrap:active {
+  cursor: grabbing;
+}
+
+.rings-stage__canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.rings-stage__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px 12px;
+  border-top: 1px solid rgba(var(--gold-rgb), 0.18);
+  background: rgba(255, 252, 248, 0.72);
+  position: relative;
+  z-index: 3;
+}
+
+.rings-stage__label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--burgundy);
+}
+
+.rings-stage__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  background: rgba(var(--gold-rgb), 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
 .timeline {
   position: relative;
   max-width: 620px;
@@ -2016,6 +2095,16 @@ input, textarea, select {
 
   .event__map-frame {
     min-height: 248px;
+  }
+
+  /* Sân khấu 3D đôi nhẫn cưới rộng rãi hơn trên máy tính */
+  .rings-stage {
+    max-width: 760px;
+    margin-bottom: 30px;
+  }
+
+  .rings-stage__canvas-wrap {
+    height: 265px;
   }
 
   /* Timeline so le 2 bên sang trọng trên máy tính */
