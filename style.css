@@ -3093,7 +3093,7 @@ input, textarea, select {
   }
 }
 
-/* === 20. THEME 1 — HIỆN ĐẠI / BẢN GIỚI TRẺ (MOODY ESPRESSO CINEMA + BLUSH SILK GLASS) === */
+/* === 20. THEME 1 — HIỆN ĐẠI / BẢN GIỚI TRẺ (BRIGHT SUNLIT IVORY • BLUSH SILK • CRIMSON ACCENT) === */
 .hero__modern-badge,
 .hero__modern-heart,
 .modern-script-note {
@@ -3101,54 +3101,115 @@ input, textarea, select {
 }
 
 body[data-theme="modern"] {
-  --silk: #F2E4DC;
-  --silk-light: #FDF9F6;
-  --silk-deep: #E6D1C6;
-  --burgundy: #7E1B24;
-  --burgundy-rgb: 126, 27, 36;
-  --burgundy-dark: #541017;
-  --burgundy-soft: #9E2B36;
-  --gold: #BC965D;
-  --gold-rgb: 188, 150, 93;
-  --gold-light: #E2C696;
-  --gold-dark: #8C6937;
-  --ink: #341F21;
+  --silk: #FAF0E8;
+  --silk-light: #FFFDFB;
+  --silk-deep: #F3E2D8;
+  --burgundy: #8A1623;
+  --burgundy-rgb: 138, 22, 35;
+  --burgundy-dark: #630E18;
+  --burgundy-soft: #A82534;
+  --gold: #C29A5B;
+  --gold-rgb: 194, 154, 91;
+  --gold-light: #E6CB9A;
+  --gold-dark: #94703A;
+  --ink: #3D2325;
 
   background:
-    radial-gradient(ellipse at 12% 18%, rgba(142, 24, 34, 0.14) 0%, transparent 45%),
-    radial-gradient(ellipse at 88% 48%, rgba(142, 24, 34, 0.12) 0%, transparent 48%),
-    linear-gradient(180deg, #EDE0D8 0%, #F4E8E1 50%, #E7D4C9 100%);
+    radial-gradient(ellipse at 14% 12%, rgba(255, 255, 255, 0.9) 0%, transparent 45%),
+    radial-gradient(ellipse at 86% 24%, rgba(246, 214, 210, 0.45) 0%, transparent 48%),
+    linear-gradient(180deg, #FFFBF7 0%, #F9EFE8 48%, #F5E6DE 100%);
 }
 
 body[data-theme="modern"] .main-content {
   background:
-    radial-gradient(ellipse at 0% 34%, rgba(126, 27, 36, 0.16) 0%, transparent 38%),
-    radial-gradient(ellipse at 100% 68%, rgba(126, 27, 36, 0.15) 0%, transparent 38%),
-    linear-gradient(180deg, #F6ECE6 0%, #EFE0D7 48%, #F5EAE3 82%, #EBD7CC 100%);
+    radial-gradient(ellipse at 10% 24%, rgba(248, 220, 215, 0.45) 0%, transparent 42%),
+    radial-gradient(ellipse at 92% 62%, rgba(244, 212, 206, 0.42) 0%, transparent 42%),
+    linear-gradient(180deg, #FFFDFB 0%, #FBF3EC 45%, #F9EDE6 80%, #F5E5DC 100%);
+  border-color: rgba(194, 154, 91, 0.28);
+  box-shadow: 0 24px 64px rgba(138, 22, 35, 0.08);
 }
 
-/* Rèm mở màn bản Giới Trẻ: Nâu trầm điện ảnh + chữ trắng champagne (ẩn Song Hỷ) */
+/* Nút chuyển chế độ & Nút nhạc chuyển sang kính trắng ngọc trai tinh khôi hợp nền sáng */
+body[data-theme="modern"] .theme-switcher,
+body[data-theme="modern"] .music-toggle {
+  background: rgba(255, 252, 249, 0.86);
+  color: var(--burgundy);
+  border: 1px solid rgba(194, 154, 91, 0.45);
+  box-shadow: 0 6px 20px rgba(138, 22, 35, 0.1);
+}
+
+body[data-theme="modern"] .theme-switcher__btn {
+  color: var(--ink-soft);
+}
+
+body[data-theme="modern"] .theme-switcher__btn.active {
+  background: linear-gradient(135deg, var(--burgundy-soft) 0%, var(--burgundy) 100%);
+  color: #FFF9F3;
+}
+
+body[data-theme="modern"] .music-toggle .bar {
+  background: var(--burgundy);
+}
+
+/* Rèm mở màn bản Giới Trẻ: Lụa kem ngọc trai sáng bừng + dấu sáp đỏ nhung (khác hẳn Rèm Đỏ Truyền Thống) */
 body[data-theme="modern"] .velvet-curtain__door {
   background:
-    radial-gradient(ellipse at 50% 35%, #3B2322 0%, #241515 58%, #150C0C 100%);
+    repeating-linear-gradient(
+      90deg,
+      rgba(194, 154, 91, 0.04) 0px,
+      rgba(255, 255, 255, 0.35) 28px,
+      rgba(244, 214, 206, 0.14) 56px
+    ),
+    linear-gradient(160deg, #FFFBF7 0%, #F7EAE1 55%, #EFE0D5 100%);
+  box-shadow: inset 0 0 36px rgba(164, 118, 92, 0.14);
 }
 
 body[data-theme="modern"] .velvet-curtain__songhy {
   display: none;
 }
 
-body[data-theme="modern"] .curtain-seal {
-  background: radial-gradient(circle at 32% 28%, #9A2B36 0%, #6A1720 52%, #3D0C12 100%);
+body[data-theme="modern"] .velvet-curtain__eyebrow,
+body[data-theme="modern"] .velvet-curtain__hint,
+body[data-theme="modern"] .velvet-curtain__guest-label {
+  color: var(--gold-dark);
 }
 
-/* Hero điện ảnh bản Giới Trẻ (giống hệt mẫu ảnh: nền nâu trầm bên trái hòa vào cô dâu chú rể sáng rực) */
+body[data-theme="modern"] .velvet-curtain__names {
+  color: var(--burgundy);
+  text-shadow: 0 2px 14px rgba(138, 22, 35, 0.12);
+}
+
+body[data-theme="modern"] .velvet-curtain__date,
+body[data-theme="modern"] .velvet-curtain__guest-name {
+  color: var(--ink);
+}
+
+body[data-theme="modern"] .velvet-curtain__guest {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(194, 154, 91, 0.48);
+}
+
+body[data-theme="modern"] .calligraphy-text {
+  stroke: #8A1623;
+}
+
+body[data-theme="modern"] .velvet-curtain.is-writing .calligraphy-text {
+  animation: writeStroke 1.15s cubic-bezier(0.35, 0.05, 0.25, 1) forwards, fillCrimsonInk 0.45s ease 0.85s forwards;
+}
+
+@keyframes fillCrimsonInk {
+  to { fill: #8A1623; }
+}
+
+/* Hero Trắng Kem Ngập Nắng (giống hệt 2 mẫu ảnh sáng: chữ đỏ rượu trên nền kem nắng + ảnh cặp đôi sáng trong) */
 body[data-theme="modern"] .hero__gala {
   display: block;
   position: relative;
   overflow: hidden;
-  padding: calc(64px + var(--safe-top)) 18px 34px;
-  min-height: 445px;
-  background: linear-gradient(145deg, #1E1312 0%, #342120 48%, #261717 100%);
+  padding: calc(64px + var(--safe-top)) 18px 36px;
+  min-height: 455px;
+  background:
+    radial-gradient(circle at 24% 30%, #FFFFFF 0%, #FDF4EC 48%, #F6E5DC 100%);
   text-align: center;
 }
 
@@ -3160,34 +3221,36 @@ body[data-theme="modern"] .hero__modern-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.22em;
-  color: rgba(255, 245, 236, 0.86);
+  color: var(--ink-soft);
 }
 
 .hero__modern-monogram {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  border: 1px solid rgba(226, 198, 150, 0.72);
+  border: 1px solid rgba(194, 154, 91, 0.8);
+  background: rgba(255, 255, 255, 0.85);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.72rem;
+  font-weight: 600;
+  font-size: 0.74rem;
   letter-spacing: 0;
-  color: #F6DFB5;
+  color: var(--gold-dark);
 }
 
 body[data-theme="modern"] .hero__modern-heart {
   display: inline;
-  font-size: 0.72em;
-  color: #F0CFA0;
-  margin-left: 4px;
+  font-size: 0.66em;
+  color: var(--burgundy);
+  margin-left: 5px;
 }
 
 body[data-theme="modern"] .hero__gala-photo {
@@ -3197,9 +3260,9 @@ body[data-theme="modern"] .hero__gala-photo {
   height: 100%;
   object-fit: cover;
   object-position: center 16%;
-  opacity: 0.52;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.65) 68%, transparent 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.65) 68%, transparent 100%);
+  opacity: 0.34;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
 }
 
 body[data-theme="modern"] .hero__gala::after {
@@ -3207,54 +3270,72 @@ body[data-theme="modern"] .hero__gala::after {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 42%, rgba(30, 18, 17, 0.25) 0%, rgba(28, 16, 16, 0.78) 78%),
-    linear-gradient(180deg, rgba(24, 14, 14, 0.45) 0%, transparent 32%, rgba(246, 236, 230, 0.88) 93%, #F6ECE6 100%);
+    radial-gradient(circle at 50% 44%, rgba(255, 252, 248, 0.62) 0%, rgba(251, 242, 234, 0.88) 74%),
+    linear-gradient(180deg, rgba(255, 252, 249, 0.38) 0%, transparent 30%, rgba(255, 253, 251, 0.92) 92%, #FFFDFB 100%);
   pointer-events: none;
+}
+
+body[data-theme="modern"] .hero__gala-eyebrow {
+  letter-spacing: 0.34em;
+  color: var(--gold-dark);
+}
+
+body[data-theme="modern"] .hero__gala-eyebrow::before {
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+body[data-theme="modern"] .hero__gala-eyebrow::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
 }
 
 body[data-theme="modern"] .hero__gala-names {
   background: none;
   -webkit-background-clip: initial;
   background-clip: initial;
-  color: #FFF7EE;
-  filter: drop-shadow(0 3px 16px rgba(18, 8, 8, 0.65));
+  color: var(--burgundy);
+  filter: drop-shadow(0 2px 10px rgba(138, 22, 35, 0.08));
 }
 
-body[data-theme="modern"] .hero__gala-eyebrow {
-  letter-spacing: 0.34em;
-  color: rgba(242, 219, 184, 0.88);
+body[data-theme="modern"] .hero__gala-date {
+  color: var(--ink);
 }
 
-/* 4 Ô Countdown kính tối trong suốt nằm ngay trong Hero bản Giới Trẻ */
+body[data-theme="modern"] .hero__gala-date .icon-svg {
+  color: var(--burgundy);
+}
+
+body[data-theme="modern"] .hero__gala-lead {
+  color: var(--ink-soft);
+  text-shadow: none;
+}
+
+/* 4 Ô Countdown trắng ngọc trai ánh hồng chữ đỏ rượu vang giống hệt 2 ảnh mẫu */
 body[data-theme="modern"] .countdown {
-  margin: 12px 0 18px;
+  margin: 10px 0 18px;
 }
 
 body[data-theme="modern"] .countdown__item {
-  background: rgba(30, 18, 18, 0.46);
-  border: 1px solid rgba(255, 240, 224, 0.28);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(194, 154, 91, 0.32);
+  box-shadow: 0 8px 22px rgba(138, 22, 35, 0.07);
 }
 
 body[data-theme="modern"] .countdown__number {
-  color: #FFF8F0;
+  color: var(--burgundy);
 }
 
 body[data-theme="modern"] .countdown__label {
-  color: rgba(245, 226, 198, 0.8);
+  color: var(--ink-muted);
 }
 
 body[data-theme="modern"] .hero__gala-cta {
-  background: rgba(42, 24, 24, 0.56);
-  border: 1px solid rgba(240, 207, 160, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 8px 24px rgba(18, 8, 8, 0.35);
+  background: linear-gradient(180deg, var(--burgundy-soft) 0%, var(--burgundy) 52%, var(--burgundy-dark) 100%);
+  border: 1px solid rgba(230, 203, 154, 0.45);
+  color: #FFF9F3;
+  box-shadow: 0 10px 26px rgba(138, 22, 35, 0.28);
 }
 
-/* Thẻ Glassmorphism kem-hồng hiện đại (không viền kép truyền thống, không chữ Song Hỷ) */
+/* Thẻ trắng ngọc trai tinh khôi viền champagne mảnh (không viền kép truyền thống, không chữ Song Hỷ) */
 body[data-theme="modern"] .family__side,
 body[data-theme="modern"] .wedding-calendar,
 body[data-theme="modern"] .event__card,
@@ -3262,13 +3343,11 @@ body[data-theme="modern"] .rings-stage,
 body[data-theme="modern"] .timeline__item,
 body[data-theme="modern"] .panel-card,
 body[data-theme="modern"] .wishes-panel {
-  background: rgba(255, 251, 248, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(194, 154, 91, 0.3);
   box-shadow:
-    0 14px 36px rgba(92, 42, 42, 0.08),
-    0 0 0 1px rgba(188, 150, 93, 0.22);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+    0 12px 34px rgba(138, 22, 35, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
 }
 
 body[data-theme="modern"] .wedding-calendar::before,
@@ -3276,27 +3355,27 @@ body[data-theme="modern"] .event__card::before {
   display: none;
 }
 
-/* Ẩn chữ Song Hỷ ở bản Giới Trẻ, thay bằng biểu tượng nhẫn/tim vàng tinh tế */
 body[data-theme="modern"] .wedding-calendar__songhy {
   display: none;
 }
 
 body[data-theme="modern"] .family__emblem {
-  background: linear-gradient(145deg, #FFFDF9 0%, #F4E6D6 100%);
-  border: 1.5px solid #D5B076;
-  color: #9A723A;
-  box-shadow: 0 6px 18px rgba(126, 27, 36, 0.14);
+  background: linear-gradient(145deg, #FFFFFF 0%, #FAF0E6 100%);
+  border: 1.5px solid #D9B67C;
+  color: #9E7438;
+  box-shadow: 0 6px 18px rgba(138, 22, 35, 0.12);
 }
 
-/* Ô ngày cưới bản Giới Trẻ: nền kem sáng thanh thoát chữ đỏ vang giống mẫu ảnh */
+/* Ô ngày cưới trắng kem sáng số đỏ rượu vang */
 body[data-theme="modern"] .event__date-plaque {
-  background: linear-gradient(155deg, #FFFDFB 0%, #F6E8DE 100%);
-  border: 1px solid rgba(188, 150, 93, 0.42);
-  box-shadow: 0 8px 20px rgba(92, 42, 42, 0.08);
+  background: linear-gradient(155deg, #FFFFFF 0%, #FAF0E8 100%);
+  border: 1px solid rgba(194, 154, 91, 0.4);
+  box-shadow: 0 8px 20px rgba(138, 22, 35, 0.07);
   color: var(--burgundy);
 }
 
-body[data-theme="modern"] .event__plaque-day {
+body[data-theme="modern"] .event__plaque-day,
+body[data-theme="modern"] .event__plaque-year {
   color: var(--ink-soft);
 }
 
@@ -3304,55 +3383,58 @@ body[data-theme="modern"] .event__plaque-num {
   color: var(--burgundy);
 }
 
-body[data-theme="modern"] .event__plaque-year {
-  color: var(--ink-soft);
-}
-
-/* Chữ viết tay tiếng Anh trang trí nhẹ kiểu tạp chí giới trẻ ("Love forever ♡", "See you at our wedding ♡") */
 body[data-theme="modern"] .modern-script-note {
   display: block;
   font-family: var(--font-script);
-  font-size: 1.55rem;
+  font-size: 1.65rem;
   color: var(--burgundy);
-  opacity: 0.78;
+  opacity: 0.8;
   text-align: center;
   margin-top: 10px;
 }
 
 body[data-theme="modern"] .story-ribbon__dot {
-  background: #351E20;
-  color: #FFF4E4;
-  border-color: #FDF9F6;
-  box-shadow: 0 6px 14px rgba(53, 30, 32, 0.22);
+  background: linear-gradient(145deg, #FFFFFF 0%, #F9EAE2 100%);
+  color: var(--burgundy);
+  border: 1.5px solid rgba(138, 22, 35, 0.35);
+  box-shadow: 0 6px 14px rgba(138, 22, 35, 0.1);
 }
 
 body[data-theme="modern"] .story-ribbon__node.active .story-ribbon__dot {
   background: var(--burgundy);
-  color: #FFF7EB;
-  border-color: #E2C696;
+  color: #FFF9F3;
+  border-color: var(--gold-light);
+}
+
+/* Footer dải lụa đỏ nhung uốn lượn thanh mảnh kiểu ảnh 2 */
+body[data-theme="modern"] .footer {
+  background:
+    linear-gradient(180deg, rgba(126, 20, 32, 0.88) 0%, rgba(78, 10, 18, 0.94) 100%),
+    url('images/footer-velvet-banner.jpg') center / cover no-repeat;
+  border-top: 2px solid rgba(230, 203, 154, 0.55);
 }
 
 @media (min-width: 768px) {
   body[data-theme="modern"] .hero__gala {
-    min-height: 468px;
-    padding: 74px 44px 46px;
+    min-height: 472px;
+    padding: 74px 44px 48px;
     text-align: left;
   }
 
   body[data-theme="modern"] .hero__gala-photo {
-    width: 64%;
+    width: 60%;
     left: auto;
     right: 0;
-    opacity: 0.96;
+    opacity: 0.98;
     object-position: center 16%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.94) 32%, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.94) 32%, #000 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.92) 28%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.92) 28%, #000 100%);
   }
 
   body[data-theme="modern"] .hero__gala::after {
     background:
-      linear-gradient(90deg, rgba(30, 18, 17, 0.94) 0%, rgba(44, 26, 25, 0.74) 44%, transparent 72%),
-      linear-gradient(180deg, rgba(24, 14, 14, 0.3) 0%, transparent 25%, rgba(246, 236, 230, 0.9) 95%, #F6ECE6 100%);
+      linear-gradient(90deg, rgba(255, 251, 247, 0.98) 0%, rgba(253, 245, 238, 0.86) 40%, transparent 66%),
+      linear-gradient(180deg, rgba(255, 252, 249, 0.22) 0%, transparent 22%, rgba(255, 253, 251, 0.92) 94%, #FFFDFB 100%);
   }
 
   body[data-theme="modern"] .hero__gala-content {

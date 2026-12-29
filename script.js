@@ -3206,7 +3206,7 @@ function applyVisualStyle(mode, announce = false) {
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', safeMode === 'songhy' ? '#760F17' : '#241515');
+    metaTheme.setAttribute('content', safeMode === 'songhy' ? '#760F17' : '#FFFBF7');
   }
 
   if (shimmerPoints && shimmerPoints.material) {
