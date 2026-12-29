@@ -1745,6 +1745,139 @@ function createSparkleStarTexture() {
   return tex;
 }
 
+/**
+ * Tạo BumpMap & RoughnessMap vẽ đường viền hạt bi (milgrain) và rãnh phay dọc
+ * khớp chuẩn thiết kế cặp nhẫn cưới vàng thật của anh Hào & chị Tuyết
+ */
+function createMilgrainRingTextures() {
+  const w = 512;
+  const h = 128;
+
+  const bumpCanvas = document.createElement('canvas');
+  bumpCanvas.width = w;
+  bumpCanvas.height = h;
+  const bCtx = bumpCanvas.getContext('2d');
+
+  // Nền thân nhẫn hơi nổi giữa
+  bCtx.fillStyle = '#909090';
+  bCtx.fillRect(0, 0, w, h);
+
+  // Rãnh phay sọc dọc & hoa văn cắt kim cương dọc thân giữa
+  for (let x = 0; x < w; x += 16) {
+    bCtx.fillStyle = (x % 32 === 0) ? '#BDBDBD' : '#727272';
+    bCtx.fillRect(x, 26, 6, h - 52);
+    bCtx.fillStyle = '#D8D8D8';
+    bCtx.fillRect(x + 7, 32, 3, h - 64);
+  }
+
+  // Hai rãnh chìm mảnh phân tách viền bi trên/dưới
+  bCtx.fillStyle = '#404040';
+  bCtx.fillRect(0, 22, w, 4);
+  bCtx.fillRect(0, h - 26, w, 4);
+
+  // Hàng hạt bi milgrain tròn nổi sắc nét dọc mép trên & mép dưới
+  const beadSpacing = 10;
+  for (let x = beadSpacing / 2; x < w; x += beadSpacing) {
+    [13, h - 13].forEach((cy) => {
+      const grad = bCtx.createRadialGradient(x, cy, 0.5, x, cy, 5.2);
+      grad.addColorStop(0, '#FFFFFF');
+      grad.addColorStop(0.65, '#C8C8C8');
+      grad.addColorStop(1, '#585858');
+      bCtx.fillStyle = grad;
+      bCtx.beginPath();
+      bCtx.arc(x, cy, 5.2, 0, Math.PI * 2);
+      bCtx.fill();
+    });
+  }
+
+  const bumpTex = new THREE.CanvasTexture(bumpCanvas);
+  bumpTex.wrapS = THREE.RepeatWrapping;
+  bumpTex.wrapT = THREE.ClampToEdgeWrapping;
+  bumpTex.repeat.set(3, 1);
+  bumpTex.needsUpdate = true;
+
+  return bumpTex;
+}
+
+/**
+ * Dựng hình học 1 chiếc nhẫn bản dẹt vát mép (flat comfort-fit band) có đính kim cương chìm quanh thân
+ * giống hệt cặp nhẫn vàng thật của anh Hào & chị Tuyết
+ */
+function buildRealStyleWeddingRing(radius, bandWidth, bandThickness, goldMat, rimMat, diamondMat, diamondCount, addGlint) {
+  const group = new THREE.Group();
+
+  // Hình mặt cắt dẹt vát cạnh nhẹ (LatheGeometry quay tròn 360° cho profile chuẩn trang sức)
+  const hw = bandWidth / 2;
+  const rIn = radius - bandThickness / 2;
+  const rOut = radius + bandThickness / 2;
+  const bevel = Math.min(bandThickness * 0.28, 0.032);
+
+  const profile = [
+    new THREE.Vector2(rIn + bevel * 0.6, -hw),
+    new THREE.Vector2(rOut - bevel, -hw),
+    new THREE.Vector2(rOut, -hw + bevel),
+    new THREE.Vector2(rOut, hw - bevel),
+    new THREE.Vector2(rOut - bevel, hw),
+    new THREE.Vector2(rIn + bevel * 0.6, hw),
+    new THREE.Vector2(rIn, hw - bevel * 0.9),
+    new THREE.Vector2(rIn, -hw + bevel * 0.9),
+    new THREE.Vector2(rIn + bevel * 0.6, -hw),
+  ];
+
+  const bandGeo = new THREE.LatheGeometry(profile, 88);
+  const bandMesh = new THREE.Mesh(bandGeo, goldMat);
+  group.add(bandMesh);
+
+  // Hai vòng chỉ vàng sáng ôm 2 mép tạo ánh phản chiếu milgrain rõ nét
+  const edgeGeo = new THREE.TorusGeometry(rOut - bevel * 0.25, 0.015, 14, 72);
+  const topRim = new THREE.Mesh(edgeGeo, rimMat);
+  topRim.rotation.x = Math.PI / 2;
+  topRim.position.y = hw - bevel * 0.55;
+  const botRim = new THREE.Mesh(edgeGeo, rimMat);
+  botRim.rotation.x = Math.PI / 2;
+  botRim.position.y = -(hw - bevel * 0.55);
+  group.add(topRim, botRim);
+
+  // Đính các viên kim cương tròn chìm (flush-set) đều quanh thân nhẫn + ổ vuông mảnh
+  const stoneGeo = new THREE.OctahedronGeometry(bandWidth * 0.22, 1);
+  const bezelGeo = new THREE.TorusGeometry(bandWidth * 0.22, 0.012, 10, 20);
+  let mainGlint = null;
+
+  for (let i = 0; i < diamondCount; i++) {
+    const theta = (Math.PI * 2 * i) / diamondCount;
+    const x = Math.cos(theta) * (rOut + 0.008);
+    const z = Math.sin(theta) * (rOut + 0.008);
+
+    const stone = new THREE.Mesh(stoneGeo, diamondMat);
+    stone.position.set(x, 0, z);
+    stone.scale.set(1, 1, 0.55);
+    stone.lookAt(x * 2, 0, z * 2);
+    group.add(stone);
+
+    const bezel = new THREE.Mesh(bezelGeo, rimMat);
+    bezel.position.set(Math.cos(theta) * (rOut + 0.003), 0, Math.sin(theta) * (rOut + 0.003));
+    bezel.lookAt(x * 2, 0, z * 2);
+    group.add(bezel);
+
+    if (addGlint && i === 0) {
+      const glintMat = new THREE.SpriteMaterial({
+        map: createSparkleStarTexture(),
+        color: 0xfffdf2,
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      mainGlint = new THREE.Sprite(glintMat);
+      mainGlint.position.set(Math.cos(theta) * (rOut + 0.07), 0.02, Math.sin(theta) * (rOut + 0.07));
+      mainGlint.scale.set(0.36, 0.36, 1);
+      group.add(mainGlint);
+    }
+  }
+
+  return { group, glint: mainGlint };
+}
+
 function initWeddingRings3D() {
   const wrap = document.getElementById('rings-canvas-wrap');
   const stage = document.getElementById('rings-stage');
@@ -1765,7 +1898,7 @@ function initWeddingRings3D() {
   ringsScene.environment = envTex;
 
   ringsCamera = new THREE.PerspectiveCamera(36, width / height, 0.1, 40);
-  ringsCamera.position.set(0, 0.35, 5.1);
+  ringsCamera.position.set(0, 0.35, 5.05);
   ringsCamera.lookAt(0, 0, 0);
 
   ringsRenderer = new THREE.WebGLRenderer({
@@ -1777,102 +1910,68 @@ function initWeddingRings3D() {
   ringsRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   ringsRenderer.setClearColor(0x000000, 0);
   ringsRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-  ringsRenderer.toneMappingExposure = 1.18;
+  ringsRenderer.toneMappingExposure = 1.22;
   wrap.appendChild(ringsRenderer.domElement);
 
-  // Hệ đèn trang sức 3 điểm
-  const ambient = new THREE.AmbientLight(0xfff4e6, 0.7);
-  const keyLight = new THREE.DirectionalLight(0xfff3de, 1.55);
+  // Hệ đèn trang sức 3 điểm tôn sắc vàng 18k/10k ấm rực rỡ
+  const ambient = new THREE.AmbientLight(0xfff6e5, 0.78);
+  const keyLight = new THREE.DirectionalLight(0xfff5db, 1.65);
   keyLight.position.set(3.5, 5, 4.5);
-  const rimLight = new THREE.DirectionalLight(0xf6c992, 1.0);
-  rimLight.position.set(-4, 2, -3);
-  const warmBounce = new THREE.PointLight(0x9c2935, 0.55, 10);
+  const rimLight = new THREE.DirectionalLight(0xffd27a, 1.15);
+  rimLight.position.set(-4, 2.5, -3);
+  const warmBounce = new THREE.PointLight(0xb82430, 0.52, 10);
   warmBounce.position.set(0, -2.5, 2);
   ringsScene.add(ambient, keyLight, rimLight, warmBounce);
 
-  // Vật liệu vàng champagne 18k bóng gương
-  const goldMat = new THREE.MeshStandardMaterial({
-    color: 0xe6c27a,
+  const milgrainBump = createMilgrainRingTextures();
+
+  // Vật liệu vàng vàng rực rỡ (Yellow Gold) khớp đúng màu nhẫn thật của anh Hào & chị Tuyết
+  const goldBandMat = new THREE.MeshStandardMaterial({
+    color: 0xf4c84b,
     metalness: 0.94,
-    roughness: 0.14,
+    roughness: 0.18,
+    bumpMap: milgrainBump,
+    bumpScale: 0.022,
     envMap: envTex,
-    envMapIntensity: 1.45,
+    envMapIntensity: 1.55,
   });
 
-  const goldAccentMat = new THREE.MeshStandardMaterial({
-    color: 0xf1d59a,
+  const goldRimMat = new THREE.MeshStandardMaterial({
+    color: 0xffda6b,
     metalness: 0.96,
-    roughness: 0.1,
+    roughness: 0.12,
     envMap: envTex,
-    envMapIntensity: 1.6,
+    envMapIntensity: 1.7,
   });
 
-  // Vật liệu kim cương cắt giác phản quang
+  // Kim cương cắt giác đính chìm sáng rực
   const diamondMat = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
-    metalness: 0.12,
-    roughness: 0.03,
+    metalness: 0.15,
+    roughness: 0.02,
     clearcoat: 1.0,
     clearcoatRoughness: 0.02,
     reflectivity: 1.0,
     envMap: envTex,
-    envMapIntensity: 2.4,
+    envMapIntensity: 2.6,
     flatShading: true,
-    emissive: 0xfff5e4,
-    emissiveIntensity: 0.14,
+    emissive: 0xfff8eb,
+    emissiveIntensity: 0.24,
   });
 
   ringsGroup = new THREE.Group();
 
-  // 1. Nhẫn Nam (vàng champagne bản cổ điển)
-  const groomGeo = new THREE.TorusGeometry(0.88, 0.14, 32, 84);
-  groomRingMesh = new THREE.Mesh(groomGeo, goldMat);
-  groomRingMesh.rotation.set(0.32, 0.45, 0.18);
+  // 1. Nhẫn Nam (bản dẹt rộng 0.28, viền bi milgrain, 6 viên kim cương chìm quanh thân)
+  const groomBuilt = buildRealStyleWeddingRing(0.88, 0.28, 0.13, goldBandMat, goldRimMat, diamondMat, 6, false);
+  groomRingMesh = groomBuilt.group;
+  groomRingMesh.rotation.set(0.75, 0.35, 0.25);
   ringsGroup.add(groomRingMesh);
 
-  // 2. Nhẫn Nữ (mảnh thanh lịch + ổ chấu 4 càng + kim cương solitaire)
-  brideRingGroup = new THREE.Group();
-  const brideBand = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.095, 28, 84), goldAccentMat);
-  brideRingGroup.add(brideBand);
-
-  // Ổ chấu đỡ kim cương trên đỉnh nhẫn (y = 0.8)
-  const crownBase = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.08, 0.14, 8), goldAccentMat);
-  crownBase.position.set(0, 0.9, 0);
-  brideRingGroup.add(crownBase);
-
-  // 4 chấu ôm viên kim cương
-  for (let i = 0; i < 4; i++) {
-    const angle = (Math.PI / 2) * i + Math.PI / 4;
-    const prong = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.2, 8), goldAccentMat);
-    prong.position.set(Math.cos(angle) * 0.12, 0.99, Math.sin(angle) * 0.12);
-    prong.rotation.z = -Math.cos(angle) * 0.22;
-    prong.rotation.x = Math.sin(angle) * 0.22;
-    brideRingGroup.add(prong);
-  }
-
-  // Viên kim cương cắt giác (kết hợp phần đáy nón + đỉnh cắt giác)
-  const diamondTop = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.19, 0.08, 8), diamondMat);
-  diamondTop.position.set(0, 1.07, 0);
-  const diamondBottom = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.18, 8), diamondMat);
-  diamondBottom.rotation.x = Math.PI;
-  diamondBottom.position.set(0, 0.94, 0);
-  brideRingGroup.add(diamondTop, diamondBottom);
-
-  // Tia sáng lấp lánh trên cạnh kim cương
-  const glintMat = new THREE.SpriteMaterial({
-    map: createSparkleStarTexture(),
-    color: 0xfffaf0,
-    transparent: true,
-    opacity: 0.85,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-  diamondGlint = new THREE.Sprite(glintMat);
-  diamondGlint.position.set(0.07, 1.13, 0.11);
-  diamondGlint.scale.set(0.36, 0.36, 1);
-  brideRingGroup.add(diamondGlint);
-
-  brideRingGroup.rotation.set(0.95, -0.55, -0.35);
+  // 2. Nhẫn Nữ (đồng bộ cùng cặp, bản thanh mảnh hơn 0.23, viền bi milgrain, 8 viên kim cương chìm + tia sáng)
+  const brideBuilt = buildRealStyleWeddingRing(0.81, 0.23, 0.115, goldBandMat, goldRimMat, diamondMat, 8, true);
+  brideRingGroup = brideBuilt.group;
+  diamondGlint = brideBuilt.glint;
+  brideRingGroup.rotation.set(1.18, -0.45, -0.4);
   ringsGroup.add(brideRingGroup);
   ringsScene.add(ringsGroup);
 
@@ -1961,11 +2060,11 @@ function applyRingsTransform(progress, time) {
   groomRingMesh.position.set(-sepX, -sepY * 0.5, 0.04);
   brideRingGroup.position.set(sepX, sepY, -0.04);
 
-  // Góc nghiêng giúp 2 nhẫn đan chéo đẹp như ảnh chụp trang sức
-  groomRingMesh.rotation.x = lerp(0.12, 0.36, eased);
-  groomRingMesh.rotation.y = lerp(0.15, 0.52, eased);
-  brideRingGroup.rotation.x = lerp(0.45, 0.92, eased);
-  brideRingGroup.rotation.y = lerp(-0.2, -0.58, eased);
+  // Góc nghiêng đẹp cho 2 chiếc nhẫn bản dẹt đan chéo lồng vào nhau (LatheGeometry nằm ngang theo trục Y)
+  groomRingMesh.rotation.x = lerp(0.55, 0.92, eased);
+  groomRingMesh.rotation.z = lerp(0.15, 0.42, eased);
+  brideRingGroup.rotation.x = lerp(1.05, 1.38, eased);
+  brideRingGroup.rotation.z = lerp(-0.22, -0.54, eased);
 
   // Toàn bộ cụm nhẫn xoay mượt theo cuộn trang + tự xoay rất chậm + góc vuốt tay 360°
   ringsGroup.rotation.y = (progress * Math.PI * 1.45) + ringsAutoAngle + ringsDragRotY;
