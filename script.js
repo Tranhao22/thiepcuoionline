@@ -213,6 +213,8 @@ const WEDDING_CONFIG = {
 
 const ICONS = {
   heart: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 20.4s-7.5-4.9-9.4-9.2C1.2 8 3.2 4.5 6.8 4.5c2.1 0 3.7 1.1 5.2 2.8 1.5-1.7 3.1-2.8 5.2-2.8 3.6 0 5.6 3.5 4.2 6.7-1.9 4.3-9.4 9.2-9.4 9.2z"/></svg>`,
+  heartFill: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+  songHy: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke-width="1.4" opacity="0.85"/><circle cx="32" cy="32" r="25.5" stroke-width="0.9" opacity="0.5"/><path d="M15 20h14M22 15v10M17 25h10M17 29h10v6H17zM14 39h16M19 35v4M25 35v4M17 43h10v6H17z"/><path d="M35 20h14M42 15v10M37 25h10M37 29h10v6H37zM34 39h16M39 35v4M45 35v4M37 43h10v6H37z"/><path d="M29 25h6M27 39h10" stroke-width="2"/></svg>`,
   doubleHeart: `<svg viewBox="0 0 42 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M16 25s-8-5.2-9.5-9.5C5.2 12 7.4 9 10.6 9c2.1 0 3.7 1.1 4.9 2.7 1.2-1.6 2.8-2.7 4.9-2.7 3.2 0 5.4 3 4.1 6.5C23 19.8 16 25 16 25z"/><path d="M26 28s-8-5.2-9.5-9.5c-1.3-3.5.9-6.5 4.1-6.5 2.1 0 3.7 1.1 4.9 2.7 1.2-1.6 2.8-2.7 4.9-2.7 3.2 0 5.4 3 4.1 6.5C33 22.8 26 28 26 28z"/><path d="M21 31v18"/></svg>`,
   botanical: `<svg viewBox="0 0 110 90" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"><path d="M8 74C28 54 54 34 94 18"/><path d="M24 60c-3-10 2-19 10-22-1 10-4 17-10 22z"/><path d="M40 48c9 3 18 1 23-6-9-2-17 0-23 6z"/><path d="M52 38c-2-10 3-18 11-21-1 9-4 16-11 21z"/><path d="M68 29c8 4 17 2 22-4-8-2-16-1-22 4z"/><path d="M78 23c0-8 5-14 12-16-2 7-5 12-12 16z"/></svg>`,
   mapPin: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 1 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></svg>`,
@@ -377,6 +379,7 @@ function renderVelvetCurtain(config, guestName) {
       <div class="velvet-curtain__door velvet-curtain__door--right" aria-hidden="true"></div>
 
       <div class="velvet-curtain__center">
+        <div class="velvet-curtain__songhy" aria-hidden="true">${ICONS.songHy}</div>
         <p class="velvet-curtain__eyebrow">Thiệp Mời Cưới</p>
         <p class="velvet-curtain__names">${coupleNames}</p>
         <p class="velvet-curtain__date">${escapeHtml(config.event.dateDisplay)}</p>
@@ -514,7 +517,7 @@ function renderFamilySection(config, guestName) {
           </button>
         </article>
 
-        <div class="family__emblem" aria-hidden="true">${ICONS.doubleHeart}</div>
+        <div class="family__emblem" aria-label="Song Hỷ">${ICONS.songHy}</div>
 
         <article class="family__side tilt-card">
           <p class="family__side-title">Nhà Gái</p>
@@ -546,7 +549,68 @@ function renderFamilySection(config, guestName) {
 }
 
 /**
- * Thông Tin Tiệc Cưới — Tư Gia 2 Nhà (chuyển tab) + Bản đồ ghim riêng song song trên Desktop
+ * Tờ lịch tháng cưới mini khoanh trái tim ngày Tiệc mừng (20) & Lễ Thành Hôn (21)
+ */
+function renderWeddingCalendar(config) {
+  const { event } = config;
+  const parts = String(event.date || '2027-02-20').split('-').map(Number);
+  const year = parts[0] || 2027;
+  const month = parts[1] || 2;
+  const startDay = parts[2] || 20;
+
+  const endParts = String(event.endDate || event.date).split('-').map(Number);
+  const endDay = (endParts[0] === year && endParts[1] === month) ? endParts[2] : startDay;
+
+  const firstWeekday = new Date(year, month - 1, 1).getDay(); // 0 = CN, 1 = T2 ...
+  const offset = firstWeekday === 0 ? 6 : firstWeekday - 1;
+  const daysInMonth = new Date(year, month, 0).getDate();
+
+  const cells = [];
+  for (let i = 0; i < offset; i++) {
+    cells.push('<span class="wedding-calendar__day wedding-calendar__day--empty"></span>');
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const isParty = d === startDay && startDay !== endDay;
+    const isCeremony = d === endDay;
+    if (isParty || isCeremony) {
+      const mod = isParty ? ' wedding-calendar__day--party' : '';
+      const label = isParty ? `Ngày ${d} — Tiệc mừng` : `Ngày ${d} — Lễ Thành Hôn`;
+      cells.push(`
+        <span class="wedding-calendar__day wedding-calendar__day--heart${mod}" aria-label="${label}" title="${label}">
+          <span class="wedding-calendar__heart-bg">${ICONS.heartFill}</span>
+          ${d}
+        </span>
+      `);
+    } else {
+      cells.push(`<span class="wedding-calendar__day">${d}</span>`);
+    }
+  }
+
+  return `
+    <div class="wedding-calendar reveal" aria-label="Lịch Tháng ${month} năm ${year}">
+      <div class="wedding-calendar__head">
+        <span class="wedding-calendar__songhy">${ICONS.songHy}</span>
+        <p class="wedding-calendar__month">Tháng ${String(month).padStart(2, '0')} • ${year}</p>
+      </div>
+      <p class="wedding-calendar__lunar">Tức ${escapeHtml(event.dateLunar)}</p>
+
+      <div class="wedding-calendar__weekdays" aria-hidden="true">
+        <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+      </div>
+      <div class="wedding-calendar__days">
+        ${cells.join('')}
+      </div>
+
+      <div class="wedding-calendar__legend">
+        <span class="wedding-calendar__legend-dot"><i>♥</i> ${String(startDay).padStart(2, '0')}/${String(month).padStart(2, '0')} Tiệc mừng</span>
+        ${endDay !== startDay ? `<span class="wedding-calendar__legend-dot"><i>♥</i> ${String(endDay).padStart(2, '0')}/${String(month).padStart(2, '0')} Lễ Thành Hôn</span>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * Thông Tin Tiệc Cưới — Lịch Tháng khoanh tim + Tư Gia 2 Nhà (chuyển tab) + Bản đồ ghim riêng
  */
 function renderEventSection(config) {
   const { event } = config;
@@ -555,6 +619,7 @@ function renderEventSection(config) {
   return `
     <section class="event section reveal" id="event">
       ${renderSectionHeading('Thông Tin Tiệc Cưới')}
+      ${renderWeddingCalendar(config)}
 
       <div class="event__card">
         <div class="event__tabs" role="tablist" aria-label="Chọn địa điểm tổ chức theo nhà">
@@ -667,11 +732,33 @@ function renderStoryTimeline(config) {
 }
 
 /**
- * Album Ảnh Cưới (7 ảnh khít 0 ô trống trên Mobile & Desktop)
+ * Album Ảnh Cưới — Băng chuyền lật ảnh 3D Coverflow (mặc định gọn đẹp) + chuyển xem Dạng lưới
  */
 function renderGallerySection(config) {
   const total = config.gallery.length;
-  const items = config.gallery.map((item, index) => {
+  const firstAlt = config.gallery[0]?.alt || '';
+
+  const coverflowCards = config.gallery.map((item, index) => {
+    const safeGrad = sanitizeGradient(item.placeholderGradient);
+    const mediaHtml = item.src
+      ? `<img class="gallery__img" src="${sanitizeUrl(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy" decoding="async" data-fallback-grad="${escapeHtml(safeGrad)}">`
+      : `<div class="gallery__placeholder" style="background: ${safeGrad}">${escapeHtml(item.alt)}</div>`;
+
+    return `
+      <button type="button" class="coverflow__card" data-cf-index="${index}" data-offset="hidden" aria-label="Ảnh ${index + 1}: ${escapeHtml(item.alt)}">
+        ${mediaHtml}
+        <span class="gallery__caption">${escapeHtml(item.alt)}</span>
+      </button>
+    `;
+  }).join('');
+
+  const thumbs = config.gallery.map((item, index) => `
+    <button type="button" class="coverflow__thumb${index === 0 ? ' active' : ''}" data-cf-thumb="${index}" aria-label="Chọn ảnh ${index + 1}">
+      <img src="${sanitizeUrl(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy">
+    </button>
+  `).join('');
+
+  const gridItems = config.gallery.map((item, index) => {
     const classes = ['gallery__item', 'tilt-card'];
     if (index === 0) classes.push('gallery__item--lead');
     if (total === 7 && (index === 1 || index === 5)) classes.push('gallery__item--tall-match');
@@ -693,8 +780,31 @@ function renderGallerySection(config) {
   return `
     <section class="gallery section reveal" id="gallery">
       ${renderSectionHeading('Album Ảnh Cưới')}
-      <div class="gallery__grid">
-        ${items}
+
+      <div class="gallery__toolbar" role="tablist" aria-label="Chế độ xem album ảnh">
+        <button type="button" class="gallery__mode-btn active" role="tab" aria-selected="true" data-gallery-mode="coverflow">Lật ảnh 3D</button>
+        <button type="button" class="gallery__mode-btn" role="tab" aria-selected="false" data-gallery-mode="grid">Xem dạng lưới</button>
+      </div>
+
+      <div class="coverflow" id="gallery-coverflow">
+        <div class="coverflow__stage" id="coverflow-stage">
+          ${coverflowCards}
+          <button type="button" class="coverflow__nav coverflow__nav--prev" id="cf-prev" aria-label="Ảnh trước">‹</button>
+          <button type="button" class="coverflow__nav coverflow__nav--next" id="cf-next" aria-label="Ảnh tiếp theo">›</button>
+        </div>
+
+        <div class="coverflow__meta">
+          <span id="cf-caption">${escapeHtml(firstAlt)}</span>
+          <span class="coverflow__count" id="cf-count">1 / ${total}</span>
+        </div>
+
+        <div class="coverflow__thumbs" id="cf-thumbs">
+          ${thumbs}
+        </div>
+      </div>
+
+      <div class="gallery__grid" id="gallery-grid" hidden>
+        ${gridItems}
       </div>
     </section>
   `;
@@ -2091,6 +2201,102 @@ function initEventVenueSwitcher() {
   });
 }
 
+/* --- ALBUM 3D COVERFLOW CAROUSEL + CHUYỂN CHẾ ĐỘ LƯỚI --- */
+let coverflowIndex = 0;
+
+function initGalleryCoverflow() {
+  const cards = Array.from(document.querySelectorAll('.coverflow__card'));
+  const thumbs = Array.from(document.querySelectorAll('.coverflow__thumb'));
+  const stage = document.getElementById('coverflow-stage');
+  const captionEl = document.getElementById('cf-caption');
+  const countEl = document.getElementById('cf-count');
+  const total = cards.length;
+  if (!total) return;
+
+  const updateCoverflow = () => {
+    cards.forEach((card, idx) => {
+      let diff = idx - coverflowIndex;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+
+      if (Math.abs(diff) <= 2) {
+        card.setAttribute('data-offset', String(diff));
+      } else {
+        card.setAttribute('data-offset', 'hidden');
+      }
+    });
+
+    thumbs.forEach((t, idx) => t.classList.toggle('active', idx === coverflowIndex));
+    if (captionEl) captionEl.textContent = WEDDING_CONFIG.gallery[coverflowIndex]?.alt || '';
+    if (countEl) countEl.textContent = `${coverflowIndex + 1} / ${total}`;
+  };
+
+  const step = (dir) => {
+    coverflowIndex = (coverflowIndex + dir + total) % total;
+    updateCoverflow();
+  };
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => {
+      if (idx === coverflowIndex) {
+        openLightbox(idx);
+      } else {
+        coverflowIndex = idx;
+        updateCoverflow();
+      }
+    });
+  });
+
+  thumbs.forEach((thumb, idx) => {
+    thumb.addEventListener('click', () => {
+      coverflowIndex = idx;
+      updateCoverflow();
+    });
+  });
+
+  document.getElementById('cf-prev')?.addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
+  document.getElementById('cf-next')?.addEventListener('click', (e) => { e.stopPropagation(); step(1); });
+
+  // Vuốt ngang mượt trên điện thoại để lật từng ảnh 3D
+  if (stage) {
+    let startX = 0;
+    let startY = 0;
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches.length) {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    stage.addEventListener('touchend', (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+        step(dx > 0 ? -1 : 1);
+      }
+    }, { passive: true });
+  }
+
+  // Chuyển đổi giữa Lật ảnh 3D & Xem dạng lưới
+  const cfWrap = document.getElementById('gallery-coverflow');
+  const gridWrap = document.getElementById('gallery-grid');
+  document.querySelectorAll('[data-gallery-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.galleryMode;
+      document.querySelectorAll('[data-gallery-mode]').forEach((b) => {
+        const active = b.dataset.galleryMode === mode;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if (cfWrap) cfWrap.hidden = mode !== 'coverflow';
+      if (gridWrap) gridWrap.hidden = mode !== 'grid';
+    });
+  });
+
+  updateCoverflow();
+}
+
 /* --- LIGHTBOX --- */
 let lightboxIndex = 0;
 let lightboxTouchStartX = 0;
@@ -2599,6 +2805,7 @@ function init() {
   startCountdown(WEDDING_CONFIG.event.date, WEDDING_CONFIG.event.welcomeTime);
   initEventVenueSwitcher();
   initImageFallbacks();
+  initGalleryCoverflow();
   initLightbox();
   initRSVP();
   initGiftSection();
