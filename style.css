@@ -217,6 +217,78 @@ input, textarea, select {
   pointer-events: none;
 }
 
+/* Chữ ký mực vàng tự viết sống động trên rèm mở màn */
+.velvet-curtain__calligraphy {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.velvet-curtain.is-writing .velvet-curtain__center {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.velvet-curtain.is-writing .velvet-curtain__calligraphy {
+  opacity: 1;
+}
+
+.velvet-curtain.is-opening .velvet-curtain__calligraphy {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.calligraphy-svg {
+  width: min(340px, 86vw);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(242, 215, 158, 0.55));
+}
+
+.calligraphy-text {
+  font-family: var(--font-script);
+  font-size: 62px;
+  fill: transparent;
+  stroke: url(#goldInkGrad);
+  stroke-width: 1.8;
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+}
+
+.velvet-curtain.is-writing .calligraphy-text {
+  animation: writeStroke 1.15s cubic-bezier(0.35, 0.05, 0.25, 1) forwards, fillGoldInk 0.45s ease 0.85s forwards;
+}
+
+.calligraphy-flourish {
+  fill: none;
+  stroke: url(#goldInkGrad);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+}
+
+.velvet-curtain.is-writing .calligraphy-flourish {
+  animation: writeStroke 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+@keyframes writeStroke {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fillGoldInk {
+  to { fill: url(#goldInkGrad); }
+}
+
 .velvet-curtain__eyebrow {
   font-family: var(--font-sans);
   font-size: 0.68rem;
@@ -993,6 +1065,26 @@ input, textarea, select {
   transform: scale(1.04);
 }
 
+/* Nút tải tấm thiệp mời VIP in đích danh tên khách */
+.vip-card-action {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.btn--vip {
+  background: linear-gradient(135deg, rgba(255, 252, 248, 0.94) 0%, rgba(246, 232, 212, 0.96) 100%);
+  color: var(--burgundy);
+  border: 1px solid var(--border-gold-strong);
+  box-shadow: 0 8px 22px rgba(82, 13, 21, 0.1);
+}
+
+.btn--vip:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+  color: #3A080E;
+  transform: translateY(-1px);
+}
+
 /* === 9. THÔNG TIN TIỆC CƯỚI (LỊCH THÁNG KHOANH TIM + TƯ GIA 2 NHÀ + BẢN ĐỒ) === */
 .wedding-calendar {
   position: relative;
@@ -1440,6 +1532,239 @@ input, textarea, select {
   padding: 4px 10px;
   border-radius: 999px;
   white-space: nowrap;
+}
+
+/* Nhãn chương 4 mùa Scrollytelling 3D */
+.story-mood-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: -4px auto 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 252, 248, 0.88);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-soft);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--burgundy);
+  transition: all 0.35s ease;
+}
+
+.story-mood-wrap {
+  text-align: center;
+}
+
+.timeline__item--active {
+  border-color: var(--burgundy);
+  box-shadow: 0 12px 28px rgba(122, 24, 34, 0.14);
+}
+
+/* Bảng ký tên mực vàng bằng ngón tay */
+.sig-pad {
+  margin-bottom: 14px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed rgba(var(--gold-rgb), 0.55);
+  background: rgba(255, 253, 250, 0.94);
+}
+
+.sig-pad__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sig-pad__label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--gold-dark);
+}
+
+.sig-pad__tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sig-ink-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.sig-ink-btn--gold { background: #B38B4D; }
+.sig-ink-btn--burgundy { background: #7A1822; }
+.sig-ink-btn.active { border-color: var(--ink); transform: scale(1.12); }
+
+.sig-clear-btn {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--gold-rgb), 0.35);
+}
+
+.sig-clear-btn:hover {
+  color: var(--burgundy);
+  border-color: var(--burgundy);
+}
+
+.sig-pad__canvas {
+  display: block;
+  width: 100%;
+  height: 92px;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(248, 239, 230, 0.55) 0%, rgba(255, 255, 255, 0.9) 100%);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.wish-card__sig {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(var(--gold-rgb), 0.24);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wish-card__sig img {
+  max-height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.wishes-wall__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.wishes-wall__head .wishes-wall__title {
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.lantern-trigger-btn {
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--burgundy-rgb), 0.32);
+  background: rgba(var(--burgundy-rgb), 0.08);
+  color: var(--burgundy);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.22s ease;
+}
+
+.lantern-trigger-btn:hover {
+  background: var(--burgundy);
+  color: #FFF7EE;
+}
+
+/* Đèn hoa đăng bay chúc phúc */
+.lantern-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sky-lantern {
+  position: absolute;
+  bottom: -110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: lanternFloatUp var(--dur, 8.5s) cubic-bezier(0.22, 0.55, 0.35, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.sky-lantern__body {
+  width: 54px;
+  height: 68px;
+  border-radius: 26px 26px 14px 14px;
+  background:
+    radial-gradient(circle at 50% 68%, #FFF7D6 0%, #F5B958 38%, #C4452B 74%, #7A1822 100%);
+  box-shadow:
+    0 0 24px rgba(245, 185, 88, 0.72),
+    0 0 48px rgba(196, 69, 43, 0.36),
+    inset 0 -8px 14px rgba(255, 248, 214, 0.85);
+  border: 1px solid rgba(255, 230, 168, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  position: relative;
+}
+
+.sky-lantern__body::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  width: 14px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFDF0 0%, #FFB84D 70%, transparent 100%);
+}
+
+.sky-lantern__glyph {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #FFF9E6;
+  text-shadow: 0 1px 4px rgba(90, 14, 14, 0.7);
+}
+
+.sky-lantern__tag {
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(58, 8, 14, 0.82);
+  border: 1px solid rgba(242, 215, 158, 0.55);
+  color: #FFF4DF;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 12px rgba(24, 4, 8, 0.3);
+}
+
+@keyframes lanternFloatUp {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.84);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-56vh) translateX(var(--sway, 24px)) scale(1);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translateY(-118vh) translateX(calc(var(--sway, 24px) * -0.7)) scale(0.76);
+    opacity: 0;
+  }
 }
 
 .timeline {
@@ -2823,6 +3148,12 @@ body[data-theme="songhy"] .mobile-dock__item:hover {
 }
 
 /* Footer Song Hỷ dải sóng mạ vàng */
+body[data-theme="songhy"] .story-mood-pill {
+  background: rgba(255, 248, 236, 0.16);
+  border-color: rgba(242, 215, 158, 0.45);
+  color: #FCE8BF;
+}
+
 body[data-theme="songhy"] .footer {
   border-top: 2px solid rgba(242, 215, 158, 0.55);
 }

@@ -232,6 +232,8 @@ const ICONS = {
   users: `<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c1.1-3.2 3.4-4.5 6-4.5s4.9 1.3 6 4.5"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M16.5 15c2 0 3.7 1 4.5 3.5"/></svg>`,
   message: `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>`,
   send: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7z"/></svg>`,
+  download: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`,
+  lantern: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 4h6M8 7c-2.2 2-2.2 8 0 10h8c2.2-2 2.2-8 0-10H8z"/><path d="M12 17v3M10 20h4"/></svg>`,
   copy: `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
   check: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>`,
   close: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
@@ -367,6 +369,7 @@ function renderAllSections(config) {
     renderMobileDock(),
     renderGiftModal(config),
     renderLightbox(),
+    '<div class="lantern-layer" id="lantern-layer" aria-hidden="true"></div>',
     '<div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>',
   ].join('\n');
 }
@@ -402,6 +405,20 @@ function renderVelvetCurtain(config, guestName) {
         </button>
 
         <p class="velvet-curtain__hint">Chạm dấu sáp để mở thiệp</p>
+      </div>
+
+      <div class="velvet-curtain__calligraphy" aria-hidden="true">
+        <svg class="calligraphy-svg" viewBox="0 0 420 130">
+          <defs>
+            <linearGradient id="goldInkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFF5D8"/>
+              <stop offset="50%" stop-color="#E7C682"/>
+              <stop offset="100%" stop-color="#C89D52"/>
+            </linearGradient>
+          </defs>
+          <text x="210" y="76" text-anchor="middle" class="calligraphy-text">${coupleNames}</text>
+          <path class="calligraphy-flourish" d="M88 102 C145 88, 275 88, 332 102"/>
+        </svg>
       </div>
     </div>
   `;
@@ -560,6 +577,13 @@ function renderFamilySection(config, guestName) {
           >
         </button>
       ` : ''}
+
+      <div class="vip-card-action">
+        <button type="button" class="btn btn--vip" id="btn-download-vip">
+          ${ICONS.download}
+          <span>${guestName ? `Lưu Thiệp Mời Của ${escapeHtml(guestName)}` : 'Lưu Tấm Thiệp Mời Về Máy'}</span>
+        </button>
+      </div>
     </section>
   `;
 }
@@ -713,10 +737,10 @@ function renderEventSection(config) {
  * Chuyện Tình Yêu — Sân khấu 3D Đôi Nhẫn Cưới xoay theo cuộn & tay + 4 mốc kỷ niệm
  */
 function renderStoryTimeline(config) {
-  const items = config.story.map((item) => {
+  const items = config.story.map((item, idx) => {
     const iconSvg = ICONS[item.icon] || ICONS.heart;
     return `
-      <article class="timeline__item reveal">
+      <article class="timeline__item reveal" data-chapter="${idx}">
         <span class="timeline__dot" aria-hidden="true"></span>
         <div class="timeline__head">
           <p class="timeline__date">${escapeHtml(item.date)}</p>
@@ -731,6 +755,10 @@ function renderStoryTimeline(config) {
   return `
     <section class="story section reveal" id="story">
       ${renderSectionHeading('Chuyện Tình Yêu')}
+
+      <div class="story-mood-wrap">
+        <span class="story-mood-pill" id="story-mood-pill">02/12/2022 • Tuyết đầu đông — Gặp Ánh Tuyết</span>
+      </div>
 
       <div class="rings-stage" id="rings-stage">
         <div class="rings-stage__canvas-wrap" id="rings-canvas-wrap" aria-label="Đôi nhẫn cưới 3D tương tác xoay 360 độ"></div>
@@ -896,9 +924,22 @@ function renderRSVPAndGiftSection(config, guestName) {
               </div>
             </div>
 
+            <!-- Ký tên hoặc vẽ trái tim bằng mực vàng ngay trên màn hình -->
+            <div class="sig-pad">
+              <div class="sig-pad__head">
+                <span class="sig-pad__label">Ký tên lưu niệm / vẽ trái tim (tùy chọn)</span>
+                <div class="sig-pad__tools">
+                  <button type="button" class="sig-ink-btn sig-ink-btn--gold active" data-ink="#B38B4D" aria-label="Mực vàng đồng"></button>
+                  <button type="button" class="sig-ink-btn sig-ink-btn--burgundy" data-ink="#7A1822" aria-label="Mực đỏ nhung"></button>
+                  <button type="button" class="sig-clear-btn" id="sig-clear">Xóa</button>
+                </div>
+              </div>
+              <canvas class="sig-pad__canvas" id="signature-pad" aria-label="Khung ký tên bằng tay"></canvas>
+            </div>
+
             <button type="submit" class="btn btn--burgundy rsvp__submit" id="rsvp-submit">
               ${ICONS.send}
-              <span>Gửi xác nhận</span>
+              <span>Gửi xác nhận &amp; Thả đèn chúc phúc</span>
             </button>
           </form>
         </div>
@@ -921,7 +962,13 @@ function renderRSVPAndGiftSection(config, guestName) {
 
       <!-- Dải Sổ Lưu Bút tách riêng ngay dưới để 2 thẻ RSVP & Hộp Mừng Cưới cao bằng nhau -->
       <div class="wishes-panel" id="wishes-wall">
-        <p class="wishes-wall__title">Sổ Lưu Bút Lời Chúc</p>
+        <div class="wishes-wall__head">
+          <p class="wishes-wall__title">Sổ Lưu Bút &amp; Chữ Ký Khách Mời</p>
+          <button type="button" class="lantern-trigger-btn" id="btn-launch-lantern">
+            ${ICONS.lantern}
+            <span>Thả đèn hoa đăng</span>
+          </button>
+        </div>
         <div class="wishes-list" id="wishes-list"></div>
       </div>
     </section>
@@ -1027,12 +1074,20 @@ let threeCamera = null;
 let threeRenderer = null;
 let threeClock = null;
 let shimmerPoints = null;
+let snowLayerPoints = null;
 let petalMesh = null;
 let petalData = [];
 let petalDummy = null;
 let burstPoints = null;
 let burstVelocities = null;
 let burstLife = 0;
+
+// Trạng thái 4 mùa Scrollytelling 3D (chuyển mượt theo cuộn qua 4 mốc chuyện tình yêu)
+let activeWeatherChapter = 3; // 0: tuyết đông, 1: đom đóm, 2: cầu hôn kim cương, 3: hoa hồng thành hôn
+let targetSnowOpacity = 0;
+let targetPetalOpacity = 0.78;
+let targetShimmerDirY = -1;
+let audioReactiveLevel = 0;
 
 let pointerX = 0;
 let pointerY = 0;
@@ -1076,6 +1131,54 @@ function createBokehTexture() {
   grad.addColorStop(1, 'rgba(179, 139, 77, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/**
+ * Texture bông tuyết 6 cánh tinh thể dùng cho Chương 1 (02/12/2022 — Tuyết đầu đông Ánh Tuyết)
+ */
+function createSnowflakeCrystalTexture() {
+  const size = 96;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const c = size / 2;
+  const r = size * 0.4;
+
+  const halo = ctx.createRadialGradient(c, c, 0, c, c, r * 1.15);
+  halo.addColorStop(0, 'rgba(255, 255, 255, 0.78)');
+  halo.addColorStop(0.5, 'rgba(232, 242, 252, 0.22)');
+  halo.addColorStop(1, 'rgba(232, 242, 252, 0)');
+  ctx.fillStyle = halo;
+  ctx.fillRect(0, 0, size, size);
+
+  ctx.save();
+  ctx.translate(c, c);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 6; i++) {
+    ctx.save();
+    ctx.rotate((Math.PI / 3) * i);
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -r);
+    ctx.stroke();
+
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 0.55);
+    ctx.lineTo(-r * 0.2, -r * 0.75);
+    ctx.moveTo(0, -r * 0.55);
+    ctx.lineTo(r * 0.2, -r * 0.75);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+
   const tex = new THREE.CanvasTexture(canvas);
   tex.needsUpdate = true;
   return tex;
@@ -1129,6 +1232,7 @@ function initThreeJS() {
   threeScene.add(ambient, dir);
 
   createShimmerParticles();
+  createWinterSnowLayer();
   createRosePetals();
 
   window.addEventListener('resize', onWindowResize);
@@ -1177,6 +1281,79 @@ function createShimmerParticles() {
   shimmerPoints = new THREE.Points(geometry, material);
   shimmerPoints.userData.velocities = velocities;
   threeScene.add(shimmerPoints);
+}
+
+/**
+ * Lớp tinh thể tuyết 6 cánh (hiện lên mượt khi cuộn qua mốc đầu đông 02/12/2022)
+ */
+function createWinterSnowLayer() {
+  const count = isMobileDevice() ? 42 : 90;
+  const geometry = new THREE.BufferGeometry();
+  const positions = new Float32Array(count * 3);
+  const velocities = new Float32Array(count * 3);
+
+  for (let i = 0; i < count; i++) {
+    const i3 = i * 3;
+    positions[i3] = (Math.random() - 0.5) * 18;
+    positions[i3 + 1] = (Math.random() - 0.5) * 18;
+    positions[i3 + 2] = (Math.random() - 0.5) * 5 - 0.6;
+
+    velocities[i3] = (Math.random() - 0.5) * 0.2;
+    velocities[i3 + 1] = -(0.28 + Math.random() * 0.34);
+    velocities[i3 + 2] = 0;
+  }
+
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const material = new THREE.PointsMaterial({
+    color: new THREE.Color('#95AEC8'),
+    map: createSnowflakeCrystalTexture(),
+    size: isMobileDevice() ? 0.34 : 0.42,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.NormalBlending,
+    depthWrite: false,
+    sizeAttenuation: true,
+  });
+
+  snowLayerPoints = new THREE.Points(geometry, material);
+  snowLayerPoints.userData.velocities = velocities;
+  threeScene.add(snowLayerPoints);
+}
+
+function setStoryWeatherMood(chapterIdx) {
+  activeWeatherChapter = chapterIdx;
+  const pill = document.getElementById('story-mood-pill');
+  const isSongHy = activeStyleMode === 'songhy';
+
+  if (chapterIdx === 0) {
+    // 02/12/2022: Tuyết đầu đông — gắn tên Ánh Tuyết
+    targetSnowOpacity = isSongHy ? 0.9 : 0.78;
+    targetPetalOpacity = 0.14;
+    targetShimmerDirY = -1;
+    if (snowLayerPoints) snowLayerPoints.material.color.set(isSongHy ? '#F2F7FC' : '#7F9AB8');
+    if (pill) pill.textContent = '02/12/2022 • Tuyết đầu đông — Gặp Ánh Tuyết';
+  } else if (chapterIdx === 1) {
+    // 14/08/2024: Đom đóm ánh vàng bay lên ấm áp
+    targetSnowOpacity = 0;
+    targetPetalOpacity = 0.22;
+    targetShimmerDirY = 1.45;
+    if (shimmerPoints) shimmerPoints.material.color.set('#F5C85B');
+    if (pill) pill.textContent = '14/08/2024 • Đom đóm ánh vàng — Đồng ý yêu';
+  } else if (chapterIdx === 2) {
+    // 02/12/2026: Cầu hôn — ánh sáng kim cương & tuyết nhẹ
+    targetSnowOpacity = 0.32;
+    targetPetalOpacity = 0.32;
+    targetShimmerDirY = 0.6;
+    if (shimmerPoints) shimmerPoints.material.color.set('#FCE2A6');
+    if (pill) pill.textContent = '02/12/2026 • Kim cương tỏa sáng — Lời cầu hôn';
+  } else {
+    // 20–21/02/2027: Thành hôn — hoa hồng nhung đỏ rực rỡ
+    targetSnowOpacity = 0;
+    targetPetalOpacity = 0.78;
+    targetShimmerDirY = -1;
+    if (shimmerPoints) shimmerPoints.material.color.set(isSongHy ? '#F6DFA4' : '#C59B56');
+    if (pill) pill.textContent = '20–21/02/2027 • Hoa hồng nhung — Lễ Thành Hôn';
+  }
 }
 
 function createRosePetals() {
@@ -1289,6 +1466,7 @@ function animateThree() {
 
   const dt = Math.min(threeClock.getDelta(), 0.05);
   elapsedAccum += dt;
+  sampleAudioReactive(dt);
 
   const smoothFactor = 1 - Math.exp(-5 * dt);
   pointerX = lerp(pointerX, targetPointerX, smoothFactor);
@@ -1300,16 +1478,41 @@ function animateThree() {
   threeCamera.position.x = pointerX * 0.28;
   threeCamera.lookAt(0, cameraY + pointerY * 0.12, 0);
 
+  // Chuyển đổi mượt cường độ 4 mùa 3D (Tuyết <-> Đom đóm <-> Hoa hồng)
+  if (snowLayerPoints) {
+    snowLayerPoints.material.opacity = lerp(snowLayerPoints.material.opacity, targetSnowOpacity, dt * 2.6);
+    if (snowLayerPoints.material.opacity > 0.01) {
+      const sArr = snowLayerPoints.geometry.attributes.position.array;
+      const sVel = snowLayerPoints.userData.velocities;
+      const sCount = sArr.length / 3;
+      const halfSpanY = 10;
+      for (let i = 0; i < sCount; i++) {
+        const i3 = i * 3;
+        sArr[i3] += (sVel[i3] + Math.sin(elapsedAccum * 0.8 + i) * 0.16) * dt;
+        sArr[i3 + 1] += sVel[i3 + 1] * dt;
+        if (sArr[i3] > 9.5) sArr[i3] = -9.5;
+        if (sArr[i3] < -9.5) sArr[i3] = 9.5;
+        if (sArr[i3 + 1] < cameraY - halfSpanY) sArr[i3 + 1] += halfSpanY * 2;
+        if (sArr[i3 + 1] > cameraY + halfSpanY) sArr[i3 + 1] -= halfSpanY * 2;
+      }
+      snowLayerPoints.geometry.attributes.position.needsUpdate = true;
+    }
+  }
+
   if (shimmerPoints) {
     const posArr = shimmerPoints.geometry.attributes.position.array;
     const velArr = shimmerPoints.userData.velocities;
     const count = posArr.length / 3;
     const halfSpanY = 10;
 
+    // Nhịp thở ánh sáng thật theo tiếng đàn Piano & Cello
+    const baseSize = isMobileDevice() ? 0.18 : 0.22;
+    shimmerPoints.material.size = baseSize + audioReactiveLevel * 0.12;
+
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
       posArr[i3] += (velArr[i3] + Math.sin(elapsedAccum * 0.65 + i) * 0.08 + pointerX * 0.07) * dt;
-      posArr[i3 + 1] += velArr[i3 + 1] * dt;
+      posArr[i3 + 1] += Math.abs(velArr[i3 + 1]) * targetShimmerDirY * dt;
       posArr[i3 + 2] += velArr[i3 + 2] * dt;
 
       if (posArr[i3] > 9.5) posArr[i3] = -9.5;
@@ -1318,6 +1521,10 @@ function animateThree() {
       if (posArr[i3 + 1] < cameraY - halfSpanY) posArr[i3 + 1] += halfSpanY * 2;
     }
     shimmerPoints.geometry.attributes.position.needsUpdate = true;
+  }
+
+  if (petalMesh && petalMesh.material) {
+    petalMesh.material.opacity = lerp(petalMesh.material.opacity, targetPetalOpacity, dt * 2.4);
   }
 
   if (burstPoints && burstLife > 0) {
@@ -1744,11 +1951,12 @@ function applyRingsTransform(progress, time) {
   ringsGroup.rotation.x = Math.sin(time * 0.7) * 0.08 + ringsDragRotX;
   ringsGroup.position.y = Math.sin(time * 1.15) * 0.05;
 
-  // Nhịp lấp lánh nhẹ trên cạnh kim cương
+  // Nhịp lấp lánh trên cạnh kim cương — đồng bộ THẬT với biên độ âm thanh Cello & Piano
   if (diamondGlint) {
-    const pulse = 0.28 + Math.abs(Math.sin(time * 2.4 + progress * 6)) * 0.22;
+    const musicBoost = audioReactiveLevel * 0.34;
+    const pulse = 0.26 + Math.abs(Math.sin(time * 2.2 + progress * 6)) * 0.16 + musicBoost;
     diamondGlint.scale.set(pulse, pulse, 1);
-    diamondGlint.material.opacity = 0.55 + Math.abs(Math.sin(time * 2.4)) * 0.42;
+    diamondGlint.material.opacity = Math.min(1, 0.52 + Math.abs(Math.sin(time * 2.2)) * 0.28 + audioReactiveLevel * 0.45);
   }
 }
 
@@ -1796,9 +2004,66 @@ let isMusicPlaying = false;
 let userMuted = false;
 let unlockListenersAttached = false;
 let audioCtx = null;
+let audioAnalyser = null;
+let audioFreqData = null;
+let mediaSourceConnected = false;
 let ambientMasterGain = null;
 let ambientInterval = null;
 let ambientStep = 0;
+
+/**
+ * Kết nối AnalyserNode thật với bản nhạc A Thousand Years để 3D & sóng nhạc thở theo tiếng đàn
+ */
+function setupAudioAnalyser() {
+  if (mediaSourceConnected || !audioElement) return;
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    audioAnalyser = audioCtx.createAnalyser();
+    audioAnalyser.fftSize = 64;
+    audioAnalyser.smoothingTimeConstant = 0.82;
+    const srcNode = audioCtx.createMediaElementSource(audioElement);
+    srcNode.connect(audioAnalyser);
+    audioAnalyser.connect(audioCtx.destination);
+    audioFreqData = new Uint8Array(audioAnalyser.frequencyBinCount);
+    mediaSourceConnected = true;
+  } catch (err) {
+    // Nếu trình duyệt hạn chế MediaElementSource, vẫn phát nhạc bình thường
+  }
+}
+
+function sampleAudioReactive(dt) {
+  if (!isMusicPlaying) {
+    audioReactiveLevel = lerp(audioReactiveLevel, 0, Math.min(1, dt * 6));
+    return;
+  }
+  if (audioAnalyser && audioFreqData) {
+    audioAnalyser.getByteFrequencyData(audioFreqData);
+    let sum = 0;
+    const bins = Math.min(14, audioFreqData.length);
+    for (let i = 0; i < bins; i++) sum += audioFreqData[i];
+    const normalized = Math.min(1, (sum / (bins * 255)) * 1.45);
+    audioReactiveLevel = lerp(audioReactiveLevel, normalized, Math.min(1, dt * 10));
+
+    // Đồng bộ 4 cột sóng trên nút nhạc theo 4 dải tần số thật của bài hát
+    const bars = document.querySelectorAll('#music-toggle .bar');
+    if (bars.length === 4) {
+      const idxs = [1, 3, 6, 10];
+      bars.forEach((bar, idx) => {
+        const val = audioFreqData[idxs[idx]] || 0;
+        const h = Math.max(4, Math.min(14, Math.round(4 + (val / 255) * 11)));
+        bar.style.animation = 'none';
+        bar.style.height = `${h}px`;
+      });
+    }
+  } else {
+    // Dự phòng nhịp thở mềm nếu chạy fallback hoặc chưa nối Analyser
+    const pulse = 0.25 + 0.2 * Math.abs(Math.sin(elapsedAccum * 2.1));
+    audioReactiveLevel = lerp(audioReactiveLevel, pulse, Math.min(1, dt * 5));
+  }
+}
 
 const ROMANTIC_ARPEGGIO = [
   261.63, 329.63, 392.00, 493.88, 392.00, 329.63,
@@ -1952,10 +2217,12 @@ function playMusic(fromToggle = false, isAutoStart = false) {
   if (userMuted && !fromToggle) return;
 
   if (audioElement && mp3Available) {
+    if (!isAutoStart) setupAudioAnalyser();
     const playPromise = audioElement.play();
     if (playPromise && typeof playPromise.then === 'function') {
       playPromise
         .then(() => {
+          setupAudioAnalyser();
           detachAutoUnlock();
           updateMusicToggleUI(true);
         })
@@ -1991,6 +2258,10 @@ function playMusic(fromToggle = false, isAutoStart = false) {
 function pauseMusic() {
   if (audioElement && !audioElement.paused) audioElement.pause();
   stopAmbientPiano();
+  document.querySelectorAll('#music-toggle .bar').forEach((bar) => {
+    bar.style.animation = '';
+    bar.style.height = '4px';
+  });
   updateMusicToggleUI(false);
 }
 
@@ -2014,25 +2285,39 @@ function initVelvetCurtain() {
     if (opened) return;
     opened = true;
 
-    // Bật nhạc ngay trong user gesture mở dấu sáp
+    // Bật nhạc + kết nối Audio-Reactive ngay trong user gesture mở dấu sáp
     if (!userMuted && !isMusicPlaying) {
       detachAutoUnlock();
       playMusic(false);
     }
 
-    curtain.classList.add('is-opening');
-    triggerOpenBurst(1.35);
+    const reduced = prefersReducedMotion();
+    if (reduced) {
+      curtain.classList.add('is-opening', 'is-done');
+      unlockScroll();
+      initScrollReveal();
+      setTimeout(() => { if (curtain.parentNode) curtain.remove(); }, 100);
+      return;
+    }
 
-    const delay = prefersReducedMotion() ? 60 : 950;
+    // Bước 1: Viết chữ ký mực vàng "Hào & Tuyết" sống động trên rèm nhung
+    curtain.classList.add('is-writing');
+
+    // Bước 2: Sau khi nét chữ ký hoàn tất → tách đôi rèm nhung + bung pháo sáng ánh vàng 3D
+    setTimeout(() => {
+      curtain.classList.add('is-opening');
+      triggerOpenBurst(1.55);
+    }, 1150);
+
     setTimeout(() => {
       curtain.classList.add('is-done');
       unlockScroll();
       initScrollReveal();
-    }, delay);
+    }, 2050);
 
     setTimeout(() => {
       if (curtain.parentNode) curtain.remove();
-    }, delay + 500);
+    }, 2600);
   };
 
   sealBtn?.addEventListener('click', openCurtain);
@@ -2433,11 +2718,16 @@ function fetchRemoteWishes() {
 }
 
 function saveNewWish(entry) {
-  if (!entry.wishes) return;
+  if (!entry.wishes && !entry.signature) return;
   try {
     const saved = JSON.parse(localStorage.getItem(WISHES_STORAGE_KEY) || '[]');
     const list = Array.isArray(saved) ? saved : [];
-    list.unshift({ name: entry.name, status: entry.status, wishes: entry.wishes });
+    list.unshift({
+      name: entry.name,
+      status: entry.status,
+      wishes: entry.wishes || 'Đã ký tên chúc phúc cô dâu chú rể!',
+      signature: entry.signature || null,
+    });
     localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
   } catch (err) { /* ignore */ }
 }
@@ -2461,6 +2751,7 @@ function renderWishesWall(highlightFirst = false) {
         <span class="wish-card__badge">${item.status === 'declined' ? 'Gửi lời chúc từ xa' : 'Sẽ tham dự'}</span>
       </div>
       <p class="wish-card__text">${escapeHtml(item.wishes)}</p>
+      ${(item.signature && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(item.signature)) ? `<div class="wish-card__sig"><img src="${item.signature}" alt="Chữ ký của ${escapeHtml(item.name)}"></div>` : ''}
     </article>
   `).join('');
 
@@ -2531,24 +2822,28 @@ function handleRSVPSubmit(e) {
   }
   if (hasError) return;
 
+  const sigData = getSignatureDataUrl();
   const payload = {
     name,
     guests: status === 'attending' ? guestsNum : 0,
     status,
     wishes: wishesInput ? wishesInput.value.trim() : '',
+    signature: sigData,
     side: activeEventSide,
     timestamp: new Date().toISOString(),
   };
 
   const successMsg = status === 'attending'
-    ? 'Cảm ơn bạn đã xác nhận tham dự! Hẹn gặp bạn trong ngày vui.'
+    ? 'Cảm ơn bạn đã xác nhận tham dự! Đèn hoa đăng chúc phúc đã bay lên.'
     : 'Cảm ơn bạn đã gửi lời chúc! Rất tiếc khi chưa thể đón tiếp bạn.';
 
   const finalize = () => {
     setRSVPSubmitting(false);
     saveNewWish(payload);
-    renderWishesWall(Boolean(payload.wishes));
-    triggerOpenBurst(1.6);
+    renderWishesWall(Boolean(payload.wishes || payload.signature));
+    triggerOpenBurst(1.65);
+    launchWishLantern(payload.name, 2);
+    clearSignaturePad();
     showToast(successMsg, 'success');
     form.reset();
     const guestParam = getInvitedGuestName();
@@ -2816,6 +3111,284 @@ function initThemeSwitcher() {
   });
 }
 
+/* --- 4-SEASON SCROLLYTELLING OBSERVER --- */
+function initStoryScrollytelling() {
+  const storyItems = document.querySelectorAll('.timeline__item[data-chapter]');
+  if (!storyItems.length || typeof IntersectionObserver === 'undefined') return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const ch = parseInt(entry.target.dataset.chapter, 10);
+        if (!Number.isNaN(ch)) {
+          storyItems.forEach((el) => el.classList.toggle('timeline__item--active', el === entry.target));
+          setStoryWeatherMood(ch);
+        }
+      }
+    });
+  }, { threshold: 0.45, rootMargin: '-18% 0px -28% 0px' });
+
+  storyItems.forEach((item) => observer.observe(item));
+}
+
+/* --- BẢNG KÝ TÊN MỰC VÀNG BẰNG NGÓN TAY --- */
+let sigCanvas = null;
+let sigCtx = null;
+let sigHasStrokes = false;
+let sigInkColor = '#B38B4D';
+
+function initSignaturePad() {
+  sigCanvas = document.getElementById('signature-pad');
+  if (!sigCanvas) return;
+
+  const resizeCanvas = () => {
+    const rect = sigCanvas.getBoundingClientRect();
+    if (!rect.width) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    sigCanvas.width = Math.round(rect.width * dpr);
+    sigCanvas.height = Math.round(rect.height * dpr);
+    sigCtx = sigCanvas.getContext('2d');
+    sigCtx.scale(dpr, dpr);
+    sigCtx.lineCap = 'round';
+    sigCtx.lineJoin = 'round';
+    sigCtx.lineWidth = 2.4;
+    sigCtx.strokeStyle = sigInkColor;
+  };
+
+  resizeCanvas();
+
+  let drawing = false;
+  let lastPt = null;
+
+  const getPt = (e) => {
+    const r = sigCanvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+
+  sigCanvas.addEventListener('pointerdown', (e) => {
+    if (!sigCtx) resizeCanvas();
+    drawing = true;
+    lastPt = getPt(e);
+    sigCanvas.setPointerCapture?.(e.pointerId);
+    sigCtx.strokeStyle = sigInkColor;
+    sigCtx.beginPath();
+    sigCtx.moveTo(lastPt.x, lastPt.y);
+  });
+
+  sigCanvas.addEventListener('pointermove', (e) => {
+    if (!drawing || !sigCtx || !lastPt) return;
+    const pt = getPt(e);
+    const midX = (lastPt.x + pt.x) / 2;
+    const midY = (lastPt.y + pt.y) / 2;
+    sigCtx.quadraticCurveTo(lastPt.x, lastPt.y, midX, midY);
+    sigCtx.stroke();
+    lastPt = pt;
+    sigHasStrokes = true;
+  });
+
+  const endDraw = () => { drawing = false; lastPt = null; };
+  sigCanvas.addEventListener('pointerup', endDraw);
+  sigCanvas.addEventListener('pointercancel', endDraw);
+
+  document.querySelectorAll('.sig-ink-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sigInkColor = btn.dataset.ink || '#B38B4D';
+      document.querySelectorAll('.sig-ink-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      if (sigCtx) sigCtx.strokeStyle = sigInkColor;
+    });
+  });
+
+  document.getElementById('sig-clear')?.addEventListener('click', clearSignaturePad);
+}
+
+function clearSignaturePad() {
+  if (!sigCanvas || !sigCtx) return;
+  sigCtx.save();
+  sigCtx.setTransform(1, 0, 0, 1, 0, 0);
+  sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+  sigCtx.restore();
+  sigHasStrokes = false;
+}
+
+function getSignatureDataUrl() {
+  if (!sigCanvas || !sigHasStrokes) return null;
+  try {
+    return sigCanvas.toDataURL('image/png');
+  } catch (err) {
+    return null;
+  }
+}
+
+/* --- THẢ ĐÈN HOA ĐĂNG CHÚC PHÚC --- */
+function launchWishLantern(guestName, count = 1) {
+  const layer = document.getElementById('lantern-layer');
+  if (!layer || prefersReducedMotion()) return;
+
+  const label = guestName ? `${guestName} chúc phúc` : 'Chúc phúc Hào & Tuyết';
+
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'sky-lantern';
+      const leftPct = 14 + Math.random() * 68;
+      const swayPx = (Math.random() - 0.5) * 70;
+      const durSec = 7.2 + Math.random() * 2.8;
+      el.style.left = `${leftPct.toFixed(1)}%`;
+      el.style.setProperty('--sway', `${swayPx.toFixed(0)}px`);
+      el.style.setProperty('--dur', `${durSec.toFixed(1)}s`);
+      el.innerHTML = `
+        <div class="sky-lantern__body"><span class="sky-lantern__glyph">囍</span></div>
+        <span class="sky-lantern__tag">${escapeHtml(label)}</span>
+      `;
+      layer.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, durSec * 1000 + 300);
+    }, i * 550);
+  }
+}
+
+/* --- XUẤT ẢNH THIỆP MỜI VIP CÁ NHÂN HÓA (PNG 1080×1520) --- */
+function downloadVIPCard() {
+  const guestName = getInvitedGuestName() || 'Quý Khách Thân Mến';
+  const venue = WEDDING_CONFIG.event.venues?.[activeEventSide] || WEDDING_CONFIG.event.venues.groom;
+  const isSongHy = activeStyleMode === 'songhy';
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1520;
+  const ctx = canvas.getContext('2d');
+
+  // 1. Nền theo đúng phong cách đang chọn
+  const bg = ctx.createLinearGradient(0, 0, 0, 1520);
+  if (isSongHy) {
+    bg.addColorStop(0, '#8A131C');
+    bg.addColorStop(0.5, '#6B0C13');
+    bg.addColorStop(1, '#4D070D');
+  } else {
+    bg.addColorStop(0, '#FBF5EE');
+    bg.addColorStop(0.5, '#F6EAE0');
+    bg.addColorStop(1, '#EEDBC8');
+  }
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 1080, 1520);
+
+  // 2. Thẻ lụa kem trung tâm cho bản Song Hỷ / khung đôi vàng cho bản Minimal
+  if (isSongHy) {
+    ctx.fillStyle = '#FBF4E8';
+    ctx.fillRect(76, 96, 928, 1328);
+  }
+
+  ctx.strokeStyle = '#C89D52';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(56, 76, 968, 1368);
+  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = 'rgba(179, 139, 77, 0.55)';
+  ctx.strokeRect(86, 106, 908, 1308);
+
+  // 3. Con dấu Song Hỷ đỏ-vàng trên đỉnh
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(540, 215, 52, 0, Math.PI * 2);
+  ctx.fillStyle = '#7A1822';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#E4C488';
+  ctx.stroke();
+  ctx.fillStyle = '#FFF5E0';
+  ctx.font = '600 44px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('囍', 540, 219);
+  ctx.restore();
+
+  // 4. Tiêu đề & Tên khách mời đích danh
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#8A662F';
+  ctx.font = '500 26px "Be Vietnam Pro", Arial, sans-serif';
+  ctx.fillText('THIỆP MỜI CƯỚI TRÂN TRỌNG KÍNH MỜI', 540, 326);
+
+  // Hộp nổi tên khách
+  ctx.fillStyle = 'rgba(122, 24, 34, 0.08)';
+  ctx.fillRect(190, 360, 700, 92);
+  ctx.strokeStyle = 'rgba(179, 139, 77, 0.65)';
+  ctx.lineWidth = 1.8;
+  ctx.strokeRect(190, 360, 700, 92);
+
+  ctx.fillStyle = '#7A1822';
+  ctx.font = '600 44px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(guestName, 540, 420);
+
+  // 5. Tên cô dâu chú rể
+  ctx.fillStyle = '#7A1822';
+  ctx.font = '400 108px "Great Vibes", Georgia, serif';
+  ctx.fillText(`${WEDDING_CONFIG.couple.groom.shortName} & ${WEDDING_CONFIG.couple.bride.shortName}`, 540, 590);
+
+  ctx.fillStyle = '#381F21';
+  ctx.font = '500 32px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(`${WEDDING_CONFIG.couple.groom.fullName}  •  ${WEDDING_CONFIG.couple.bride.fullName}`, 540, 665);
+
+  // Đường kẻ vàng
+  ctx.strokeStyle = '#B38B4D';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(310, 718);
+  ctx.lineTo(770, 718);
+  ctx.stroke();
+
+  // 6. Thời gian & Âm lịch
+  ctx.fillStyle = '#8A662F';
+  ctx.font = '600 28px "Be Vietnam Pro", Arial, sans-serif';
+  ctx.fillText(WEDDING_CONFIG.event.weekdayDisplay.toUpperCase(), 540, 786);
+
+  ctx.fillStyle = '#7A1822';
+  ctx.font = '600 66px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(WEDDING_CONFIG.event.dateDisplay, 540, 868);
+
+  ctx.fillStyle = '#5C3A3D';
+  ctx.font = 'italic 30px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(`Tức ${WEDDING_CONFIG.event.dateLunar}`, 540, 922);
+
+  // 7. Lịch giờ & Địa điểm tư gia đang chọn
+  ctx.fillStyle = '#381F21';
+  ctx.font = '600 30px "Be Vietnam Pro", Arial, sans-serif';
+  ctx.fillText(venue.ceremonyTitle.toUpperCase(), 540, 1020);
+
+  ctx.fillStyle = '#5C3A3D';
+  ctx.font = '400 28px "Be Vietnam Pro", Arial, sans-serif';
+  ctx.fillText(`${venue.partyLabel}: ${venue.partyTime}  |  ${venue.ceremonyLabel}: ${venue.ceremonyTime}`, 540, 1076);
+
+  ctx.fillStyle = '#7A1822';
+  ctx.font = '600 34px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(venue.address, 540, 1142);
+
+  // 8. Lời cảm ơn cuối thiệp
+  ctx.strokeStyle = 'rgba(179, 139, 77, 0.5)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(350, 1225);
+  ctx.lineTo(730, 1225);
+  ctx.stroke();
+
+  ctx.fillStyle = '#5C3A3D';
+  ctx.font = 'italic 30px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText('Sự hiện diện của bạn là niềm hạnh phúc lớn nhất của chúng mình!', 540, 1295);
+
+  ctx.fillStyle = '#8A662F';
+  ctx.font = '500 22px "Be Vietnam Pro", Arial, sans-serif';
+  ctx.fillText('tranhao22.github.io/thiepcuoionline', 540, 1366);
+
+  // Tải ảnh PNG
+  const dataUrl = canvas.toDataURL('image/png');
+  const link = document.createElement('a');
+  link.href = dataUrl;
+  link.download = `Thiep-Moi-Hao-Tuyet-${activeEventSide}.png`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  triggerOpenBurst(1.1);
+  showToast('Đã lưu tấm thiệp VIP của riêng bạn về máy!', 'success');
+}
+
 /* --- MOBILE BOTTOM BAR ACTIVE TRACKING --- */
 function initMobileDock() {
   const dockLinks = document.querySelectorAll('.mobile-dock__item[data-dock-target]');
@@ -2875,11 +3448,20 @@ function init() {
   initOpenButton();
 
   document.getElementById('btn-add-calendar')?.addEventListener('click', generateICSFile);
+  document.getElementById('btn-download-vip')?.addEventListener('click', downloadVIPCard);
+  document.getElementById('btn-launch-lantern')?.addEventListener('click', () => {
+    const guest = getInvitedGuestName() || document.getElementById('rsvp-name')?.value?.trim() || '';
+    launchWishLantern(guest, 2);
+    triggerOpenBurst(1.1);
+    showToast('Đèn hoa đăng chúc phúc đã bay lên bầu trời!', 'info');
+  });
 
   startCountdown(WEDDING_CONFIG.event.date, WEDDING_CONFIG.event.welcomeTime);
   initEventVenueSwitcher();
   initImageFallbacks();
   initGalleryCoverflow();
+  initStoryScrollytelling();
+  initSignaturePad();
   initLightbox();
   initRSVP();
   initGiftSection();
