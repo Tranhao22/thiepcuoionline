@@ -241,6 +241,44 @@ const ICONS = {
   chevronDown: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>`,
   spark: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3z"/></svg>`,
   ring: `<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 5l3 3 3-3-1.5-2h-3L9 5z"/></svg>`,
+  share: `<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="M8.4 10.7l7.2-4.4M8.4 13.3l7.2 4.4"/></svg>`,
+  roseCluster: `<svg viewBox="0 0 180 150" fill="none" aria-hidden="true">
+    <g opacity="0.72">
+      <path d="M18 128 C44 104 68 88 94 74" stroke="#B7A384" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M36 112 C28 96 36 80 52 76 C48 92 44 104 36 112 Z" fill="#E3DFCF" stroke="#C0B196" stroke-width="0.9"/>
+      <path d="M58 98 C72 106 88 102 98 90 C82 86 68 90 58 98 Z" fill="#DFE0D0" stroke="#C0B196" stroke-width="0.9"/>
+      <path d="M84 82 C88 64 102 52 120 50 C110 66 98 76 84 82 Z" fill="#E7E2D2" stroke="#C4B395" stroke-width="0.9"/>
+      <path d="M98 118 C114 110 132 112 146 122 C128 128 112 126 98 118 Z" fill="#E5E1D2" stroke="#C4B395" stroke-width="0.85"/>
+    </g>
+    <!-- Bông hồng kem ánh hồng chính -->
+    <g transform="translate(64 82)">
+      <ellipse cx="0" cy="0" rx="28" ry="24" fill="#FBE8E4" opacity="0.92"/>
+      <path d="M-22 -4 C-20 -20 -4 -26 10 -20 C24 -14 26 4 14 16 C2 24 -18 20 -22 -4 Z" fill="#FFF7F4" stroke="#E5B9BA" stroke-width="1"/>
+      <path d="M-15 -2 C-12 -14 2 -18 11 -11 C19 -5 18 8 8 14 C-3 18 -16 11 -15 -2 Z" fill="#F7D2D6" stroke="#D99DA6" stroke-width="0.95"/>
+      <path d="M-9 0 C-7 -9 3 -11 8 -6 C12 -1 11 7 4 10 C-3 12 -10 7 -9 0 Z" fill="#EAB4BC" stroke="#CC8490" stroke-width="0.9"/>
+      <path d="M-4 1 C-3 -4 3 -5 5 -2 C7 1 5 5 1 6 C-2 6 -5 4 -4 1 Z" fill="#D48491"/>
+    </g>
+    <!-- Bông hồng trắng sữa phụ -->
+    <g transform="translate(114 98) scale(0.76)">
+      <ellipse cx="0" cy="0" rx="26" ry="22" fill="#FFF4EC" opacity="0.95"/>
+      <path d="M-20 -3 C-18 -18 -2 -23 11 -17 C22 -11 23 5 12 15 C0 22 -17 17 -20 -3 Z" fill="#FFFDFB" stroke="#DFC39B" stroke-width="1"/>
+      <path d="M-13 -1 C-10 -12 2 -15 10 -9 C16 -3 15 7 6 12 C-3 15 -14 9 -13 -1 Z" fill="#FAE8DF" stroke="#D7B28E" stroke-width="0.9"/>
+      <path d="M-6 0 C-4 -6 3 -7 6 -3 C8 0 6 5 1 6 C-3 7 -7 4 -6 0 Z" fill="#EBC5B9"/>
+    </g>
+    <!-- Nụ hoa hồng phấn & hoa baby trắng -->
+    <g transform="translate(96 52) scale(0.55)">
+      <circle cx="0" cy="0" r="18" fill="#FCE5E7" stroke="#DFABB2" stroke-width="1.1"/>
+      <circle cx="0" cy="0" r="10" fill="#F2BDC5"/>
+      <circle cx="0" cy="0" r="4" fill="#D78996"/>
+    </g>
+    <g fill="#FFFDFB" stroke="#D9B67C" stroke-width="0.8" opacity="0.9">
+      <circle cx="136" cy="70" r="3.4"/>
+      <circle cx="146" cy="80" r="2.6"/>
+      <circle cx="128" cy="60" r="2.3"/>
+      <circle cx="42" cy="54" r="3"/>
+      <circle cx="54" cy="46" r="2.2"/>
+    </g>
+  </svg>`,
 };
 
 function escapeHtml(str) {
@@ -356,9 +394,10 @@ function renderAllSections(config) {
   app.innerHTML = [
     skipCurtain ? '' : renderVelvetCurtain(config, guestName),
     lockTheme ? '' : renderThemeSwitcher(),
+    renderDesktopNav(),
+    renderTopRightControls(config),
     '<main class="main-content" id="main-content">',
     renderTopBar(config),
-    renderMusicToggle(config),
     renderHeroSection(config),
     renderFamilySection(config, guestName),
     renderEventSection(config),
@@ -446,17 +485,35 @@ function renderTopBar(config) {
   `;
 }
 
-function renderMusicToggle(config) {
+function renderDesktopNav() {
   return `
-    <button type="button" class="music-toggle" id="music-toggle" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="false" title="${escapeHtml(config.music.title)}">
-      <span class="bars" aria-hidden="true">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </span>
-      <span id="music-toggle-label">Bật nhạc</span>
-    </button>
+    <nav class="desktop-nav" id="desktop-nav" aria-label="Điều hướng trang">
+      <a href="#hero" class="desktop-nav__link active" data-nav-target="hero">Trang chủ</a>
+      <a href="#family" class="desktop-nav__link" data-nav-target="family">Thiệp cưới</a>
+      <a href="#event" class="desktop-nav__link" data-nav-target="event">Địa điểm</a>
+      <a href="#gallery" class="desktop-nav__link" data-nav-target="gallery">Album ảnh</a>
+      <a href="#rsvp" class="desktop-nav__link" data-nav-target="rsvp">Lời chúc</a>
+    </nav>
+  `;
+}
+
+function renderTopRightControls(config) {
+  return `
+    <div class="top-controls-right">
+      <button type="button" class="share-toggle" id="btn-share-invite" aria-label="Chia sẻ thiệp cưới" title="Chia sẻ link thiệp cưới">
+        ${ICONS.share}
+        <span class="share-toggle__label">Chia sẻ</span>
+      </button>
+      <button type="button" class="music-toggle" id="music-toggle" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="false" title="${escapeHtml(config.music.title)}">
+        <span class="bars" aria-hidden="true">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </span>
+        <span id="music-toggle-label">Bật nhạc</span>
+      </button>
+    </div>
   `;
 }
 
@@ -544,6 +601,8 @@ function renderFamilySection(config, guestName) {
     <section class="family section reveal" id="family">
       <span class="family__botanical family__botanical--left" aria-hidden="true">${ICONS.botanical}</span>
       <span class="family__botanical family__botanical--right" aria-hidden="true">${ICONS.botanical}</span>
+      <span class="modern-floral modern-floral--family-left" aria-hidden="true">${ICONS.roseCluster}</span>
+      <span class="modern-floral modern-floral--family-right" aria-hidden="true">${ICONS.roseCluster}</span>
 
       ${renderSectionHeading('Thư Mời')}
       <p class="section-lead">${leadHtml}</p>
@@ -1019,6 +1078,8 @@ function renderFooter(config) {
         <path d="M0,0 L1440,0 L1440,36 C1120,88 760,8 380,62 C190,88 70,64 0,44 Z" fill="#F5E5DC"/>
         <path d="M0,44 C70,64 190,88 380,62 C760,8 1120,88 1440,36" fill="none" stroke="#D9B67C" stroke-width="2.2" opacity="0.65"/>
       </svg>
+      <span class="modern-floral modern-floral--footer-left" aria-hidden="true">${ICONS.roseCluster}</span>
+      <span class="modern-floral modern-floral--footer-right" aria-hidden="true">${ICONS.roseCluster}</span>
       <p class="footer__thankyou">Cảm ơn bạn đã đến chung vui cùng chúng tôi!</p>
       <div class="footer__couple-row">
         <span class="footer__monogram">${names}</span>
@@ -3567,17 +3628,60 @@ function downloadVIPCard() {
   showToast('Đã lưu tấm thiệp VIP của riêng bạn về máy!', 'success');
 }
 
-/* --- MOBILE BOTTOM BAR ACTIVE TRACKING --- */
+/* --- CHIA SẺ NHANH THIỆP MỜI (WEB SHARE API + FALLBACK COPY LINK) --- */
+async function shareInvitation() {
+  const { groom, bride } = WEDDING_CONFIG.couple;
+  const shareUrl = window.location.href;
+  const title = `Thiệp Mời Cưới — ${groom.shortName} & ${bride.shortName}`;
+  const text = `Trân trọng kính mời bạn đến chung vui lễ thành hôn của ${groom.fullName} & ${bride.fullName} ngày ${WEDDING_CONFIG.event.dateDisplay}!`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text, url: shareUrl });
+      triggerOpenBurst(0.8);
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(shareUrl);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = shareUrl;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    triggerOpenBurst(0.8);
+    showToast('Đã sao chép link thiệp mời — bạn có thể gửi qua Zalo/Messenger ngay!', 'success');
+  } catch (e) {
+    showToast('Không thể sao chép tự động, bạn hãy copy đường dẫn trên trình duyệt nhé!', 'error');
+  }
+}
+
+/* --- MOBILE BOTTOM BAR & DESKTOP NAV ACTIVE TRACKING --- */
 function initMobileDock() {
   const dockLinks = document.querySelectorAll('.mobile-dock__item[data-dock-target]');
-  if (!dockLinks.length || typeof IntersectionObserver === 'undefined') return;
-  const sections = Array.from(dockLinks).map((el) => document.getElementById(el.dataset.dockTarget)).filter(Boolean);
+  const navLinks = document.querySelectorAll('.desktop-nav__link[data-nav-target]');
+  if ((!dockLinks.length && !navLinks.length) || typeof IntersectionObserver === 'undefined') return;
+
+  const ids = new Set();
+  dockLinks.forEach((el) => ids.add(el.dataset.dockTarget));
+  navLinks.forEach((el) => ids.add(el.dataset.navTarget));
+  const sections = Array.from(ids).map((id) => document.getElementById(id)).filter(Boolean);
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const id = entry.target.id;
         dockLinks.forEach((l) => l.classList.toggle('active', l.dataset.dockTarget === id));
+        navLinks.forEach((l) => l.classList.toggle('active', l.dataset.navTarget === id));
       }
     });
   }, { threshold: 0.25, rootMargin: '-12% 0px -40% 0px' });
@@ -3627,6 +3731,7 @@ function init() {
 
   document.getElementById('btn-add-calendar')?.addEventListener('click', generateICSFile);
   document.getElementById('btn-download-vip')?.addEventListener('click', downloadVIPCard);
+  document.getElementById('btn-share-invite')?.addEventListener('click', shareInvitation);
   document.getElementById('btn-launch-lantern')?.addEventListener('click', () => {
     const guest = getInvitedGuestName() || document.getElementById('rsvp-name')?.value?.trim() || '';
     launchWishLantern(guest, 2);
