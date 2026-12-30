@@ -508,11 +508,23 @@ function renderHeroSection(config) {
             </div>
           </div>
 
-          <a href="#rsvp" class="hero__gala-cta" id="btn-hero-rsvp">
-            ${ICONS.message}
-            <span>Xác nhận tham dự →</span>
-          </a>
+          <div class="hero__gala-actions">
+            <a href="#rsvp" class="hero__gala-cta" id="btn-hero-rsvp">
+              ${ICONS.message}
+              <span>Xác nhận tham dự →</span>
+            </a>
+            <a href="#gallery" class="hero__gala-cta--secondary">
+              ${ICONS.gallery}
+              <span>Xem Album ảnh</span>
+            </a>
+          </div>
         </div>
+
+        <!-- Dải sóng lụa viền chỉ vàng uốn lượn mềm mại cho bản Hiện Đại -->
+        <svg class="hero__silk-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,44 C320,118 680,8 1060,72 C1240,102 1360,82 1440,56 L1440,120 L0,120 Z" fill="#FFFDFB"/>
+          <path d="M0,44 C320,118 680,8 1060,72 C1240,102 1360,82 1440,56" fill="none" stroke="#D9B67C" stroke-width="2.5" opacity="0.72"/>
+        </svg>
       </div>
     </section>
   `;
@@ -1003,6 +1015,10 @@ function renderFooter(config) {
   const names = `${escapeHtml(config.couple.groom.shortName)} &amp; ${escapeHtml(config.couple.bride.shortName)}`;
   return `
     <footer class="footer" id="footer">
+      <svg class="footer__silk-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 L1440,0 L1440,36 C1120,88 760,8 380,62 C190,88 70,64 0,44 Z" fill="#F5E5DC"/>
+        <path d="M0,44 C70,64 190,88 380,62 C760,8 1120,88 1440,36" fill="none" stroke="#D9B67C" stroke-width="2.2" opacity="0.65"/>
+      </svg>
       <p class="footer__thankyou">Cảm ơn bạn đã đến chung vui cùng chúng tôi!</p>
       <div class="footer__couple-row">
         <span class="footer__monogram">${names}</span>
@@ -3210,9 +3226,22 @@ function applyVisualStyle(mode, announce = false) {
   }
 
   if (shimmerPoints && shimmerPoints.material) {
-    shimmerPoints.material.color.set(safeMode === 'songhy' ? '#F6DFA4' : '#C89E63');
-    shimmerPoints.material.opacity = safeMode === 'songhy' ? 0.62 : 0.45;
+    shimmerPoints.material.color.set(safeMode === 'songhy' ? '#F6DFA4' : '#D4AF72');
+    shimmerPoints.material.opacity = safeMode === 'songhy' ? 0.62 : 0.42;
     shimmerPoints.material.needsUpdate = true;
+  }
+
+  // Đổi bảng màu cánh hoa 3D theo đúng tinh thần từng phong cách:
+  // Truyền Thống = đỏ nhung hoàng gia | Hiện Đại = trắng ngọc, hồng phớt & đỏ rượu nhẹ
+  if (petalMesh && typeof THREE !== 'undefined') {
+    const pal = safeMode === 'modern'
+      ? [new THREE.Color('#F3C9CE'), new THREE.Color('#FFF3ED'), new THREE.Color('#DF9CA6'), new THREE.Color('#B53445')]
+      : [new THREE.Color('#8E1C28'), new THREE.Color('#A92836'), new THREE.Color('#6F131D'), new THREE.Color('#C9646B')];
+    const count = petalData.length;
+    for (let i = 0; i < count; i++) {
+      petalMesh.setColorAt(i, pal[i % pal.length]);
+    }
+    if (petalMesh.instanceColor) petalMesh.instanceColor.needsUpdate = true;
   }
 
   if (announce) {
