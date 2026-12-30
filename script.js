@@ -242,43 +242,6 @@ const ICONS = {
   spark: `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3z"/></svg>`,
   ring: `<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 5l3 3 3-3-1.5-2h-3L9 5z"/></svg>`,
   share: `<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="M8.4 10.7l7.2-4.4M8.4 13.3l7.2 4.4"/></svg>`,
-  roseCluster: `<svg viewBox="0 0 180 150" fill="none" aria-hidden="true">
-    <g opacity="0.72">
-      <path d="M18 128 C44 104 68 88 94 74" stroke="#B7A384" stroke-width="1.3" stroke-linecap="round"/>
-      <path d="M36 112 C28 96 36 80 52 76 C48 92 44 104 36 112 Z" fill="#E3DFCF" stroke="#C0B196" stroke-width="0.9"/>
-      <path d="M58 98 C72 106 88 102 98 90 C82 86 68 90 58 98 Z" fill="#DFE0D0" stroke="#C0B196" stroke-width="0.9"/>
-      <path d="M84 82 C88 64 102 52 120 50 C110 66 98 76 84 82 Z" fill="#E7E2D2" stroke="#C4B395" stroke-width="0.9"/>
-      <path d="M98 118 C114 110 132 112 146 122 C128 128 112 126 98 118 Z" fill="#E5E1D2" stroke="#C4B395" stroke-width="0.85"/>
-    </g>
-    <!-- Bông hồng kem ánh hồng chính -->
-    <g transform="translate(64 82)">
-      <ellipse cx="0" cy="0" rx="28" ry="24" fill="#FBE8E4" opacity="0.92"/>
-      <path d="M-22 -4 C-20 -20 -4 -26 10 -20 C24 -14 26 4 14 16 C2 24 -18 20 -22 -4 Z" fill="#FFF7F4" stroke="#E5B9BA" stroke-width="1"/>
-      <path d="M-15 -2 C-12 -14 2 -18 11 -11 C19 -5 18 8 8 14 C-3 18 -16 11 -15 -2 Z" fill="#F7D2D6" stroke="#D99DA6" stroke-width="0.95"/>
-      <path d="M-9 0 C-7 -9 3 -11 8 -6 C12 -1 11 7 4 10 C-3 12 -10 7 -9 0 Z" fill="#EAB4BC" stroke="#CC8490" stroke-width="0.9"/>
-      <path d="M-4 1 C-3 -4 3 -5 5 -2 C7 1 5 5 1 6 C-2 6 -5 4 -4 1 Z" fill="#D48491"/>
-    </g>
-    <!-- Bông hồng trắng sữa phụ -->
-    <g transform="translate(114 98) scale(0.76)">
-      <ellipse cx="0" cy="0" rx="26" ry="22" fill="#FFF4EC" opacity="0.95"/>
-      <path d="M-20 -3 C-18 -18 -2 -23 11 -17 C22 -11 23 5 12 15 C0 22 -17 17 -20 -3 Z" fill="#FFFDFB" stroke="#DFC39B" stroke-width="1"/>
-      <path d="M-13 -1 C-10 -12 2 -15 10 -9 C16 -3 15 7 6 12 C-3 15 -14 9 -13 -1 Z" fill="#FAE8DF" stroke="#D7B28E" stroke-width="0.9"/>
-      <path d="M-6 0 C-4 -6 3 -7 6 -3 C8 0 6 5 1 6 C-3 7 -7 4 -6 0 Z" fill="#EBC5B9"/>
-    </g>
-    <!-- Nụ hoa hồng phấn & hoa baby trắng -->
-    <g transform="translate(96 52) scale(0.55)">
-      <circle cx="0" cy="0" r="18" fill="#FCE5E7" stroke="#DFABB2" stroke-width="1.1"/>
-      <circle cx="0" cy="0" r="10" fill="#F2BDC5"/>
-      <circle cx="0" cy="0" r="4" fill="#D78996"/>
-    </g>
-    <g fill="#FFFDFB" stroke="#D9B67C" stroke-width="0.8" opacity="0.9">
-      <circle cx="136" cy="70" r="3.4"/>
-      <circle cx="146" cy="80" r="2.6"/>
-      <circle cx="128" cy="60" r="2.3"/>
-      <circle cx="42" cy="54" r="3"/>
-      <circle cx="54" cy="46" r="2.2"/>
-    </g>
-  </svg>`,
 };
 
 function escapeHtml(str) {
@@ -409,7 +372,6 @@ function renderAllSections(config) {
     renderMobileDock(),
     renderGiftModal(config),
     renderLightbox(),
-    '<div class="lantern-layer" id="lantern-layer" aria-hidden="true"></div>',
     '<div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>',
   ].join('\n');
 }
@@ -601,8 +563,6 @@ function renderFamilySection(config, guestName) {
     <section class="family section reveal" id="family">
       <span class="family__botanical family__botanical--left" aria-hidden="true">${ICONS.botanical}</span>
       <span class="family__botanical family__botanical--right" aria-hidden="true">${ICONS.botanical}</span>
-      <span class="modern-floral modern-floral--family-left" aria-hidden="true">${ICONS.roseCluster}</span>
-      <span class="modern-floral modern-floral--family-right" aria-hidden="true">${ICONS.roseCluster}</span>
 
       ${renderSectionHeading('Thư Mời')}
       <p class="section-lead">${leadHtml}</p>
@@ -801,8 +761,6 @@ function renderEventSection(config) {
           </div>
         </div>
       </div>
-
-      <p class="modern-script-note" aria-hidden="true">Love forever ♡</p>
     </section>
   `;
 }
@@ -845,10 +803,6 @@ function renderStoryTimeline(config) {
 
       <div class="story-ribbon" role="tablist" aria-label="4 mốc hành trình tình yêu">
         ${ribbonNodes}
-      </div>
-
-      <div class="story-mood-wrap">
-        <span class="story-mood-pill" id="story-mood-pill">02/12/2022 • Tuyết đầu đông — Gặp Ánh Tuyết</span>
       </div>
 
       <div class="rings-stage" id="rings-stage">
@@ -1030,7 +984,7 @@ function renderRSVPAndGiftSection(config, guestName) {
 
             <button type="submit" class="btn btn--burgundy rsvp__submit" id="rsvp-submit">
               ${ICONS.send}
-              <span>Gửi xác nhận &amp; Thả đèn chúc phúc</span>
+              <span>Gửi xác nhận tham dự</span>
             </button>
           </form>
         </div>
@@ -1052,14 +1006,9 @@ function renderRSVPAndGiftSection(config, guestName) {
       </div>
 
       <!-- Dải Sổ Lưu Bút tách riêng ngay dưới để 2 thẻ RSVP & Hộp Mừng Cưới cao bằng nhau -->
-      <p class="modern-script-note" aria-hidden="true">See you at our wedding ♡</p>
       <div class="wishes-panel" id="wishes-wall">
         <div class="wishes-wall__head">
           <p class="wishes-wall__title">Sổ Lưu Bút &amp; Chữ Ký Khách Mời</p>
-          <button type="button" class="lantern-trigger-btn" id="btn-launch-lantern">
-            ${ICONS.lantern}
-            <span>Thả đèn hoa đăng</span>
-          </button>
         </div>
         <div class="wishes-list" id="wishes-list"></div>
       </div>
@@ -1078,8 +1027,6 @@ function renderFooter(config) {
         <path d="M0,0 L1440,0 L1440,36 C1120,88 760,8 380,62 C190,88 70,64 0,44 Z" fill="#F5E5DC"/>
         <path d="M0,44 C70,64 190,88 380,62 C760,8 1120,88 1440,36" fill="none" stroke="#D9B67C" stroke-width="2.2" opacity="0.65"/>
       </svg>
-      <span class="modern-floral modern-floral--footer-left" aria-hidden="true">${ICONS.roseCluster}</span>
-      <span class="modern-floral modern-floral--footer-right" aria-hidden="true">${ICONS.roseCluster}</span>
       <p class="footer__thankyou">Cảm ơn bạn đã đến chung vui cùng chúng tôi!</p>
       <div class="footer__couple-row">
         <span class="footer__monogram">${names}</span>
@@ -1329,8 +1276,8 @@ function initThreeJS() {
   dir.position.set(4, 8, 6);
   threeScene.add(ambient, dir);
 
-  createShimmerParticles();
-  createWinterSnowLayer();
+  // Giữ duy nhất 1 hiệu ứng cánh hoa rơi tinh tế (tránh chồng chéo nhiều lớp hạt)
+  targetPetalOpacity = 0.62;
   createRosePetals();
 
   window.addEventListener('resize', onWindowResize);
@@ -1455,14 +1402,14 @@ function setStoryWeatherMood(chapterIdx) {
 }
 
 function createRosePetals() {
-  const count = isMobileDevice() ? 16 : 32;
+  const count = isMobileDevice() ? 12 : 22;
   const geometry = createPetalGeometry();
   const material = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     roughness: 0.52,
     metalness: 0.08,
     transparent: true,
-    opacity: 0.78,
+    opacity: 0.62,
     side: THREE.DoubleSide,
   });
 
@@ -3031,17 +2978,20 @@ function handleRSVPSubmit(e) {
   };
 
   const successMsg = status === 'attending'
-    ? 'Cảm ơn bạn đã xác nhận tham dự! Đèn hoa đăng chúc phúc đã bay lên.'
+    ? 'Cảm ơn bạn đã xác nhận tham dự! Hẹn gặp bạn trong ngày vui của chúng mình.'
     : 'Cảm ơn bạn đã gửi lời chúc! Rất tiếc khi chưa thể đón tiếp bạn.';
 
-  const finalize = () => {
+  const finalize = (isPreviewOnly = false) => {
     setRSVPSubmitting(false);
     saveNewWish(payload);
     renderWishesWall(Boolean(payload.wishes || payload.signature));
-    triggerOpenBurst(1.65);
-    launchWishLantern(payload.name, 2);
     clearSignaturePad();
-    showToast(successMsg, 'success');
+    if (isPreviewOnly) {
+      showToast('Đã lưu tạm trên trình duyệt này (chế độ xem trước — cần gắn link Google Sheets để đồng bộ online).', 'info');
+    } else {
+      triggerOpenBurst(1.1);
+      showToast(successMsg, 'success');
+    }
     form.reset();
     const guestParam = getInvitedGuestName();
     if (guestParam && nameInput) nameInput.value = guestParam;
@@ -3059,7 +3009,7 @@ function handleRSVPSubmit(e) {
       body: JSON.stringify(payload),
     })
       .then((res) => {
-        if (res.ok) finalize();
+        if (res.ok) finalize(false);
         else {
           setRSVPSubmitting(false);
           showToast('Có lỗi xảy ra, vui lòng thử lại sau ít phút.', 'error');
@@ -3070,7 +3020,7 @@ function handleRSVPSubmit(e) {
         showToast('Không thể kết nối máy chủ, vui lòng kiểm tra mạng.', 'error');
       });
   } else {
-    setTimeout(finalize, 450);
+    setTimeout(() => finalize(true), 350);
   }
 }
 
@@ -3265,14 +3215,14 @@ function applyVisualStyle(mode, announce = false) {
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
 
-  // Cập nhật câu chữ & biểu tượng đúng tinh thần Truyền Thống vs Giới Trẻ
+  // Cập nhật câu chữ & biểu tượng đúng tinh thần Truyền Thống vs Hiện Đại (thuần Việt, không sáo rỗng)
   const eyebrow = document.getElementById('hero-eyebrow');
-  if (eyebrow) eyebrow.textContent = safeMode === 'modern' ? 'THE WEDDING OF' : 'Thiệp Mời Cưới';
+  if (eyebrow) eyebrow.textContent = safeMode === 'modern' ? 'Lễ Thành Hôn' : 'Thiệp Mời Cưới';
 
   const lead = document.getElementById('hero-lead');
   if (lead) {
     lead.textContent = safeMode === 'modern'
-      ? '“Cùng nhau, đi hết quãng đường còn lại...”'
+      ? 'Từ ngày đầu đông 02/12 đến ngày chung đôi 20 – 21/02.'
       : 'Trân trọng kính mời Quý khách tham dự lễ thành hôn của chúng tôi!';
   }
 
@@ -3343,7 +3293,6 @@ function initStoryScrollytelling() {
   const activateChapter = (ch) => {
     storyItems.forEach((el) => el.classList.toggle('timeline__item--active', Number(el.dataset.chapter) === ch));
     ribbonNodes.forEach((el) => el.classList.toggle('active', Number(el.dataset.ribbonChapter) === ch));
-    setStoryWeatherMood(ch);
   };
 
   ribbonNodes.forEach((node) => {
@@ -3351,7 +3300,8 @@ function initStoryScrollytelling() {
       const ch = parseInt(node.dataset.ribbonChapter, 10);
       if (!Number.isNaN(ch)) {
         activateChapter(ch);
-        triggerOpenBurst(0.75);
+        const targetItem = document.querySelector(`.timeline__item[data-chapter="${ch}"]`);
+        targetItem?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
       }
     });
   });
@@ -3732,12 +3682,6 @@ function init() {
   document.getElementById('btn-add-calendar')?.addEventListener('click', generateICSFile);
   document.getElementById('btn-download-vip')?.addEventListener('click', downloadVIPCard);
   document.getElementById('btn-share-invite')?.addEventListener('click', shareInvitation);
-  document.getElementById('btn-launch-lantern')?.addEventListener('click', () => {
-    const guest = getInvitedGuestName() || document.getElementById('rsvp-name')?.value?.trim() || '';
-    launchWishLantern(guest, 2);
-    triggerOpenBurst(1.1);
-    showToast('Đèn hoa đăng chúc phúc đã bay lên bầu trời!', 'info');
-  });
 
   startCountdown(WEDDING_CONFIG.event.date, WEDDING_CONFIG.event.welcomeTime);
   initEventVenueSwitcher();

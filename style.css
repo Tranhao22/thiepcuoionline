@@ -552,9 +552,13 @@ input, textarea, select {
 }
 
 @media (min-width: 960px) {
+  .section {
+    scroll-margin-top: 72px;
+  }
+
   .desktop-nav {
     position: fixed;
-    top: calc(12px + var(--safe-top));
+    top: calc(16px + var(--safe-top));
     left: 50%;
     transform: translateX(-50%);
     z-index: 90;
@@ -1792,8 +1796,12 @@ input, textarea, select {
 }
 
 .timeline__item--active {
-  border-color: var(--burgundy);
-  box-shadow: 0 12px 28px rgba(122, 24, 34, 0.14);
+  opacity: 1;
+}
+
+.timeline__item--active .timeline__dot {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 5px rgba(var(--gold-rgb), 0.34);
 }
 
 /* Bảng ký tên mực vàng bằng ngón tay */
@@ -2019,30 +2027,36 @@ input, textarea, select {
   background: linear-gradient(to bottom, transparent, var(--gold) 12%, var(--burgundy) 50%, var(--gold) 88%, transparent);
 }
 
+/* Bỏ khung thẻ bo góc đều tay ở Chuyện Tình Yêu -> thoáng kiểu tạp chí (editorial timeline) */
 .timeline__item {
   position: relative;
-  margin-bottom: 14px;
-  padding: 15px 16px;
-  border-radius: var(--radius-md);
-  background: var(--surface-card);
-  border: 1px solid var(--border-gold);
-  box-shadow: var(--shadow-soft);
+  margin-bottom: 18px;
+  padding: 6px 4px 18px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(var(--gold-rgb), 0.24);
+  box-shadow: none;
+  transition: opacity 0.28s ease;
 }
 
 .timeline__item:last-child {
   margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 4px;
 }
 
 .timeline__dot {
   position: absolute;
   left: -25px;
-  top: 19px;
-  width: 13px;
-  height: 13px;
+  top: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: var(--burgundy);
   border: 2px solid var(--silk-light);
   box-shadow: 0 0 0 3px rgba(var(--gold-rgb), 0.32);
+  transition: transform 0.26s ease, box-shadow 0.26s ease;
 }
 
 .timeline__head {
@@ -3018,10 +3032,14 @@ input, textarea, select {
     padding: 0 28px;
   }
 
-  .music-toggle {
-    position: fixed;
-    top: 18px;
-    right: 22px;
+  .theme-switcher {
+    top: calc(16px + var(--safe-top));
+    left: 20px;
+  }
+
+  .top-controls-right {
+    top: calc(16px + var(--safe-top));
+    right: 20px;
   }
 
   .hero__banner {
@@ -3402,71 +3420,6 @@ body[data-theme="modern"] .family__grid {
   z-index: 2;
 }
 
-/* Cụm hoa hồng phấn - kem sữa ôm nhẹ góc thẻ & Footer (chỉ hiện ở bản Hiện Đại) */
-.modern-floral {
-  display: none;
-  pointer-events: none;
-}
-
-body[data-theme="modern"] .modern-floral {
-  display: block;
-  position: absolute;
-  z-index: 1;
-  width: 96px;
-  opacity: 0.86;
-  filter: drop-shadow(0 6px 14px rgba(168, 116, 104, 0.12));
-}
-
-body[data-theme="modern"] .modern-floral--family-left {
-  top: 78px;
-  left: -18px;
-  transform: rotate(-10deg);
-}
-
-body[data-theme="modern"] .modern-floral--family-right {
-  top: 78px;
-  right: -18px;
-  transform: scaleX(-1) rotate(-10deg);
-}
-
-body[data-theme="modern"] .modern-floral--footer-left {
-  bottom: -10px;
-  left: -16px;
-  width: 112px;
-  z-index: 1;
-}
-
-body[data-theme="modern"] .modern-floral--footer-right {
-  bottom: -10px;
-  right: -16px;
-  width: 112px;
-  transform: scaleX(-1);
-  z-index: 1;
-}
-
-@media (min-width: 768px) {
-  body[data-theme="modern"] .modern-floral {
-    width: 150px;
-    opacity: 0.92;
-  }
-
-  body[data-theme="modern"] .modern-floral--family-left {
-    top: 86px;
-    left: -14px;
-  }
-
-  body[data-theme="modern"] .modern-floral--family-right {
-    top: 86px;
-    right: -14px;
-  }
-
-  body[data-theme="modern"] .modern-floral--footer-left,
-  body[data-theme="modern"] .modern-floral--footer-right {
-    width: 168px;
-    bottom: -8px;
-  }
-}
-
 body[data-theme="modern"] .hero__gala {
   display: block;
   position: relative;
@@ -3603,12 +3556,11 @@ body[data-theme="modern"] .hero__gala-cta {
   box-shadow: 0 10px 26px rgba(138, 22, 35, 0.28);
 }
 
-/* Thẻ trắng ngọc trai mềm mại (bo lớn 22px, bóng tan hồng-vàng dịu, không viền sắc gắt) */
+/* Thẻ trắng ngọc trai mềm mại cho các khối thông tin chính (chừa Chuyện tình yêu & ảnh lớn mở thoáng) */
 body[data-theme="modern"] .family__side,
 body[data-theme="modern"] .wedding-calendar,
 body[data-theme="modern"] .event__card,
 body[data-theme="modern"] .rings-stage,
-body[data-theme="modern"] .timeline__item,
 body[data-theme="modern"] .panel-card,
 body[data-theme="modern"] .wishes-panel {
   border-radius: 22px;
@@ -3621,12 +3573,23 @@ body[data-theme="modern"] .wishes-panel {
   -webkit-backdrop-filter: blur(12px);
 }
 
+/* Ảnh lớn tràn lề toàn màn hình xen giữa các khối thẻ tạo nhịp thở tạp chí */
 body[data-theme="modern"] .family__spotlight {
-  border-radius: 26px;
-  border: 3px solid rgba(255, 255, 255, 0.96);
-  box-shadow:
-    0 18px 46px rgba(168, 116, 104, 0.16),
-    0 0 0 1px rgba(206, 168, 114, 0.28);
+  width: calc(100% + 36px);
+  max-width: none;
+  margin: 28px -18px 4px;
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid rgba(206, 168, 114, 0.3);
+  border-bottom: 1px solid rgba(206, 168, 114, 0.3);
+  box-shadow: none;
+}
+
+@media (min-width: 768px) {
+  body[data-theme="modern"] .family__spotlight {
+    width: calc(100% + 76px);
+    margin: 34px -38px 6px;
+  }
 }
 
 body[data-theme="modern"] .wedding-calendar::before,
@@ -4056,12 +4019,11 @@ body[data-theme="songhy"] .family__botanical {
   opacity: 0.35;
 }
 
-/* Các bảng giấy kem viền đôi mạ vàng kiểu Song Hỷ V2 */
+/* Các bảng giấy kem viền đôi mạ vàng kiểu Song Hỷ V2 (Chuyện tình yêu để chữ thoáng không đóng khung thẻ) */
 body[data-theme="songhy"] .family__side,
 body[data-theme="songhy"] .wedding-calendar,
 body[data-theme="songhy"] .event__card,
 body[data-theme="songhy"] .rings-stage,
-body[data-theme="songhy"] .timeline__item,
 body[data-theme="songhy"] .panel-card,
 body[data-theme="songhy"] .wishes-panel {
   background: var(--silk);
@@ -4070,6 +4032,24 @@ body[data-theme="songhy"] .wishes-panel {
     0 14px 34px rgba(44, 4, 8, 0.28),
     inset 0 0 0 4px var(--silk),
     inset 0 0 0 5px rgba(200, 157, 82, 0.35);
+}
+
+/* Chuyện tình yêu thoáng chữ kem ánh vàng trên nền đỏ nhung */
+body[data-theme="songhy"] .timeline__item {
+  border-bottom-color: rgba(242, 215, 158, 0.24);
+}
+
+body[data-theme="songhy"] .timeline__date,
+body[data-theme="songhy"] .timeline__badge {
+  color: #F2D79E;
+}
+
+body[data-theme="songhy"] .timeline__title {
+  color: #FFF8EE;
+}
+
+body[data-theme="songhy"] .timeline__description {
+  color: rgba(255, 243, 226, 0.86);
 }
 
 /* Khung ảnh cưới vòm bo góc lớn kiểu Song Hỷ V2 */
@@ -4153,6 +4133,8 @@ body[data-theme="songhy"] .footer {
   #webgl-canvas,
   .velvet-curtain,
   .theme-switcher,
+  .desktop-nav,
+  .top-controls-right,
   .scroll-progress,
   .music-toggle,
   .mobile-dock,
